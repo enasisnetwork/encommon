@@ -1,12 +1,5 @@
 >>> make mypy
   ● Executing mypy in encommon..
-encommon/times/windows.py:517: error: Need type annotation for "_unique"  [var-annotated]
-encommon/times/windows.py:518: error: Need type annotation for "_group"  [var-annotated]
-encommon/times/windows.py:656: error: Need type annotation for "_unique"  [var-annotated]
-encommon/times/windows.py:657: error: Need type annotation for "_group"  [var-annotated]
-encommon/times/timers.py:464: error: Need type annotation for "_unique"  [var-annotated]
-encommon/times/timers.py:465: error: Need type annotation for "_group"  [var-annotated]
-encommon/times/timers.py:576: error: Need type annotation for "_unique"  [var-annotated]
-encommon/times/timers.py:577: error: Need type annotation for "_group"  [var-annotated]
-encommon/types/test/test_notate.py:268: error: Incompatible types in assignment (expression has type "ExceptionInfo[IndexError]", variable has type "ExceptionInfo[ValueError]")  [assignment]
-encommon/config/config.py:275: error: Returning Any from function declared to return "Params"  [no-any-return]
+    DONE
+  ● Executing mypy in sphinx..
+    DONE

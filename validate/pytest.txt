@@ -3,665 +3,1608 @@
 ============================= test session starts ==============================
 platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /home/runner/work/encommon/encommon/main/.venv-package/bin/python3
 cachedir: .pytest_cache
+metadata: {'Python': '3.12.16', 'Platform': 'Linux-7.0.0-1021-aws-x86_64-with-glibc2.43', 'Packages': {'pytest': '9.2.0', 'pluggy': '1.7.0'}, 'Plugins': {'cov': '7.1.0', 'html': '4.2.0', 'clarity': '1.0.1', 'metadata': '3.1.1', 'xdist': '3.9.0', 'base-url': '2.1.0', 'selenium': '4.1.0', 'variables': '3.1.0', 'randomly': '5.1.0', 'sphinx': '0.7.1', 'mypy': '1.1.0'}, 'CI': 'true', 'JAVA_HOME': '/usr/lib/jvm/temurin-25-jdk-amd64', 'Base URL': '', 'Driver': None, 'Capabilities': {}}
 sensitiveurl: .*
-metadata: {'Python': '3.12.16', 'Platform': 'Linux-7.0.0-1024-azure-x86_64-with-glibc2.43', 'Packages': {'pytest': '9.2.0', 'pluggy': '1.7.0'}, 'Plugins': {'selenium': '4.1.0', 'base-url': '2.1.0', 'metadata': '3.1.1', 'cov': '7.1.0', 'xdist': '3.9.0', 'sphinx': '0.7.1', 'mypy': '1.1.0', 'variables': '3.1.0', 'html': '4.2.0', 'randomly': '5.1.0', 'clarity': '1.0.1'}, 'CI': 'true', 'JAVA_HOME': '/usr/lib/jvm/temurin-25-jdk-amd64', 'Base URL': '', 'Driver': None, 'Capabilities': {}}
-Using --randomly-seed=1885381855
+Using --randomly-seed=3267880311
 rootdir: /home/runner/work/encommon/encommon/main
 configfile: pyproject.toml
-plugins: selenium-4.1.0, base-url-2.1.0, metadata-3.1.1, cov-7.1.0, xdist-3.9.0, sphinx-0.7.1, mypy-1.1.0, variables-3.1.0, html-4.2.0, randomly-5.1.0, clarity-1.0.1
+plugins: cov-7.1.0, html-4.2.0, clarity-1.0.1, metadata-3.1.1, xdist-3.9.0, base-url-2.1.0, selenium-4.1.0, variables-3.1.0, randomly-5.1.0, sphinx-0.7.1, mypy-1.1.0
 created: 4/4 workers
-4 workers [316 items]
+4 workers [795 items]
 
 scheduling tests via LoadScheduling
 
-encommon/crypts/test/test_crypts.py::test_Crypts_raises 
-encommon/webkit/test/test_tagues.py::test_tagues 
-encommon/times/test/test_window.py::test_window_interval[window10-3661-False-expect10] 
-encommon/times/test/test_window.py::test_window_croniter[* * * * *-3661-False-expect7] 
-[gw3] [  0%] PASSED encommon/times/test/test_window.py::test_window_interval[window10-3661-False-expect10] 
-encommon/times/test/test_window.py::test_Window_cover 
-[gw1] [  0%] PASSED encommon/crypts/test/test_crypts.py::test_Crypts_raises 
-encommon/webkit/test/test_helpers.py::test_helpers_isfalse 
-[gw2] [  0%] PASSED encommon/times/test/test_window.py::test_window_croniter[* * * * *-3661-False-expect7] 
-encommon/times/test/test_window.py::test_window_croniter[* * * * *-3659-False-expect5] 
-[gw2] [  1%] PASSED encommon/times/test/test_window.py::test_window_croniter[* * * * *-3659-False-expect5] 
-encommon/times/test/test_window.py::test_window_croniter[* * * * *-0-False-expect0] 
-[gw2] [  1%] PASSED encommon/times/test/test_window.py::test_window_croniter[* * * * *-0-False-expect0] 
-encommon/times/test/test_window.py::test_window_interval[window8-3559-False-expect8] 
-[gw2] [  1%] PASSED encommon/times/test/test_window.py::test_window_interval[window8-3559-False-expect8] 
-encommon/times/test/test_window.py::test_window_interval[window7-3661-False-expect7] 
-[gw2] [  2%] PASSED encommon/times/test/test_window.py::test_window_interval[window7-3661-False-expect7] 
-encommon/times/test/test_window.py::test_window_croniter[* * * * *-0-True-expect2] 
-[gw2] [  2%] PASSED encommon/times/test/test_window.py::test_window_croniter[* * * * *-0-True-expect2] 
-encommon/times/test/test_window.py::test_window_interval[window6-3660-False-expect6] 
-[gw2] [  2%] PASSED encommon/times/test/test_window.py::test_window_interval[window6-3660-False-expect6] 
-encommon/times/test/test_window.py::test_window_interval[window3-1-True-expect3] 
-[gw2] [  3%] PASSED encommon/times/test/test_window.py::test_window_interval[window3-1-True-expect3] 
-encommon/times/test/test_window.py::test_Window 
-[gw2] [  3%] PASSED encommon/times/test/test_window.py::test_Window 
-encommon/times/test/test_window.py::test_window_croniter[0 * * * *-3559-False-expect8] 
-[gw2] [  3%] PASSED encommon/times/test/test_window.py::test_window_croniter[0 * * * *-3559-False-expect8] 
-encommon/times/test/test_window.py::test_window_interval[window5-3659-False-expect5] 
-[gw2] [  4%] PASSED encommon/times/test/test_window.py::test_window_interval[window5-3659-False-expect5] 
-encommon/times/test/test_window.py::test_window_interval[window1-1-False-expect1] 
-[gw2] [  4%] PASSED encommon/times/test/test_window.py::test_window_interval[window1-1-False-expect1] 
-encommon/times/test/test_window.py::test_window_interval[window9-3660-False-expect9] 
-[gw2] [  4%] PASSED encommon/times/test/test_window.py::test_window_interval[window9-3660-False-expect9] 
-encommon/times/test/test_window.py::test_window_interval[window2-0-True-expect2] 
-[gw2] [  5%] PASSED encommon/times/test/test_window.py::test_window_interval[window2-0-True-expect2] 
-encommon/times/test/test_window.py::test_window_croniter[* * * * *-3660-False-expect6] 
-[gw2] [  5%] PASSED encommon/times/test/test_window.py::test_window_croniter[* * * * *-3660-False-expect6] 
-encommon/times/test/test_window.py::test_window_interval[window4-3559-False-expect4] 
-[gw2] [  5%] PASSED encommon/times/test/test_window.py::test_window_interval[window4-3559-False-expect4] 
-encommon/times/test/test_window.py::test_window_croniter[* * * * *-1-True-expect3] 
-[gw2] [  6%] PASSED encommon/times/test/test_window.py::test_window_croniter[* * * * *-1-True-expect3] 
-encommon/times/test/test_window.py::test_window_croniter[0 * * * *-3660-False-expect9] 
-[gw2] [  6%] PASSED encommon/times/test/test_window.py::test_window_croniter[0 * * * *-3660-False-expect9] 
-encommon/times/test/test_window.py::test_window_croniter[* * * * *-3559-False-expect4] 
-[gw2] [  6%] PASSED encommon/times/test/test_window.py::test_window_croniter[* * * * *-3559-False-expect4] 
-encommon/webkit/test/test_moderate.py::test_moderate 
-[gw3] [  6%] PASSED encommon/times/test/test_window.py::test_Window_cover 
-encommon/times/test/test_window.py::test_window_interval[window0-0-False-expect0] 
-[gw3] [  7%] PASSED encommon/times/test/test_window.py::test_window_interval[window0-0-False-expect0] 
-encommon/times/test/test_window.py::test_window_croniter[0 * * * *-3661-False-expect10] 
-[gw3] [  7%] PASSED encommon/times/test/test_window.py::test_window_croniter[0 * * * *-3661-False-expect10] 
-encommon/times/test/test_window.py::test_window_croniter[* * * * *-1-False-expect1] 
-[gw3] [  7%] PASSED encommon/times/test/test_window.py::test_window_croniter[* * * * *-1-False-expect1] 
-encommon/config/test/test_paths.py::test_ConfigPaths 
-[gw3] [  8%] PASSED encommon/config/test/test_paths.py::test_ConfigPaths 
-encommon/config/test/test_paths.py::test_ConfigPath 
-[gw3] [  8%] PASSED encommon/config/test/test_paths.py::test_ConfigPath 
-encommon/config/test/test_paths.py::test_ConfigPaths_cover 
-[gw3] [  8%] PASSED encommon/config/test/test_paths.py::test_ConfigPaths_cover 
-encommon/types/test/test_funcs.py::test_funcname 
-[gw3] [  9%] PASSED encommon/types/test/test_funcs.py::test_funcname 
-encommon/webkit/test/test_default.py::test_default_create 
-[gw0] [  9%] PASSED encommon/webkit/test/test_tagues.py::test_tagues 
-[gw3] [  9%] PASSED encommon/webkit/test/test_default.py::test_default_create 
-[gw1] [ 10%] PASSED encommon/webkit/test/test_helpers.py::test_helpers_isfalse 
-[gw2] [ 10%] PASSED encommon/webkit/test/test_moderate.py::test_moderate 
-encommon/utils/test/test_match.py::test_rgxp_match 
-encommon/webkit/test/test_content.py::test_Content_cover 
-[gw0] [ 10%] PASSED encommon/utils/test/test_match.py::test_rgxp_match 
-encommon/utils/test/test_match.py::test_fuzz_match 
-[gw2] [ 11%] PASSED encommon/webkit/test/test_content.py::test_Content_cover 
-encommon/webkit/test/test_helpers.py::test_helpers_isnum 
-encommon/webkit/test/test_default.py::test_default_replace 
-encommon/webkit/test/test_content.py::test_Content 
-[gw0] [ 11%] PASSED encommon/utils/test/test_match.py::test_fuzz_match 
-[gw2] [ 11%] PASSED encommon/webkit/test/test_content.py::test_Content 
-encommon/utils/test/test_stdout.py::test_array_ansi_cover 
-encommon/times/test/test_duration.py::test_Duration_iterate 
-[gw0] [ 12%] PASSED encommon/utils/test/test_stdout.py::test_array_ansi_cover 
-[gw2] [ 12%] PASSED encommon/times/test/test_duration.py::test_Duration_iterate 
-encommon/utils/test/test_stdout.py::test_kvpair_ansi 
-encommon/times/test/test_duration.py::test_Duration 
-[gw0] [ 12%] PASSED encommon/utils/test/test_stdout.py::test_kvpair_ansi 
-encommon/utils/test/test_stdout.py::test_print_ansi 
-[gw2] [ 12%] PASSED encommon/times/test/test_duration.py::test_Duration 
-encommon/times/test/test_duration.py::test_Duration_cover 
-[gw2] [ 13%] PASSED encommon/times/test/test_duration.py::test_Duration_cover 
-[gw0] [ 13%] PASSED encommon/utils/test/test_stdout.py::test_print_ansi 
-encommon/utils/test/test_stdout.py::test_strip_ansi 
-encommon/utils/test/test_sample.py::test_prep_sample 
-[gw0] [ 13%] PASSED encommon/utils/test/test_stdout.py::test_strip_ansi 
-encommon/utils/test/test_stdout.py::test_make_ansi 
-[gw0] [ 14%] PASSED encommon/utils/test/test_stdout.py::test_make_ansi 
-encommon/utils/test/test_stdout.py::test_array_ansi 
-[gw2] [ 14%] PASSED encommon/utils/test/test_sample.py::test_prep_sample 
-encommon/utils/test/test_sample.py::test_rvrt_sample 
-[gw2] [ 14%] PASSED encommon/utils/test/test_sample.py::test_rvrt_sample 
-encommon/utils/test/test_sample.py::test_read_sample 
-[gw0] [ 15%] PASSED encommon/utils/test/test_stdout.py::test_array_ansi 
-[gw2] [ 15%] PASSED encommon/utils/test/test_sample.py::test_read_sample 
-encommon/types/test/test_empty.py::test_EmptyType 
-encommon/utils/test/test_sample.py::test_load_sample 
-[gw0] [ 15%] PASSED encommon/types/test/test_empty.py::test_EmptyType 
-encommon/parse/test/test_network.py::test_isvalid_ip 
-[gw0] [ 16%] PASSED encommon/parse/test/test_network.py::test_isvalid_ip 
-[gw2] [ 16%] PASSED encommon/utils/test/test_sample.py::test_load_sample 
-encommon/parse/test/test_network.py::test_Network_ipv4 
-encommon/parse/test/test_jinja2.py::test_Jinja2_parse[{{ "1" | int }}-1] 
-[gw0] [ 16%] PASSED encommon/parse/test/test_network.py::test_Network_ipv4 
-encommon/parse/test/test_network.py::test_insubnet_ip 
-[gw0] [ 17%] PASSED encommon/parse/test/test_network.py::test_insubnet_ip 
-encommon/parse/test/test_network.py::test_Network 
-[gw0] [ 17%] PASSED encommon/parse/test/test_network.py::test_Network 
-encommon/parse/test/test_network.py::test_Network_ipv6 
-[gw0] [ 17%] PASSED encommon/parse/test/test_network.py::test_Network_ipv6 
-encommon/crypts/test/test_crypts.py::test_Crypts_cover 
-[gw0] [ 18%] PASSED encommon/crypts/test/test_crypts.py::test_Crypts_cover 
-encommon/crypts/test/test_crypts.py::test_Crypts_iterate[foo-default] 
-[gw0] [ 18%] PASSED encommon/crypts/test/test_crypts.py::test_Crypts_iterate[foo-default] 
-encommon/crypts/test/test_crypts.py::test_Crypts_iterate[foo-secrets] 
-[gw0] [ 18%] PASSED encommon/crypts/test/test_crypts.py::test_Crypts_iterate[foo-secrets] 
 encommon/crypts/test/test_crypts.py::test_Crypts 
-[gw0] [ 18%] PASSED encommon/crypts/test/test_crypts.py::test_Crypts 
-encommon/config/config.py::encommon.config.config.Config 
-[gw2] [ 19%] PASSED encommon/parse/test/test_jinja2.py::test_Jinja2_parse[{{ "1" | int }}-1] 
-encommon/parse/test/test_jinja2.py::test_Jinja2_parse[100000-100000_0] 
-[gw2] [ 19%] PASSED encommon/parse/test/test_jinja2.py::test_Jinja2_parse[100000-100000_0] 
-encommon/parse/test/test_jinja2.py::test_Jinja2_parse[value14-expect14] 
-[gw2] [ 19%] PASSED encommon/parse/test/test_jinja2.py::test_Jinja2_parse[value14-expect14] 
-encommon/parse/test/test_jinja2.py::test_Jinja2_parse[100000-100000_1] 
-[gw2] [ 20%] PASSED encommon/parse/test/test_jinja2.py::test_Jinja2_parse[100000-100000_1] 
-encommon/parse/test/test_jinja2.py::test_Jinja2_literal[{{ 1.2 }}-1.2] 
-[gw0] [ 20%] PASSED encommon/config/config.py::encommon.config.config.Config 
-encommon/config/logger.py::encommon.config.logger.Message 
-[gw2] [ 20%] PASSED encommon/parse/test/test_jinja2.py::test_Jinja2_literal[{{ 1.2 }}-1.2] 
-encommon/parse/test/test_jinja2.py::test_Jinja2_literal[{{ 123 }}-123] 
-[gw2] [ 21%] PASSED encommon/parse/test/test_jinja2.py::test_Jinja2_literal[{{ 123 }}-123] 
-encommon/parse/test/test_jinja2.py::test_Jinja2_recurse 
-[gw0] [ 21%] PASSED encommon/config/logger.py::encommon.config.logger.Message 
-encommon/crypts/hashes.py::encommon.crypts.hashes.Hashes 
-[gw2] [ 21%] PASSED encommon/parse/test/test_jinja2.py::test_Jinja2_recurse 
-encommon/parse/test/test_jinja2.py::test_Jinja2_literal[{{ -1.2 }}--1.2] 
-[gw0] [ 22%] PASSED encommon/crypts/hashes.py::encommon.crypts.hashes.Hashes 
-encommon/crypts/crypts.py::encommon.crypts.crypts.Crypts 
-[gw0] [ 22%] PASSED encommon/crypts/crypts.py::encommon.crypts.crypts.Crypts 
-encommon/parse/jinja2.py::encommon.parse.jinja2.Jinja2 
-[gw2] [ 22%] PASSED encommon/parse/test/test_jinja2.py::test_Jinja2_literal[{{ -1.2 }}--1.2] 
-encommon/parse/test/test_jinja2.py::test_Jinja2_parse[1-1] 
-[gw2] [ 23%] PASSED encommon/parse/test/test_jinja2.py::test_Jinja2_parse[1-1] 
-encommon/parse/test/test_jinja2.py::test_Jinja2_parse[10.001-10.001_1] 
-[gw2] [ 23%] PASSED encommon/parse/test/test_jinja2.py::test_Jinja2_parse[10.001-10.001_1] 
-encommon/parse/test/test_jinja2.py::test_Jinja2 
-[gw2] [ 23%] PASSED encommon/parse/test/test_jinja2.py::test_Jinja2 
-encommon/parse/test/test_jinja2.py::test_Jinja2_parse[1.0-1.0] 
-[gw2] [ 24%] PASSED encommon/parse/test/test_jinja2.py::test_Jinja2_parse[1.0-1.0] 
-encommon/types/test/test_dicts.py::test_delta_dicts 
-[gw0] [ 24%] PASSED encommon/parse/jinja2.py::encommon.parse.jinja2.Jinja2 
-encommon/times/parse.py::encommon.times.parse.string_time 
-[gw2] [ 24%] PASSED encommon/types/test/test_dicts.py::test_delta_dicts 
-encommon/types/test/test_dicts.py::test_merge_dicts 
-[gw2] [ 25%] PASSED encommon/types/test/test_dicts.py::test_merge_dicts 
-encommon/types/test/test_dicts.py::test_sort_dict 
-[gw0] [ 25%] PASSED encommon/times/parse.py::encommon.times.parse.string_time 
-[gw2] [ 25%] PASSED encommon/types/test/test_dicts.py::test_sort_dict 
-encommon/times/parse.py::encommon.times.parse.since_time 
-encommon/times/test/test_timers.py::test_Timers 
-[gw0] [ 25%] PASSED encommon/times/parse.py::encommon.times.parse.since_time 
-encommon/times/parse.py::encommon.times.parse.parse_time 
-[gw0] [ 26%] PASSED encommon/times/parse.py::encommon.times.parse.parse_time 
-encommon/times/parse.py::encommon.times.parse.shift_time 
-[gw0] [ 26%] PASSED encommon/times/parse.py::encommon.times.parse.shift_time 
-encommon/times/duration.py::encommon.times.duration.Duration 
-[gw0] [ 26%] PASSED encommon/times/duration.py::encommon.times.duration.Duration 
-encommon/times/timer.py::encommon.times.timer.Timer 
-[gw2] [ 27%] PASSED encommon/times/test/test_timers.py::test_Timers 
-encommon/times/test/test_timers.py::test_Timers_cover 
-[gw1] [ 27%] PASSED encommon/webkit/test/test_helpers.py::test_helpers_isnum 
-encommon/webkit/test/test_helpers.py::test_helpers_isquery 
-[gw3] [ 27%] PASSED encommon/webkit/test/test_default.py::test_default_replace 
-encommon/webkit/test/test_default.py::test_default_remClass 
-[gw0] [ 28%] PASSED encommon/times/timer.py::encommon.times.timer.Timer 
-encommon/types/strings.py::encommon.types.strings.strplwr 
-[gw0] [ 28%] PASSED encommon/types/strings.py::encommon.types.strings.strplwr 
-encommon/times/utils.py::encommon.times.utils.strptime 
-[gw0] [ 28%] PASSED encommon/times/utils.py::encommon.times.utils.strptime 
-encommon/types/lists.py::encommon.types.lists.fuzzy_list 
-[gw0] [ 29%] PASSED encommon/types/lists.py::encommon.types.lists.fuzzy_list 
-encommon/types/dicts.py::encommon.types.dicts.delta_dicts 
-[gw0] [ 29%] PASSED encommon/types/dicts.py::encommon.types.dicts.delta_dicts 
-encommon/types/lists.py::encommon.types.lists.inlist 
-[gw0] [ 29%] PASSED encommon/types/lists.py::encommon.types.lists.inlist 
-encommon/types/lists.py::encommon.types.lists.dedup_list 
-[gw0] [ 30%] PASSED encommon/types/lists.py::encommon.types.lists.dedup_list 
-encommon/types/dicts.py::encommon.types.dicts.merge_dicts 
-[gw0] [ 30%] PASSED encommon/types/dicts.py::encommon.types.dicts.merge_dicts 
-encommon/types/strings.py::encommon.types.strings.hasstr 
-[gw0] [ 30%] PASSED encommon/types/strings.py::encommon.types.strings.hasstr 
-encommon/types/notate.py::encommon.types.notate.impate 
-[gw0] [ 31%] PASSED encommon/types/notate.py::encommon.types.notate.impate 
-encommon/types/process.py::encommon.types.process.process 
-[gw0] [ 31%] PASSED encommon/types/process.py::encommon.types.process.process 
-encommon/types/notate.py::encommon.types.notate.setate 
-[gw0] [ 31%] PASSED encommon/types/notate.py::encommon.types.notate.setate 
-encommon/times/windows.py::encommon.times.windows.Windows 
-[gw0] [ 31%] PASSED encommon/times/windows.py::encommon.times.windows.Windows 
-encommon/types/dicts.py::encommon.types.dicts.sort_dict 
-[gw0] [ 32%] PASSED encommon/types/dicts.py::encommon.types.dicts.sort_dict 
-encommon/times/time.py::encommon.times.time.Time 
-[gw0] [ 32%] PASSED encommon/times/time.py::encommon.times.time.Time 
-encommon/types/notate.py::encommon.types.notate.delate 
-[gw0] [ 32%] PASSED encommon/types/notate.py::encommon.types.notate.delate 
-encommon/utils/files.py::encommon.utils.files.append_text 
-[gw0] [ 33%] PASSED encommon/utils/files.py::encommon.utils.files.append_text 
-encommon/utils/paths.py::encommon.utils.paths.resolve_path 
-[gw0] [ 33%] PASSED encommon/utils/paths.py::encommon.utils.paths.resolve_path 
-encommon/utils/files.py::encommon.utils.files.read_text 
-[gw0] [ 33%] PASSED encommon/utils/files.py::encommon.utils.files.read_text 
-encommon/utils/stdout.py::encommon.utils.stdout.array_ansi 
-[gw0] [ 34%] PASSED encommon/utils/stdout.py::encommon.utils.stdout.array_ansi 
-[gw2] [ 34%] PASSED encommon/times/test/test_timers.py::test_Timers_cover 
-encommon/times/test/test_timers.py::test_Timers_raises 
-encommon/utils/stdout.py::encommon.utils.stdout.kvpair_ansi 
-[gw0] [ 34%] PASSED encommon/utils/stdout.py::encommon.utils.stdout.kvpair_ansi 
-encommon/utils/stdout.py::encommon.utils.stdout.make_ansi 
-[gw0] [ 35%] PASSED encommon/utils/stdout.py::encommon.utils.stdout.make_ansi 
-encommon/utils/sample.py::encommon.utils.sample.load_sample 
-[gw0] [ 35%] PASSED encommon/utils/sample.py::encommon.utils.sample.load_sample 
-encommon/utils/paths.py::encommon.utils.paths.resolve_paths 
-[gw0] [ 35%] PASSED encommon/utils/paths.py::encommon.utils.paths.resolve_paths 
-encommon/utils/stdout.py::encommon.utils.stdout.strip_ansi 
-[gw0] [ 36%] PASSED encommon/utils/stdout.py::encommon.utils.stdout.strip_ansi 
-encommon/utils/stdout.py::encommon.utils.stdout.print_ansi 
-[gw0] [ 36%] PASSED encommon/utils/stdout.py::encommon.utils.stdout.print_ansi 
-[gw2] [ 36%] PASSED encommon/times/test/test_timers.py::test_Timers_raises 
-encommon/colors/color.py::encommon.colors.color.Color 
-encommon/utils/match.py::encommon.utils.match.rgxp_match 
-[gw0] [ 37%] PASSED encommon/utils/match.py::encommon.utils.match.rgxp_match 
-encommon/utils/sample.py::encommon.utils.sample.prep_sample 
-[gw0] [ 37%] PASSED encommon/utils/sample.py::encommon.utils.sample.prep_sample 
-[gw2] [ 37%] PASSED encommon/colors/color.py::encommon.colors.color.Color 
-encommon/utils/files.py::encommon.utils.files.save_text 
-encommon/config/logger.py::encommon.config.logger.Logger 
-[gw0] [ 37%] PASSED encommon/utils/files.py::encommon.utils.files.save_text 
-encommon/utils/match.py::encommon.utils.match.fuzz_match 
-[gw2] [ 38%] PASSED encommon/config/logger.py::encommon.config.logger.Logger 
-encommon/types/strings.py::encommon.types.strings.rplstr 
-[gw0] [ 38%] PASSED encommon/utils/match.py::encommon.utils.match.fuzz_match 
-encommon/utils/paths.py::encommon.utils.paths.stats_path 
-[gw2] [ 38%] PASSED encommon/types/strings.py::encommon.types.strings.rplstr 
-encommon/types/notate.py::encommon.types.notate.expate 
-[gw0] [ 39%] PASSED encommon/utils/paths.py::encommon.utils.paths.stats_path 
-[gw2] [ 39%] PASSED encommon/types/notate.py::encommon.types.notate.expate 
-encommon/webkit/test/test_color.py::test_colordiv 
-encommon/times/unitime.py::encommon.times.unitime.unitime 
-[gw2] [ 39%] PASSED encommon/times/unitime.py::encommon.times.unitime.unitime 
-encommon/types/empty.py::encommon.types.empty.EmptyType 
-[gw2] [ 40%] PASSED encommon/types/empty.py::encommon.types.empty.EmptyType 
-encommon/times/utils.py::encommon.times.utils.findtz 
-[gw1] [ 40%] PASSED encommon/webkit/test/test_helpers.py::test_helpers_isquery 
-[gw2] [ 40%] FAILED encommon/times/utils.py::encommon.times.utils.findtz 
-encommon/times/timers.py::encommon.times.timers.Timers 
-encommon/webkit/test/test_helpers.py::test_helpers_isnull 
-[gw3] [ 41%] PASSED encommon/webkit/test/test_default.py::test_default_remClass 
-encommon/webkit/test/test_default.py::test_default_styles 
-[gw0] [ 41%] PASSED encommon/webkit/test/test_color.py::test_colordiv 
-[gw2] [ 41%] PASSED encommon/times/timers.py::encommon.times.timers.Timers 
-encommon/types/strings.py::encommon.types.strings.instr 
-encommon/webkit/test/test_datagrid.py::test_datagrid 
-[gw2] [ 42%] PASSED encommon/types/strings.py::encommon.types.strings.instr 
-encommon/types/strings.py::encommon.types.strings.inrepr 
-[gw2] [ 42%] PASSED encommon/types/strings.py::encommon.types.strings.inrepr 
-encommon/times/window.py::encommon.times.window.Window 
-[gw2] [ 42%] PASSED encommon/times/window.py::encommon.times.window.Window 
-encommon/types/notate.py::encommon.types.notate.getate 
-[gw2] [ 43%] PASSED encommon/types/notate.py::encommon.types.notate.getate 
-encommon/times/utils.py::encommon.times.utils.strftime 
-[gw2] [ 43%] PASSED encommon/times/utils.py::encommon.times.utils.strftime 
-encommon/times/utils.py::encommon.times.utils.utcdatetime 
-[gw2] [ 43%] PASSED encommon/times/utils.py::encommon.times.utils.utcdatetime 
-encommon/colors/test/test_color.py::test_Color_rgb[00ff00-expect4] 
-[gw2] [ 43%] PASSED encommon/colors/test/test_color.py::test_Color_rgb[00ff00-expect4] 
-encommon/colors/test/test_color.py::test_Color_xy[800080-expect10] 
-[gw2] [ 44%] PASSED encommon/colors/test/test_color.py::test_Color_xy[800080-expect10] 
-encommon/colors/test/test_color.py::test_Color_cover 
-[gw2] [ 44%] PASSED encommon/colors/test/test_color.py::test_Color_cover 
-encommon/colors/test/test_color.py::test_Color_hsl[808080-expect6] 
-[gw2] [ 44%] PASSED encommon/colors/test/test_color.py::test_Color_hsl[808080-expect6] 
-encommon/colors/test/test_color.py::test_Color 
-[gw2] [ 45%] PASSED encommon/colors/test/test_color.py::test_Color 
-encommon/colors/test/test_color.py::test_Color_xyz[ff00cc-expect0] 
-[gw2] [ 45%] PASSED encommon/colors/test/test_color.py::test_Color_xyz[ff00cc-expect0] 
-encommon/colors/test/test_color.py::test_Color_rgb[808080-expect6] 
-[gw2] [ 45%] PASSED encommon/colors/test/test_color.py::test_Color_rgb[808080-expect6] 
-encommon/colors/test/test_color.py::test_Color_xy[ff00cc-expect0] 
-[gw2] [ 46%] PASSED encommon/colors/test/test_color.py::test_Color_xy[ff00cc-expect0] 
-encommon/colors/test/test_color.py::test_Color_rgb[800080-expect10] 
-[gw2] [ 46%] PASSED encommon/colors/test/test_color.py::test_Color_rgb[800080-expect10] 
-encommon/colors/test/test_color.py::test_Color_hsl[0000ff-expect5] 
-[gw2] [ 46%] PASSED encommon/colors/test/test_color.py::test_Color_hsl[0000ff-expect5] 
-encommon/colors/test/test_color.py::test_Color_hsl[ff0000-expect3] 
-[gw2] [ 47%] PASSED encommon/colors/test/test_color.py::test_Color_hsl[ff0000-expect3] 
-encommon/colors/test/test_color.py::test_Color_rgb[0000ff-expect5] 
-[gw2] [ 47%] PASSED encommon/colors/test/test_color.py::test_Color_rgb[0000ff-expect5] 
-encommon/colors/test/test_color.py::test_Color_rgb[ff0000-expect3] 
-[gw2] [ 47%] PASSED encommon/colors/test/test_color.py::test_Color_rgb[ff0000-expect3] 
-encommon/colors/test/test_color.py::test_Color_rgb[ffff00-expect7] 
-[gw2] [ 48%] PASSED encommon/colors/test/test_color.py::test_Color_rgb[ffff00-expect7] 
-encommon/colors/test/test_color.py::test_Color_hsl[80007F-expect10] 
-[gw2] [ 48%] PASSED encommon/colors/test/test_color.py::test_Color_hsl[80007F-expect10] 
-encommon/colors/test/test_color.py::test_Color_hsl[ffff00-expect7] 
-[gw2] [ 48%] PASSED encommon/colors/test/test_color.py::test_Color_hsl[ffff00-expect7] 
-encommon/colors/test/test_color.py::test_Color_xy[00ff00-expect4] 
-[gw2] [ 49%] PASSED encommon/colors/test/test_color.py::test_Color_xy[00ff00-expect4] 
-encommon/colors/test/test_color.py::test_Color_xyz[00ff00-expect4] 
-[gw2] [ 49%] PASSED encommon/colors/test/test_color.py::test_Color_xyz[00ff00-expect4] 
-encommon/colors/test/test_color.py::test_Color_rgb[00ffff-expect8] 
-[gw2] [ 49%] PASSED encommon/colors/test/test_color.py::test_Color_rgb[00ffff-expect8] 
-encommon/colors/test/test_color.py::test_Color_xyz[800080-expect10] 
-[gw2] [ 50%] PASSED encommon/colors/test/test_color.py::test_Color_xyz[800080-expect10] 
-encommon/colors/test/test_color.py::test_Color_hsl[00ffff-expect8] 
-[gw2] [ 50%] PASSED encommon/colors/test/test_color.py::test_Color_hsl[00ffff-expect8] 
-encommon/colors/test/test_color.py::test_Color_rgb[ff00ff-expect9] 
-[gw2] [ 50%] PASSED encommon/colors/test/test_color.py::test_Color_rgb[ff00ff-expect9] 
-encommon/colors/test/test_color.py::test_Color_xy[000000-expect2] 
-[gw2] [ 50%] PASSED encommon/colors/test/test_color.py::test_Color_xy[000000-expect2] 
-encommon/colors/test/test_color.py::test_Color_xyz[000000-expect2] 
-[gw2] [ 51%] PASSED encommon/colors/test/test_color.py::test_Color_xyz[000000-expect2] 
-encommon/colors/test/test_color.py::test_Color_xyz[ffffff-expect1] 
-[gw2] [ 51%] PASSED encommon/colors/test/test_color.py::test_Color_xyz[ffffff-expect1] 
-encommon/colors/test/test_color.py::test_Color_hsl[ff00ff-expect9] 
-[gw2] [ 51%] PASSED encommon/colors/test/test_color.py::test_Color_hsl[ff00ff-expect9] 
-encommon/colors/test/test_color.py::test_Color_xy[ffffff-expect1] 
-[gw2] [ 52%] PASSED encommon/colors/test/test_color.py::test_Color_xy[ffffff-expect1] 
-encommon/colors/test/test_color.py::test_Color_xy[ffff00-expect7] 
-[gw2] [ 52%] PASSED encommon/colors/test/test_color.py::test_Color_xy[ffff00-expect7] 
-encommon/colors/test/test_color.py::test_Color_xyz[ffff00-expect7] 
-[gw2] [ 52%] PASSED encommon/colors/test/test_color.py::test_Color_xyz[ffff00-expect7] 
-encommon/colors/test/test_color.py::test_Color_xyz[ff0000-expect3] 
-[gw2] [ 53%] PASSED encommon/colors/test/test_color.py::test_Color_xyz[ff0000-expect3] 
-encommon/colors/test/test_color.py::test_Color_xyz[0000ff-expect5] 
-[gw2] [ 53%] PASSED encommon/colors/test/test_color.py::test_Color_xyz[0000ff-expect5] 
-encommon/colors/test/test_color.py::test_Color_xy[0000ff-expect5] 
-[gw2] [ 53%] PASSED encommon/colors/test/test_color.py::test_Color_xy[0000ff-expect5] 
-encommon/colors/test/test_color.py::test_Color_xy[ff0000-expect3] 
-[gw2] [ 54%] PASSED encommon/colors/test/test_color.py::test_Color_xy[ff0000-expect3] 
-encommon/colors/test/test_color.py::test_Color_xyz[808080-expect6] 
-[gw2] [ 54%] PASSED encommon/colors/test/test_color.py::test_Color_xyz[808080-expect6] 
-encommon/colors/test/test_color.py::test_Color_xy[808080-expect6] 
-[gw2] [ 54%] PASSED encommon/colors/test/test_color.py::test_Color_xy[808080-expect6] 
-encommon/colors/test/test_color.py::test_Color_rgb[ff00cc-expect0] 
-[gw2] [ 55%] PASSED encommon/colors/test/test_color.py::test_Color_rgb[ff00cc-expect0] 
-encommon/colors/test/test_color.py::test_Color_hsl[ff00cc-expect0] 
-[gw2] [ 55%] PASSED encommon/colors/test/test_color.py::test_Color_hsl[ff00cc-expect0] 
-encommon/types/test/test_lists.py::test_fuzzy_list 
-[gw2] [ 55%] PASSED encommon/types/test/test_lists.py::test_fuzzy_list 
-encommon/types/test/test_lists.py::test_dedup_list 
-[gw2] [ 56%] PASSED encommon/types/test/test_lists.py::test_dedup_list 
-encommon/types/test/test_lists.py::test_inlist 
-[gw2] [ 56%] PASSED encommon/types/test/test_lists.py::test_inlist 
-encommon/crypts/test/test_hashes.py::test_Hashes 
-[gw2] [ 56%] PASSED encommon/crypts/test/test_hashes.py::test_Hashes 
-encommon/times/test/test_parse.py::test_shift_time[+1w@h-expect14] 
-[gw1] [ 56%] PASSED encommon/webkit/test/test_helpers.py::test_helpers_isnull 
-[gw2] [ 57%] PASSED encommon/times/test/test_parse.py::test_shift_time[+1w@h-expect14] 
-encommon/times/test/test_parse.py::test_shift_time[-1mon-expect7] 
-[gw2] [ 57%] PASSED encommon/times/test/test_parse.py::test_shift_time[-1mon-expect7] 
-encommon/times/test/test_parse.py::test_shift_time[-1w@h-1w-expect17] 
-[gw2] [ 57%] PASSED encommon/times/test/test_parse.py::test_shift_time[-1w@h-1w-expect17] 
-encommon/times/test/test_parse.py::test_shift_time[-1d@d-30d-expect23] 
-[gw2] [ 58%] PASSED encommon/times/test/test_parse.py::test_shift_time[-1d@d-30d-expect23] 
-encommon/times/test/test_parse.py::test_shift_time[-1d-expect19] 
-[gw2] [ 58%] PASSED encommon/times/test/test_parse.py::test_shift_time[-1d-expect19] 
-encommon/times/test/test_parse.py::test_shift_time[-1w@h-expect15] 
-[gw2] [ 58%] PASSED encommon/times/test/test_parse.py::test_shift_time[-1w@h-expect15] 
-encommon/times/test/test_parse.py::test_shift_time[+1w-expect12] 
-[gw2] [ 59%] PASSED encommon/times/test/test_parse.py::test_shift_time[+1w-expect12] 
-encommon/times/test/test_parse.py::test_shift_time[+1y@s-expect2] 
-[gw2] [ 59%] PASSED encommon/times/test/test_parse.py::test_shift_time[+1y@s-expect2] 
-encommon/times/test/test_parse.py::test_shift_time[+1d@d+30d-expect22] 
-[gw3] [ 59%] PASSED encommon/webkit/test/test_default.py::test_default_styles 
-[gw2] [ 60%] PASSED encommon/times/test/test_parse.py::test_shift_time[+1d@d+30d-expect22] 
-encommon/times/test/test_parse.py::test_shift_time[-1y-expect1] 
-[gw2] [ 60%] PASSED encommon/times/test/test_parse.py::test_shift_time[-1y-expect1] 
-encommon/times/test/test_parse.py::test_shift_time[-1d@d-expect21] 
-[gw2] [ 60%] PASSED encommon/times/test/test_parse.py::test_shift_time[-1d@d-expect21] 
-encommon/times/test/test_parse.py::test_shift_time[+1d@d-expect20] 
-[gw2] [ 61%] PASSED encommon/times/test/test_parse.py::test_shift_time[+1d@d-expect20] 
-encommon/times/test/test_parse.py::test_shift_time[+1y@s+1h-expect4] 
-[gw2] [ 61%] PASSED encommon/times/test/test_parse.py::test_shift_time[+1y@s+1h-expect4] 
-encommon/times/test/test_parse.py::test_shift_time[+1d-expect18] 
-[gw2] [ 61%] PASSED encommon/times/test/test_parse.py::test_shift_time[+1d-expect18] 
-encommon/times/test/test_parse.py::test_shift_time[+1w@h+1w-expect16] 
-encommon/webkit/test/test_helpers.py::test_helpers_isempty 
-[gw2] [ 62%] PASSED encommon/times/test/test_parse.py::test_shift_time[+1w@h+1w-expect16] 
-encommon/times/test/test_parse.py::test_string_time 
-encommon/webkit/test/test_default.py::test_default_addClass 
-[gw2] [ 62%] PASSED encommon/times/test/test_parse.py::test_string_time 
-encommon/times/test/test_parse.py::test_shift_time[-1mon@m-1mon-expect11] 
-[gw2] [ 62%] PASSED encommon/times/test/test_parse.py::test_shift_time[-1mon@m-1mon-expect11] 
-encommon/times/test/test_parse.py::test_shift_time[-1mon@m-expect9] 
-[gw2] [ 62%] PASSED encommon/times/test/test_parse.py::test_shift_time[-1mon@m-expect9] 
-encommon/times/test/test_parse.py::test_parse_time 
-[gw2] [ 63%] PASSED encommon/times/test/test_parse.py::test_parse_time 
-encommon/times/test/test_parse.py::test_shift_time[-1y@s-expect3] 
-[gw2] [ 63%] PASSED encommon/times/test/test_parse.py::test_shift_time[-1y@s-expect3] 
-encommon/times/test/test_parse.py::test_shift_time[+1y-expect0] 
-[gw2] [ 63%] PASSED encommon/times/test/test_parse.py::test_shift_time[+1y-expect0] 
-encommon/times/test/test_parse.py::test_since_time 
-[gw2] [ 64%] PASSED encommon/times/test/test_parse.py::test_since_time 
-encommon/times/test/test_parse.py::test_shift_time[-1y@s-1h-expect5] 
-[gw2] [ 64%] PASSED encommon/times/test/test_parse.py::test_shift_time[-1y@s-1h-expect5] 
-encommon/times/test/test_parse.py::test_shift_time[+1mon@m-expect8] 
-[gw2] [ 64%] PASSED encommon/times/test/test_parse.py::test_shift_time[+1mon@m-expect8] 
-encommon/times/test/test_parse.py::test_shift_time[+1mon@m+1mon-expect10] 
-[gw2] [ 65%] PASSED encommon/times/test/test_parse.py::test_shift_time[+1mon@m+1mon-expect10] 
-encommon/times/test/test_parse.py::test_shift_time[+1mon-expect6] 
-[gw2] [ 65%] PASSED encommon/times/test/test_parse.py::test_shift_time[+1mon-expect6] 
-encommon/times/test/test_parse.py::test_shift_time[-1w-expect13] 
-[gw2] [ 65%] PASSED encommon/times/test/test_parse.py::test_shift_time[-1w-expect13] 
-encommon/utils/test/test_files.py::test_readsave_text 
-[gw2] [ 66%] PASSED encommon/utils/test/test_files.py::test_readsave_text 
-encommon/utils/test/test_files.py::test_append_text 
-[gw2] [ 66%] PASSED encommon/utils/test/test_files.py::test_append_text 
-encommon/webkit/test/test_message.py::test_message 
-[gw1] [ 66%] PASSED encommon/webkit/test/test_helpers.py::test_helpers_isempty 
-[gw0] [ 67%] PASSED encommon/webkit/test/test_datagrid.py::test_datagrid 
-[gw3] [ 67%] PASSED encommon/webkit/test/test_default.py::test_default_addClass 
-encommon/webkit/test/test_helpers.py::test_helpers_islist 
-encommon/webkit/test/test_default.py::test_default_prop 
-encommon/webkit/test/test_statate.py::test_statate 
-[gw2] [ 67%] PASSED encommon/webkit/test/test_message.py::test_message 
-encommon/utils/test/test_diff.py::test_prep_diff 
-[gw2] [ 68%] PASSED encommon/utils/test/test_diff.py::test_prep_diff 
-encommon/times/test/test_time.py::test_Time_tzname 
-[gw2] [ 68%] PASSED encommon/times/test/test_time.py::test_Time_tzname 
-encommon/times/test/test_time.py::test_Time 
-[gw2] [ 68%] PASSED encommon/times/test/test_time.py::test_Time 
-encommon/webkit/test/test_numeric.py::test_numeric_bytes 
-[gw1] [ 68%] PASSED encommon/webkit/test/test_helpers.py::test_helpers_islist 
-[gw3] [ 69%] PASSED encommon/webkit/test/test_default.py::test_default_prop 
-[gw0] [ 69%] PASSED encommon/webkit/test/test_statate.py::test_statate 
-encommon/webkit/test/test_helpers.py::test_helpers_dumps 
-encommon/parse/test/test_patterns.py::test_isvalid_uuid 
-[gw0] [ 69%] PASSED encommon/parse/test/test_patterns.py::test_isvalid_uuid 
-encommon/types/test/test_classes.py::test_clsname 
-encommon/webkit/test/test_default.py::test_default_append 
-[gw0] [ 70%] PASSED encommon/types/test/test_classes.py::test_clsname 
-encommon/types/test/test_classes.py::test_lattrs 
-[gw0] [ 70%] PASSED encommon/types/test/test_classes.py::test_lattrs 
-encommon/colors/test/test_color.py::test_Color_rgb[000000-expect2] 
-[gw0] [ 70%] PASSED encommon/colors/test/test_color.py::test_Color_rgb[000000-expect2] 
-encommon/colors/test/test_color.py::test_Color_rgb[ffffff-expect1] 
-[gw0] [ 71%] PASSED encommon/colors/test/test_color.py::test_Color_rgb[ffffff-expect1] 
-encommon/colors/test/test_color.py::test_Color_hsl[000000-expect2] 
-[gw0] [ 71%] PASSED encommon/colors/test/test_color.py::test_Color_hsl[000000-expect2] 
-encommon/colors/test/test_color.py::test_Color_xy[ff00ff-expect9] 
-[gw0] [ 71%] PASSED encommon/colors/test/test_color.py::test_Color_xy[ff00ff-expect9] 
-encommon/colors/test/test_color.py::test_Color_hsl[ffffff-expect1] 
-[gw0] [ 72%] PASSED encommon/colors/test/test_color.py::test_Color_hsl[ffffff-expect1] 
-encommon/colors/test/test_color.py::test_Color_xyz[ff00ff-expect9] 
-[gw0] [ 72%] PASSED encommon/colors/test/test_color.py::test_Color_xyz[ff00ff-expect9] 
-encommon/colors/test/test_color.py::test_Color_xy[00ffff-expect8] 
-[gw0] [ 72%] PASSED encommon/colors/test/test_color.py::test_Color_xy[00ffff-expect8] 
-encommon/colors/test/test_color.py::test_Color_xyz[00ffff-expect8] 
-[gw0] [ 73%] PASSED encommon/colors/test/test_color.py::test_Color_xyz[00ffff-expect8] 
-encommon/colors/test/test_color.py::test_Color_hsl[00ff00-expect4] 
-[gw0] [ 73%] PASSED encommon/colors/test/test_color.py::test_Color_hsl[00ff00-expect4] 
-encommon/config/test/test_config.py::test_Config 
-[gw0] [ 73%] PASSED encommon/config/test/test_config.py::test_Config 
-encommon/config/test/test_config.py::test_Config_jinja2 
-[gw0] [ 74%] PASSED encommon/config/test/test_config.py::test_Config_jinja2 
-encommon/config/test/test_files.py::test_ConfigFiles 
-[gw2] [ 74%] PASSED encommon/webkit/test/test_numeric.py::test_numeric_bytes 
-[gw0] [ 74%] PASSED encommon/config/test/test_files.py::test_ConfigFiles 
-encommon/config/test/test_files.py::test_ConfigFile 
-[gw0] [ 75%] PASSED encommon/config/test/test_files.py::test_ConfigFile 
-encommon/config/test/test_files.py::test_ConfigFiles_cover 
-[gw0] [ 75%] PASSED encommon/config/test/test_files.py::test_ConfigFiles_cover 
-encommon/webkit/test/test_duration.py::test_duration 
-encommon/webkit/test/test_numeric.py::test_numeric 
-[gw1] [ 75%] PASSED encommon/webkit/test/test_helpers.py::test_helpers_dumps 
-encommon/webkit/test/test_helpers.py::test_helpers_isbool 
-[gw3] [ 75%] PASSED encommon/webkit/test/test_default.py::test_default_append 
-encommon/webkit/test/test_default.py::test_default_attr 
-[gw2] [ 76%] PASSED encommon/webkit/test/test_numeric.py::test_numeric 
-[gw0] [ 76%] PASSED encommon/webkit/test/test_duration.py::test_duration 
-encommon/webkit/test/test_numeric.py::test_numeric_count 
-encommon/times/test/test_windows.py::test_Windows_cover 
-[gw3] [ 76%] PASSED encommon/webkit/test/test_default.py::test_default_attr 
-encommon/webkit/test/test_default.py::test_default_content 
-[gw2] [ 77%] PASSED encommon/webkit/test/test_numeric.py::test_numeric_count 
-encommon/config/test/test_config.py::test_Config_cover 
-[gw2] [ 77%] PASSED encommon/config/test/test_config.py::test_Config_cover 
-encommon/times/test/test_windows.py::test_Windows_raises 
-[gw2] [ 77%] PASSED encommon/times/test/test_windows.py::test_Windows_raises 
-encommon/times/test/test_timer.py::test_Timer 
-[gw1] [ 78%] PASSED encommon/webkit/test/test_helpers.py::test_helpers_isbool 
-encommon/webkit/test/test_helpers.py::test_helpers_istime 
-[gw3] [ 78%] PASSED encommon/webkit/test/test_default.py::test_default_content 
-encommon/webkit/test/test_default.py::test_default_showhide 
-[gw1] [ 78%] PASSED encommon/webkit/test/test_helpers.py::test_helpers_istime 
-encommon/webkit/test/test_helpers.py::test_helpers_loads 
-[gw2] [ 79%] PASSED encommon/times/test/test_timer.py::test_Timer 
-encommon/webkit/test/test_datetime.py::test_datestamp 
-[gw0] [ 79%] PASSED encommon/times/test/test_windows.py::test_Windows_cover 
-encommon/times/test/test_windows.py::test_Windows 
-[gw0] [ 79%] PASSED encommon/times/test/test_windows.py::test_Windows 
-encommon/types/test/test_strings.py::test_rplstr 
-[gw0] [ 80%] PASSED encommon/types/test/test_strings.py::test_rplstr 
-encommon/types/test/test_strings.py::test_strplwr 
-[gw0] [ 80%] PASSED encommon/types/test/test_strings.py::test_strplwr 
-encommon/types/test/test_strings.py::test_hasstr 
-[gw0] [ 80%] PASSED encommon/types/test/test_strings.py::test_hasstr 
-encommon/types/test/test_strings.py::test_instr 
-[gw0] [ 81%] PASSED encommon/types/test/test_strings.py::test_instr 
-encommon/times/test/test_unitime.py::test_unitime 
-[gw0] [ 81%] PASSED encommon/times/test/test_unitime.py::test_unitime 
-encommon/types/test/test_process.py::test_process_keys 
-[gw0] [ 81%] PASSED encommon/types/test/test_process.py::test_process_keys 
-encommon/types/test/test_process.py::test_process 
-[gw0] [ 81%] PASSED encommon/types/test/test_process.py::test_process 
-encommon/types/test/test_process.py::test_prune 
-[gw0] [ 82%] PASSED encommon/types/test/test_process.py::test_prune 
-[gw3] [ 82%] PASSED encommon/webkit/test/test_default.py::test_default_showhide 
-encommon/types/test/test_process.py::test_process_types 
-[gw0] [ 82%] PASSED encommon/types/test/test_process.py::test_process_types 
-encommon/types/test/test_process.py::test_process_values 
-[gw0] [ 83%] PASSED encommon/types/test/test_process.py::test_process_values 
-encommon/config/test/test_logger.py::test_Message 
-[gw0] [ 83%] PASSED encommon/config/test/test_logger.py::test_Message 
-encommon/config/test/test_logger.py::test_Logger 
-[gw0] [ 83%] PASSED encommon/config/test/test_logger.py::test_Logger 
-encommon/config/test/test_logger.py::test_Logger_cover 
-[gw0] [ 84%] PASSED encommon/config/test/test_logger.py::test_Logger_cover 
-encommon/types/test/test_notate.py::test_getate 
-encommon/parse/test/test_jinja2.py::test_Jinja2_parse[-01--01] 
-[gw0] [ 84%] PASSED encommon/types/test/test_notate.py::test_getate 
-encommon/types/test/test_notate.py::test_delate 
-[gw3] [ 84%] PASSED encommon/parse/test/test_jinja2.py::test_Jinja2_parse[-01--01] 
-encommon/parse/test/test_jinja2.py::test_Jinja2_parse[01-01] 
-[gw0] [ 85%] PASSED encommon/types/test/test_notate.py::test_delate 
-[gw3] [ 85%] PASSED encommon/parse/test/test_jinja2.py::test_Jinja2_parse[01-01] 
-encommon/parse/test/test_jinja2.py::test_Jinja2_parse[value4-expect4] 
-[gw3] [ 85%] PASSED encommon/parse/test/test_jinja2.py::test_Jinja2_parse[value4-expect4] 
-encommon/types/test/test_notate.py::test_expate_cover 
-encommon/parse/test/test_jinja2.py::test_Jinja2_parse[{{ "1" | float }}-1.0] 
-[gw0] [ 86%] PASSED encommon/types/test/test_notate.py::test_expate_cover 
-encommon/types/test/test_notate.py::test_impate_raises 
-[gw0] [ 86%] PASSED encommon/types/test/test_notate.py::test_impate_raises 
-encommon/types/test/test_notate.py::test_expate 
-[gw3] [ 86%] PASSED encommon/parse/test/test_jinja2.py::test_Jinja2_parse[{{ "1" | float }}-1.0] 
-encommon/parse/test/test_jinja2.py::test_Jinja2_parse[{{ 0 | Time }}-1970-01-01T00:00:00.000000+0000] 
-[gw3] [ 87%] PASSED encommon/parse/test/test_jinja2.py::test_Jinja2_parse[{{ 0 | Time }}-1970-01-01T00:00:00.000000+0000] 
-[gw0] [ 87%] PASSED encommon/types/test/test_notate.py::test_expate 
-encommon/types/test/test_notate.py::test_setate_raises 
-encommon/parse/test/test_jinja2.py::test_Jinja2_parse[[1, 2]-expect15] 
-[gw0] [ 87%] PASSED encommon/types/test/test_notate.py::test_setate_raises 
-[gw3] [ 87%] PASSED encommon/parse/test/test_jinja2.py::test_Jinja2_parse[[1, 2]-expect15] 
+encommon/parse/test/test_network.py::test_isvalid_socket[False-None] 
+encommon/parse/test/test_network.py::test_isvalid_mac[False-1_0] 
+encommon/parse/test/test_network.py::test_get_port_int[0-0] 
+[gw1] [  0%] PASSED encommon/parse/test/test_network.py::test_isvalid_socket[False-None] 
+[gw3] [  0%] PASSED encommon/parse/test/test_network.py::test_isvalid_mac[False-1_0] 
+[gw0] [  0%] PASSED encommon/crypts/test/test_crypts.py::test_Crypts 
+encommon/crypts/test/test_crypts.py::test_Crypts_cover 
+encommon/parse/test/test_network.py::test_isvalid_ipv4[True-1.2.3.4] 
+[gw0] [  0%] PASSED encommon/crypts/test/test_crypts.py::test_Crypts_cover 
+encommon/parse/test/test_network.py::test_isvalid_mac[True-af:af:af:af:af:af] 
+encommon/crypts/test/test_crypts.py::test_Crypts_raises 
+[gw2] [  0%] PASSED encommon/parse/test/test_network.py::test_get_port_int[0-0] 
+encommon/parse/test/test_network.py::test_get_connect_str[host.domain.tld:443- Host.Domain.TLD:443 ] 
+[gw3] [  0%] PASSED encommon/parse/test/test_network.py::test_isvalid_ipv4[True-1.2.3.4] 
+[gw2] [  0%] PASSED encommon/parse/test/test_network.py::test_get_connect_str[host.domain.tld:443- Host.Domain.TLD:443 ] 
+[gw0] [  1%] PASSED encommon/crypts/test/test_crypts.py::test_Crypts_raises 
+encommon/parse/test/test_network.py::test_get_ipv4_str[1.2.3.4-:ffff:1.2.3.4] 
+[gw1] [  1%] PASSED encommon/parse/test/test_network.py::test_isvalid_mac[True-af:af:af:af:af:af] 
+encommon/parse/test/test_network.py::test_Network_ipv4 
+[gw3] [  1%] PASSED encommon/parse/test/test_network.py::test_get_ipv4_str[1.2.3.4-:ffff:1.2.3.4] 
+[gw2] [  1%] PASSED encommon/parse/test/test_network.py::test_Network_ipv4 
+encommon/parse/test/test_network.py::test_isvalid_ip[False-] 
+encommon/crypts/test/test_crypts.py::test_Crypts_iterate[foo-default] 
+[gw0] [  1%] PASSED encommon/crypts/test/test_crypts.py::test_Crypts_iterate[foo-default] 
+encommon/crypts/test/test_crypts.py::test_Crypts_iterate[foo-secrets] 
+encommon/parse/test/test_network.py::test_get_mac_str[af-af-af-af-af-af-afafafafafaf] 
+[gw3] [  1%] PASSED encommon/parse/test/test_network.py::test_get_mac_str[af-af-af-af-af-af-afafafafafaf] 
+encommon/parse/test/test_network.py::test_isunspecified_ip[True-0.0.0.0/32] 
+[gw2] [  1%] PASSED encommon/parse/test/test_network.py::test_isunspecified_ip[True-0.0.0.0/32] 
+[gw0] [  1%] PASSED encommon/crypts/test/test_crypts.py::test_Crypts_iterate[foo-secrets] 
+[gw1] [  2%] PASSED encommon/parse/test/test_network.py::test_isvalid_ip[False-] 
+encommon/parse/test/test_network.py::test_isvalid_port[True-100] 
+encommon/parse/test/test_network.py::test_isvalid_ip[True-fe80:0::/64] 
+encommon/parse/test/test_network.py::test_isvalid_mac[False-1_1] 
+[gw2] [  2%] PASSED encommon/parse/test/test_network.py::test_isvalid_port[True-100] 
+[gw3] [  2%] PASSED encommon/parse/test/test_network.py::test_isvalid_mac[False-1_1] 
+encommon/parse/test/test_network.py::test_get_ip_str[1.2.3.4/24-1.2.3.4/24] 
+encommon/parse/test/test_network.py::test_get_invalid[get_socket_str-/var/run/x.sock] 
+[gw0] [  2%] PASSED encommon/parse/test/test_network.py::test_isvalid_ip[True-fe80:0::/64] 
+encommon/parse/test/test_network.py::test_isunspecified_ip[False-None] 
+[gw2] [  2%] PASSED encommon/parse/test/test_network.py::test_get_invalid[get_socket_str-/var/run/x.sock] 
+encommon/parse/test/test_network.py::test_get_ipv4_str[1.2.3.4/32-1.2.3.4/32] 
+[gw3] [  2%] PASSED encommon/parse/test/test_network.py::test_isunspecified_ip[False-None] 
+[gw1] [  2%] PASSED encommon/parse/test/test_network.py::test_get_ip_str[1.2.3.4/24-1.2.3.4/24] 
+[gw2] [  2%] PASSED encommon/parse/test/test_network.py::test_get_ipv4_str[1.2.3.4/32-1.2.3.4/32] 
+encommon/parse/test/test_network.py::test_isvalid_port[True-1_0] 
+encommon/parse/test/test_network.py::test_get_connect_str[localhost- localhost ] 
+[gw0] [  3%] PASSED encommon/parse/test/test_network.py::test_get_connect_str[localhost- localhost ] 
+encommon/parse/test/test_network.py::test_isvalid_port[True-0] 
+encommon/parse/test/test_network.py::test_isvalid_socket[False-] 
+[gw3] [  3%] PASSED encommon/parse/test/test_network.py::test_isvalid_port[True-1_0] 
+[gw0] [  3%] PASSED encommon/parse/test/test_network.py::test_isvalid_port[True-0] 
+encommon/parse/test/test_network.py::test_isvalid_ipv6[False-1.2.3.4/32] 
+encommon/parse/test/test_network.py::test_get_invalid[get_mac_str-None] 
+[gw3] [  3%] PASSED encommon/parse/test/test_network.py::test_isvalid_ipv6[False-1.2.3.4/32] 
+[gw2] [  3%] PASSED encommon/parse/test/test_network.py::test_isvalid_socket[False-] 
+encommon/parse/test/test_network.py::test_get_invalid[get_port_int-65536] 
+[gw2] [  3%] PASSED encommon/parse/test/test_network.py::test_get_invalid[get_port_int-65536] 
+[gw1] [  3%] PASSED encommon/parse/test/test_network.py::test_get_invalid[get_mac_str-None] 
+encommon/parse/test/test_network.py::test_isvalid_ipv6[False-1.2.3.4] 
+[gw0] [  3%] PASSED encommon/parse/test/test_network.py::test_isvalid_ipv6[False-1.2.3.4] 
+encommon/parse/test/test_network.py::test_isvalid_mac[False-1.2.3.4] 
+encommon/parse/test/test_network.py::test_isvalid_ip[True-value11] 
+encommon/parse/test/test_network.py::test_isunspecified_ip[True- 0.0.0.0 ] 
+[gw2] [  4%] PASSED encommon/parse/test/test_network.py::test_isunspecified_ip[True- 0.0.0.0 ] 
+[gw0] [  4%] PASSED encommon/parse/test/test_network.py::test_isvalid_mac[False-1.2.3.4] 
+encommon/parse/test/test_network.py::test_isunspecified_ip[True-::/128] 
+[gw3] [  4%] PASSED encommon/parse/test/test_network.py::test_isvalid_ip[True-value11] 
+encommon/parse/test/test_network.py::test_isvalid_socket[False-unix:///bad space.sock] 
+encommon/parse/test/test_network.py::test_get_ip_str[2001:db8::-2001:DB8::] 
+encommon/parse/test/test_network.py::test_isvalid_cidr[True-2001:db8::1/128] 
+[gw2] [  4%] PASSED encommon/parse/test/test_network.py::test_isunspecified_ip[True-::/128] 
+encommon/parse/test/test_network.py::test_get_ip_str[fe80:0::a31e-fe80:0::a31e] 
+[gw1] [  4%] PASSED encommon/parse/test/test_network.py::test_get_ip_str[2001:db8::-2001:DB8::] 
+[gw0] [  4%] PASSED encommon/parse/test/test_network.py::test_isvalid_socket[False-unix:///bad space.sock] 
+encommon/parse/test/test_network.py::test_isvalid_connect[True-1] 
+[gw3] [  4%] PASSED encommon/parse/test/test_network.py::test_isvalid_cidr[True-2001:db8::1/128] 
+encommon/parse/test/test_network.py::test_Network 
+encommon/parse/test/test_network.py::test_insubnet_ip 
+[gw2] [  4%] PASSED encommon/parse/test/test_network.py::test_get_ip_str[fe80:0::a31e-fe80:0::a31e] 
+encommon/parse/test/test_network.py::test_isvalid_connect[True-localhost:9200] 
+[gw0] [  5%] PASSED encommon/parse/test/test_network.py::test_isvalid_connect[True-1] 
+encommon/parse/test/test_network.py::test_isvalid_connect[False-host name] 
+[gw0] [  5%] PASSED encommon/parse/test/test_network.py::test_isvalid_connect[False-host name] 
+encommon/parse/test/test_network.py::test_isvalid_ip[False-456.1.2.3] 
+[gw0] [  5%] PASSED encommon/parse/test/test_network.py::test_isvalid_ip[False-456.1.2.3] 
+[gw3] [  5%] PASSED encommon/parse/test/test_network.py::test_Network 
+encommon/parse/test/test_network.py::test_get_invalid[get_ipv4_str-None] 
+[gw3] [  5%] PASSED encommon/parse/test/test_network.py::test_get_invalid[get_ipv4_str-None] 
+[gw2] [  5%] PASSED encommon/parse/test/test_network.py::test_isvalid_connect[True-localhost:9200] 
+encommon/parse/test/test_network.py::test_get_raises[get_connect_str-None] 
+[gw2] [  5%] PASSED encommon/parse/test/test_network.py::test_get_raises[get_connect_str-None] 
+encommon/parse/test/test_network.py::test_get_invalid[get_ip_str-456.1.2.3] 
+[gw2] [  5%] PASSED encommon/parse/test/test_network.py::test_get_invalid[get_ip_str-456.1.2.3] 
+encommon/parse/test/test_network.py::test_isvalid_mac[False-az:az:az:az:az:az] 
+encommon/parse/test/test_network.py::test_get_ip_str[2001:db8::1/128-value5] 
+encommon/parse/test/test_network.py::test_isunspecified_ip[True-0.0.0.0] 
+[gw1] [  6%] PASSED encommon/parse/test/test_network.py::test_insubnet_ip 
+encommon/parse/test/test_network.py::test_isvalid_ipv6[False-value3] 
+[gw0] [  6%] PASSED encommon/parse/test/test_network.py::test_isvalid_mac[False-az:az:az:az:az:az] 
+encommon/parse/test/test_network.py::test_get_raises[get_ipv6_str-None] 
+[gw0] [  6%] PASSED encommon/parse/test/test_network.py::test_get_raises[get_ipv6_str-None] 
+[gw1] [  6%] PASSED encommon/parse/test/test_network.py::test_isvalid_ipv6[False-value3] 
+[gw3] [  6%] PASSED encommon/parse/test/test_network.py::test_get_ip_str[2001:db8::1/128-value5] 
+encommon/parse/test/test_network.py::test_get_invalid[get_cidr_str-None] 
+encommon/parse/test/test_network.py::test_isvalid_cidr[False-456.1.2.3/24] 
+[gw2] [  6%] PASSED encommon/parse/test/test_network.py::test_isunspecified_ip[True-0.0.0.0] 
+encommon/parse/test/test_network.py::test_get_cidr_str[1.2.3.4/32-1.2.3.4/32] 
+[gw2] [  6%] PASSED encommon/parse/test/test_network.py::test_get_cidr_str[1.2.3.4/32-1.2.3.4/32] 
+[gw3] [  6%] PASSED encommon/parse/test/test_network.py::test_get_invalid[get_cidr_str-None] 
+encommon/parse/test/test_network.py::test_isvalid_port[False-None] 
+encommon/parse/test/test_network.py::test_isvalid_mac[False-azazazazazaz] 
+encommon/parse/test/test_network.py::test_get_cidr_str[1.2.3.0/24-1.2.3.0/24] 
+[gw0] [  7%] PASSED encommon/parse/test/test_network.py::test_isvalid_cidr[False-456.1.2.3/24] 
+encommon/parse/test/test_network.py::test_get_mac_str[af-af-af-af-af-af-af-af-af-af-af-af] 
+[gw2] [  7%] PASSED encommon/parse/test/test_network.py::test_isvalid_port[False-None] 
+encommon/parse/test/test_network.py::test_isvalid_ip[True-1.2.3.4/24] 
+[gw0] [  7%] PASSED encommon/parse/test/test_network.py::test_get_mac_str[af-af-af-af-af-af-af-af-af-af-af-af] 
+[gw3] [  7%] PASSED encommon/parse/test/test_network.py::test_get_cidr_str[1.2.3.0/24-1.2.3.0/24] 
+[gw1] [  7%] PASSED encommon/parse/test/test_network.py::test_isvalid_mac[False-azazazazazaz] 
+[gw2] [  7%] PASSED encommon/parse/test/test_network.py::test_isvalid_ip[True-1.2.3.4/24] 
+encommon/parse/test/test_network.py::test_isvalid_ip[True-fe80:0::a31e] 
+encommon/parse/test/test_network.py::test_isunspecified_ip[False-] 
+[gw0] [  7%] PASSED encommon/parse/test/test_network.py::test_isunspecified_ip[False-] 
+encommon/parse/test/test_network.py::test_get_raises[get_ipv4_str-None] 
+encommon/parse/test/test_network.py::test_get_port_int[65535-65535] 
+[gw3] [  7%] PASSED encommon/parse/test/test_network.py::test_isvalid_ip[True-fe80:0::a31e] 
+encommon/parse/test/test_network.py::test_isvalid_mac[False-azaz.azaz.azaz] 
+[gw2] [  8%] PASSED encommon/parse/test/test_network.py::test_get_port_int[65535-65535] 
+encommon/parse/test/test_network.py::test_get_invalid[get_ipv6_str-1.2.3.4] 
+encommon/parse/test/test_network.py::test_isvalid_connect[True-1.2.3.4:9200] 
+[gw0] [  8%] PASSED encommon/parse/test/test_network.py::test_isvalid_connect[True-1.2.3.4:9200] 
+[gw1] [  8%] PASSED encommon/parse/test/test_network.py::test_get_raises[get_ipv4_str-None] 
+[gw3] [  8%] PASSED encommon/parse/test/test_network.py::test_isvalid_mac[False-azaz.azaz.azaz] 
+[gw2] [  8%] PASSED encommon/parse/test/test_network.py::test_get_invalid[get_ipv6_str-1.2.3.4] 
+encommon/parse/test/test_network.py::test_isvalid_socket[False-1_0] 
+encommon/parse/test/test_network.py::test_get_raises[get_ip_str-None] 
+encommon/parse/test/test_network.py::test_isvalid_connect[False-host:] 
+[gw0] [  8%] PASSED encommon/parse/test/test_network.py::test_get_raises[get_ip_str-None] 
+encommon/parse/test/test_network.py::test_get_ip_str[1.2.3.4-1.2.3.4] 
+[gw2] [  8%] PASSED encommon/parse/test/test_network.py::test_isvalid_connect[False-host:] 
+encommon/parse/test/test_network.py::test_isvalid_ip[True-127.0.0.1] 
+encommon/parse/test/test_network.py::test_isvalid_port[False--1] 
+[gw3] [  8%] PASSED encommon/parse/test/test_network.py::test_isvalid_socket[False-1_0] 
+encommon/parse/test/test_network.py::test_isvalid_mac[True-afafafafafaf] 
+[gw0] [  9%] PASSED encommon/parse/test/test_network.py::test_isvalid_ip[True-127.0.0.1] 
+[gw2] [  9%] PASSED encommon/parse/test/test_network.py::test_isvalid_port[False--1] 
+encommon/parse/test/test_network.py::test_get_raises[get_mac_str-azazazazazaz] 
+[gw3] [  9%] PASSED encommon/parse/test/test_network.py::test_isvalid_mac[True-afafafafafaf] 
+encommon/parse/test/test_network.py::test_get_raises[get_ip_str-456.1.2.3] 
+[gw1] [  9%] PASSED encommon/parse/test/test_network.py::test_get_ip_str[1.2.3.4-1.2.3.4] 
+encommon/parse/test/test_network.py::test_isvalid_socket[False-tcp://localhost:3306] 
+[gw0] [  9%] PASSED encommon/parse/test/test_network.py::test_isvalid_socket[False-tcp://localhost:3306] 
+encommon/parse/test/test_network.py::test_isvalid_ipv4[False-2001:4860:4860::8888] 
+[gw2] [  9%] PASSED encommon/parse/test/test_network.py::test_get_raises[get_mac_str-azazazazazaz] 
+encommon/parse/test/test_network.py::test_isvalid_ip[True-1.2.3.4] 
+[gw2] [  9%] PASSED encommon/parse/test/test_network.py::test_isvalid_ip[True-1.2.3.4] 
+[gw3] [  9%] PASSED encommon/parse/test/test_network.py::test_get_raises[get_ip_str-456.1.2.3] 
+encommon/parse/test/test_network.py::test_get_invalid[get_connect_str-None] 
+[gw3] [ 10%] PASSED encommon/parse/test/test_network.py::test_get_invalid[get_connect_str-None] 
+encommon/parse/test/test_network.py::test_isunspecified_ip[True-0.0.0.0/0] 
+[gw1] [ 10%] PASSED encommon/parse/test/test_network.py::test_isvalid_ipv4[False-2001:4860:4860::8888] 
+encommon/parse/test/test_network.py::test_isunspecified_ip[False-1_0] 
+encommon/parse/test/test_network.py::test_isvalid_cidr[False-hostname/24] 
+[gw0] [ 10%] PASSED encommon/parse/test/test_network.py::test_isvalid_cidr[False-hostname/24] 
+encommon/parse/test/test_network.py::test_get_ip_str[2001:db8::/64-value6] 
+[gw0] [ 10%] PASSED encommon/parse/test/test_network.py::test_get_ip_str[2001:db8::/64-value6] 
+encommon/parse/test/test_network.py::test_isvalid_port[False-65537] 
+[gw2] [ 10%] PASSED encommon/parse/test/test_network.py::test_isunspecified_ip[True-0.0.0.0/0] 
+encommon/parse/test/test_network.py::test_isunspecified_ip[True-value6] 
+[gw3] [ 10%] PASSED encommon/parse/test/test_network.py::test_isunspecified_ip[False-1_0] 
+encommon/parse/test/test_network.py::test_isunspecified_ip[False-10.0.0.5] 
+[gw1] [ 10%] PASSED encommon/parse/test/test_network.py::test_isvalid_port[False-65537] 
+[gw2] [ 10%] PASSED encommon/parse/test/test_network.py::test_isunspecified_ip[True-value6] 
+[gw0] [ 11%] PASSED encommon/parse/test/test_network.py::test_isunspecified_ip[False-10.0.0.5] 
+encommon/parse/test/test_network.py::test_get_raises[get_connect_str-https://host:9200] 
+encommon/parse/test/test_network.py::test_isvalid_ipv6[True-2001:4860:4860::8888/128] 
+encommon/parse/test/test_network.py::test_isvalid_ipv4[True-1.2.3.4/32] 
+[gw2] [ 11%] PASSED encommon/parse/test/test_network.py::test_get_raises[get_connect_str-https://host:9200] 
+[gw3] [ 11%] PASSED encommon/parse/test/test_network.py::test_isvalid_ipv6[True-2001:4860:4860::8888/128] 
+encommon/parse/test/test_network.py::test_isvalid_ipv4[False-2001:4860:4860::8888/128] 
+encommon/parse/test/test_network.py::test_isunspecified_ip[False-127.0.0.1] 
+[gw0] [ 11%] PASSED encommon/parse/test/test_network.py::test_isvalid_ipv4[True-1.2.3.4/32] 
+encommon/parse/test/test_network.py::test_get_invalid[get_port_int-None] 
+encommon/parse/test/test_network.py::test_isvalid_mac[False-] 
+[gw3] [ 11%] PASSED encommon/parse/test/test_network.py::test_get_invalid[get_port_int-None] 
+[gw1] [ 11%] PASSED encommon/parse/test/test_network.py::test_isunspecified_ip[False-127.0.0.1] 
+encommon/parse/test/test_network.py::test_get_invalid[get_connect_str-https://host:9200] 
+[gw0] [ 11%] PASSED encommon/parse/test/test_network.py::test_isvalid_mac[False-] 
+encommon/parse/test/test_network.py::test_isvalid_cidr[False-] 
+encommon/parse/test/test_network.py::test_isunspecified_ip[False-2001:db8::] 
+[gw2] [ 11%] PASSED encommon/parse/test/test_network.py::test_isvalid_ipv4[False-2001:4860:4860::8888/128] 
+encommon/parse/test/test_network.py::test_isvalid_ip[True-2001:4860:4860::8888] 
+[gw2] [ 12%] PASSED encommon/parse/test/test_network.py::test_isvalid_ip[True-2001:4860:4860::8888] 
+encommon/parse/test/test_network.py::test_isvalid_ip[False-afafafafafaf] 
+[gw3] [ 12%] PASSED encommon/parse/test/test_network.py::test_get_invalid[get_connect_str-https://host:9200] 
+[gw0] [ 12%] PASSED encommon/parse/test/test_network.py::test_isvalid_cidr[False-] 
+encommon/parse/test/test_network.py::test_isvalid_ipv4[True-value2] 
+encommon/parse/test/test_network.py::test_isvalid_ip[True-value13] 
+[gw2] [ 12%] PASSED encommon/parse/test/test_network.py::test_isvalid_ip[False-afafafafafaf] 
+encommon/parse/test/test_network.py::test_get_invalid[get_socket_str-None] 
+[gw0] [ 12%] PASSED encommon/parse/test/test_network.py::test_isvalid_ipv4[True-value2] 
+[gw3] [ 12%] PASSED encommon/parse/test/test_network.py::test_isvalid_ip[True-value13] 
+encommon/parse/test/test_network.py::test_isvalid_socket[True-unix:///var/run/mysqld/mysqld.sock] 
+encommon/parse/test/test_network.py::test_isvalid_ip[False-afaf.afaf.afaf] 
+[gw1] [ 12%] PASSED encommon/parse/test/test_network.py::test_isunspecified_ip[False-2001:db8::] 
+[gw2] [ 12%] PASSED encommon/parse/test/test_network.py::test_get_invalid[get_socket_str-None] 
+[gw0] [ 13%] PASSED encommon/parse/test/test_network.py::test_isvalid_ip[False-afaf.afaf.afaf] 
+encommon/parse/test/test_network.py::test_get_cidr_str[1.2.3.0/24- 1.2.3.0/24 ] 
+encommon/parse/test/test_network.py::test_isvalid_cidr[False-1_0] 
+[gw3] [ 13%] PASSED encommon/parse/test/test_network.py::test_isvalid_socket[True-unix:///var/run/mysqld/mysqld.sock] 
+encommon/parse/test/test_network.py::test_get_ipv6_str[2001:db8::-2001:DB8::] 
+[gw2] [ 13%] PASSED encommon/parse/test/test_network.py::test_get_cidr_str[1.2.3.0/24- 1.2.3.0/24 ] 
+encommon/parse/test/test_network.py::test_isvalid_ip[False-None] 
+encommon/parse/test/test_network.py::test_isvalid_cidr[False-2001:db8::1/64] 
+[gw3] [ 13%] PASSED encommon/parse/test/test_network.py::test_get_ipv6_str[2001:db8::-2001:DB8::] 
+[gw2] [ 13%] PASSED encommon/parse/test/test_network.py::test_isvalid_ip[False-None] 
+[gw1] [ 13%] PASSED encommon/parse/test/test_network.py::test_isvalid_cidr[False-1_0] 
+encommon/parse/test/test_network.py::test_isvalid_connect[False-2001:db8::1] 
+[gw3] [ 13%] PASSED encommon/parse/test/test_network.py::test_isvalid_connect[False-2001:db8::1] 
+[gw0] [ 13%] PASSED encommon/parse/test/test_network.py::test_isvalid_cidr[False-2001:db8::1/64] 
+encommon/parse/test/test_network.py::test_isvalid_mac[False-None] 
+[gw0] [ 14%] PASSED encommon/parse/test/test_network.py::test_isvalid_mac[False-None] 
+encommon/parse/test/test_network.py::test_isvalid_cidr[True-1.2.3.4/32] 
+encommon/parse/test/test_network.py::test_isvalid_cidr[False-1.2.3.4/24] 
+[gw1] [ 14%] PASSED encommon/parse/test/test_network.py::test_isvalid_cidr[False-1.2.3.4/24] 
+encommon/parse/test/test_network.py::test_get_raises[get_ipv4_str-2001:db8::] 
+[gw2] [ 14%] PASSED encommon/parse/test/test_network.py::test_get_raises[get_ipv4_str-2001:db8::] 
+encommon/parse/test/test_network.py::test_get_raises[get_socket_str-None] 
+[gw0] [ 14%] PASSED encommon/parse/test/test_network.py::test_isvalid_cidr[True-1.2.3.4/32] 
+encommon/parse/test/test_network.py::test_isvalid_ipv6[True-2001:4860:4860::8888] 
+[gw3] [ 14%] PASSED encommon/parse/test/test_network.py::test_isvalid_ipv6[True-2001:4860:4860::8888] 
+encommon/parse/test/test_network.py::test_isunspecified_ip[False-::1] 
+encommon/parse/test/test_network.py::test_isvalid_mac[False-az.az.az.az.az.az] 
+encommon/parse/test/test_network.py::test_isvalid_ip[False-value14] 
+[gw2] [ 14%] PASSED encommon/parse/test/test_network.py::test_get_raises[get_socket_str-None] 
+encommon/parse/test/test_network.py::test_get_socket_str[unix:///var/run/mysqld/mysqld.sock-unix:///var/run/mysqld/mysqld.sock] 
+[gw2] [ 14%] PASSED encommon/parse/test/test_network.py::test_get_socket_str[unix:///var/run/mysqld/mysqld.sock-unix:///var/run/mysqld/mysqld.sock] 
+encommon/parse/test/test_network.py::test_isvalid_socket[False-/var/run/mysqld/mysqld.sock] 
+[gw0] [ 14%] PASSED encommon/parse/test/test_network.py::test_isvalid_mac[False-az.az.az.az.az.az] 
+encommon/parse/test/test_network.py::test_isvalid_ip[False-1_1] 
+[gw1] [ 15%] PASSED encommon/parse/test/test_network.py::test_isunspecified_ip[False-::1] 
+[gw3] [ 15%] PASSED encommon/parse/test/test_network.py::test_isvalid_ip[False-value14] 
+encommon/parse/test/test_network.py::test_get_raises[get_ipv6_str-1.2.3.4] 
+[gw0] [ 15%] PASSED encommon/parse/test/test_network.py::test_isvalid_ip[False-1_1] 
+encommon/parse/test/test_network.py::test_isunspecified_ip[False-0.0.0.1] 
+[gw2] [ 15%] PASSED encommon/parse/test/test_network.py::test_isvalid_socket[False-/var/run/mysqld/mysqld.sock] 
+encommon/parse/test/test_network.py::test_isvalid_port[True-1_1] 
+[gw3] [ 15%] PASSED encommon/parse/test/test_network.py::test_get_raises[get_ipv6_str-1.2.3.4] 
+encommon/parse/test/test_network.py::test_isvalid_port[False-] 
+encommon/parse/test/test_network.py::test_get_ipv6_str[2001:db8::1/128-value2] 
+[gw0] [ 15%] PASSED encommon/parse/test/test_network.py::test_get_ipv6_str[2001:db8::1/128-value2] 
+encommon/parse/test/test_network.py::test_isvalid_mac[True-af-af-af-af-af-af] 
+[gw2] [ 15%] PASSED encommon/parse/test/test_network.py::test_isvalid_port[True-1_1] 
+encommon/parse/test/test_network.py::test_get_socket_str[unix:///Tmp/Redis.sock- unix:///Tmp/Redis.sock ] 
+[gw3] [ 15%] PASSED encommon/parse/test/test_network.py::test_isvalid_port[False-] 
+encommon/parse/test/test_network.py::test_isvalid_connect[True-host.domain.tld:443] 
+[gw2] [ 16%] PASSED encommon/parse/test/test_network.py::test_get_socket_str[unix:///Tmp/Redis.sock- unix:///Tmp/Redis.sock ] 
+[gw1] [ 16%] PASSED encommon/parse/test/test_network.py::test_isunspecified_ip[False-0.0.0.1] 
+encommon/parse/test/test_network.py::test_isvalid_cidr[True-10.0.0.0/8] 
+encommon/parse/test/test_network.py::test_get_mac_str[af-af-af-af-af-af-af:af:af:af:af:af] 
+[gw0] [ 16%] PASSED encommon/parse/test/test_network.py::test_isvalid_mac[True-af-af-af-af-af-af] 
+encommon/parse/test/test_network.py::test_get_ip_str[1.2.3.4- 1.2.3.4 ] 
+[gw2] [ 16%] PASSED encommon/parse/test/test_network.py::test_isvalid_cidr[True-10.0.0.0/8] 
+[gw0] [ 16%] PASSED encommon/parse/test/test_network.py::test_get_ip_str[1.2.3.4- 1.2.3.4 ] 
+encommon/parse/test/test_network.py::test_get_invalid[get_ip_str-None] 
+[gw3] [ 16%] PASSED encommon/parse/test/test_network.py::test_isvalid_connect[True-host.domain.tld:443] 
+encommon/parse/test/test_network.py::test_isvalid_ip[True-value12] 
+[gw2] [ 16%] PASSED encommon/parse/test/test_network.py::test_get_invalid[get_ip_str-None] 
+encommon/parse/test/test_network.py::test_isvalid_connect[False-None] 
+encommon/parse/test/test_network.py::test_isvalid_ip[False-1_0] 
+[gw0] [ 16%] PASSED encommon/parse/test/test_network.py::test_isvalid_ip[False-1_0] 
+[gw3] [ 17%] PASSED encommon/parse/test/test_network.py::test_isvalid_ip[True-value12] 
+encommon/parse/test/test_network.py::test_isvalid_connect[True-1.2.3.4] 
+[gw1] [ 17%] PASSED encommon/parse/test/test_network.py::test_get_mac_str[af-af-af-af-af-af-af:af:af:af:af:af] 
+[gw2] [ 17%] PASSED encommon/parse/test/test_network.py::test_isvalid_connect[False-None] 
+encommon/parse/test/test_network.py::test_get_ipv4_str[1.2.3.4/32-value3] 
+encommon/parse/test/test_network.py::test_get_ipv6_str[2001:db8::/64-2001:db8::/64] 
+[gw0] [ 17%] PASSED encommon/parse/test/test_network.py::test_get_ipv6_str[2001:db8::/64-2001:db8::/64] 
+encommon/parse/test/test_network.py::test_get_invalid[get_cidr_str-1.2.3.4/24] 
+[gw2] [ 17%] PASSED encommon/parse/test/test_network.py::test_get_ipv4_str[1.2.3.4/32-value3] 
+encommon/parse/test/test_network.py::test_get_raises[get_cidr_str-None] 
+[gw1] [ 17%] PASSED encommon/parse/test/test_network.py::test_get_raises[get_cidr_str-None] 
+encommon/parse/test/test_network.py::test_isvalid_port[True-65535] 
+[gw3] [ 17%] PASSED encommon/parse/test/test_network.py::test_isvalid_connect[True-1.2.3.4] 
+[gw2] [ 17%] PASSED encommon/parse/test/test_network.py::test_isvalid_port[True-65535] 
+[gw0] [ 18%] PASSED encommon/parse/test/test_network.py::test_get_invalid[get_cidr_str-1.2.3.4/24] 
+encommon/parse/test/test_network.py::test_get_connect_str[1.2.3.4:9200-1.2.3.4:9200] 
+encommon/parse/test/test_network.py::test_isvalid_ipv6[True-value2] 
+encommon/parse/test/test_network.py::test_isvalid_connect[False-] 
+encommon/parse/test/test_network.py::test_isvalid_ip[True-169.254.0.1] 
+[gw0] [ 18%] PASSED encommon/parse/test/test_network.py::test_get_connect_str[1.2.3.4:9200-1.2.3.4:9200] 
+encommon/parse/test/test_network.py::test_get_cidr_str[2001:db8::/64-2001:DB8::/64] 
+[gw2] [ 18%] PASSED encommon/parse/test/test_network.py::test_isvalid_ipv6[True-value2] 
+encommon/parse/test/test_network.py::test_isvalid_socket[True-unix://relative.sock] 
+[gw3] [ 18%] PASSED encommon/parse/test/test_network.py::test_isvalid_connect[False-] 
+[gw0] [ 18%] PASSED encommon/parse/test/test_network.py::test_get_cidr_str[2001:db8::/64-2001:DB8::/64] 
+encommon/parse/test/test_network.py::test_get_raises[get_socket_str-/var/run/x.sock] 
+[gw2] [ 18%] PASSED encommon/parse/test/test_network.py::test_isvalid_socket[True-unix://relative.sock] 
+encommon/parse/test/test_network.py::test_isunspecified_ip[False-True] 
+[gw1] [ 18%] PASSED encommon/parse/test/test_network.py::test_isvalid_ip[True-169.254.0.1] 
+[gw3] [ 18%] PASSED encommon/parse/test/test_network.py::test_get_raises[get_socket_str-/var/run/x.sock] 
+encommon/parse/test/test_network.py::test_isvalid_connect[False-https://host:9200] 
+[gw0] [ 19%] PASSED encommon/parse/test/test_network.py::test_isunspecified_ip[False-True] 
+[gw2] [ 19%] PASSED encommon/parse/test/test_network.py::test_isvalid_connect[False-https://host:9200] 
+encommon/parse/test/test_network.py::test_get_raises[get_port_int-None] 
+[gw1] [ 19%] PASSED encommon/parse/test/test_network.py::test_get_raises[get_port_int-None] 
+encommon/parse/test/test_network.py::test_isvalid_ip[False-value15] 
+encommon/parse/test/test_network.py::test_isunspecified_ip[False-456.1.2.3] 
+encommon/parse/test/test_network.py::test_isvalid_ip[True-2001:4860:4860::8888/128] 
+[gw2] [ 19%] PASSED encommon/parse/test/test_network.py::test_isvalid_ip[True-2001:4860:4860::8888/128] 
+[gw0] [ 19%] PASSED encommon/parse/test/test_network.py::test_isunspecified_ip[False-456.1.2.3] 
+[gw3] [ 19%] PASSED encommon/parse/test/test_network.py::test_isvalid_ip[False-value15] 
+encommon/parse/test/test_network.py::test_get_ipv4_str[1.2.3.4-1.2.3.4] 
+encommon/parse/test/test_network.py::test_isvalid_mac[True-af.af.af.af.af.af] 
 encommon/types/test/test_notate.py::test_impate 
-encommon/parse/test/test_jinja2.py::test_Jinja2_parse[1.0.0-1.0.0] 
-[gw3] [ 88%] PASSED encommon/parse/test/test_jinja2.py::test_Jinja2_parse[1.0.0-1.0.0] 
-encommon/parse/test/test_jinja2.py::test_Jinja2_parse[{{ 1 }}-1] 
-[gw3] [ 88%] PASSED encommon/parse/test/test_jinja2.py::test_Jinja2_parse[{{ 1 }}-1] 
-encommon/parse/test/test_jinja2.py::test_Jinja2_parse[{'a': 'b'}-expect5] 
-[gw3] [ 88%] PASSED encommon/parse/test/test_jinja2.py::test_Jinja2_parse[{'a': 'b'}-expect5] 
-encommon/parse/test/test_jinja2.py::test_Jinja2_parse[foo-foo] 
-[gw0] [ 89%] PASSED encommon/types/test/test_notate.py::test_impate 
-[gw3] [ 89%] PASSED encommon/parse/test/test_jinja2.py::test_Jinja2_parse[foo-foo] 
-encommon/parse/test/test_jinja2.py::test_Jinja2_literal[{{ none }}-None] 
+encommon/parse/test/test_network.py::test_isunspecified_ip[False-False] 
+[gw0] [ 19%] PASSED encommon/parse/test/test_network.py::test_get_ipv4_str[1.2.3.4-1.2.3.4] 
+[gw1] [ 20%] PASSED encommon/parse/test/test_network.py::test_isvalid_mac[True-af.af.af.af.af.af] 
+[gw3] [ 20%] PASSED encommon/parse/test/test_network.py::test_isunspecified_ip[False-False] 
+encommon/parse/test/test_network.py::test_get_raises[get_port_int-65536] 
+encommon/parse/test/test_network.py::test_isvalid_connect[False-1] 
+encommon/parse/test/test_network.py::test_isvalid_connect[False-:9200] 
+[gw1] [ 20%] PASSED encommon/parse/test/test_network.py::test_get_raises[get_port_int-65536] 
+[gw0] [ 20%] PASSED encommon/parse/test/test_network.py::test_isvalid_connect[False-1] 
+encommon/parse/test/test_network.py::test_isunspecified_ip[False-hostname] 
+[gw3] [ 20%] PASSED encommon/parse/test/test_network.py::test_isvalid_connect[False-:9200] 
+encommon/parse/test/test_network.py::test_get_ipv6_str[2001:db8::/64-value3] 
+encommon/parse/test/test_network.py::test_isvalid_mac[False-az-az-az-az-az-az] 
+[gw2] [ 20%] PASSED encommon/types/test/test_notate.py::test_impate 
 encommon/types/test/test_notate.py::test_setate 
-[gw0] [ 89%] PASSED encommon/types/test/test_notate.py::test_setate 
-[gw3] [ 90%] PASSED encommon/parse/test/test_jinja2.py::test_Jinja2_literal[{{ none }}-None] 
-encommon/parse/test/test_jinja2.py::test_Jinja2_cover 
-encommon/types/test/test_notate.py::test_getate_cover 
-[gw0] [ 90%] PASSED encommon/types/test/test_notate.py::test_getate_cover 
-encommon/types/test/test_notate.py::test_delate_raises 
-[gw3] [ 90%] PASSED encommon/parse/test/test_jinja2.py::test_Jinja2_cover 
-[gw0] [ 91%] PASSED encommon/types/test/test_notate.py::test_delate_raises 
-encommon/parse/test/test_jinja2.py::test_Jinja2_parse[{{ "-01" }}--01] 
+[gw0] [ 20%] PASSED encommon/parse/test/test_network.py::test_isunspecified_ip[False-hostname] 
+encommon/types/test/test_lists.py::test_inlist 
+[gw3] [ 20%] PASSED encommon/parse/test/test_network.py::test_get_ipv6_str[2001:db8::/64-value3] 
+[gw2] [ 21%] PASSED encommon/types/test/test_notate.py::test_setate 
+encommon/parse/test/test_network.py::test_isvalid_mac[True-afaf.afaf.afaf] 
+[gw1] [ 21%] PASSED encommon/parse/test/test_network.py::test_isvalid_mac[False-az-az-az-az-az-az] 
+[gw0] [ 21%] PASSED encommon/types/test/test_lists.py::test_inlist 
+encommon/types/test/test_lists.py::test_fuzzy_list 
+encommon/parse/test/test_network.py::test_get_raises[get_cidr_str-1.2.3.4/24] 
+[gw0] [ 21%] PASSED encommon/types/test/test_lists.py::test_fuzzy_list 
 encommon/types/test/test_notate.py::test_setate_cover 
-[gw0] [ 91%] PASSED encommon/types/test/test_notate.py::test_setate_cover 
-[gw3] [ 91%] PASSED encommon/parse/test/test_jinja2.py::test_Jinja2_parse[{{ "-01" }}--01] 
-encommon/parse/test/test_jinja2.py::test_Jinja2_parse[10.001-10.001_0] 
+[gw2] [ 21%] PASSED encommon/types/test/test_notate.py::test_setate_cover 
+[gw3] [ 21%] PASSED encommon/parse/test/test_network.py::test_isvalid_mac[True-afaf.afaf.afaf] 
+encommon/types/test/test_lists.py::test_dedup_list 
+encommon/types/test/test_notate.py::test_getate_cover 
+[gw0] [ 21%] PASSED encommon/types/test/test_lists.py::test_dedup_list 
+[gw2] [ 21%] PASSED encommon/types/test/test_notate.py::test_getate_cover 
 encommon/types/test/test_notate.py::test_impate_cover 
-[gw3] [ 92%] PASSED encommon/parse/test/test_jinja2.py::test_Jinja2_parse[10.001-10.001_0] 
-encommon/parse/test/test_jinja2.py::test_Jinja2_parse[{{ "01" }}-01] 
-[gw0] [ 92%] PASSED encommon/types/test/test_notate.py::test_impate_cover 
-[gw3] [ 92%] PASSED encommon/parse/test/test_jinja2.py::test_Jinja2_parse[{{ "01" }}-01] 
-encommon/times/test/test_utils.py::test_strptime_raises 
-encommon/times/test/test_utils.py::test_strptime 
-[gw0] [ 93%] PASSED encommon/times/test/test_utils.py::test_strptime_raises 
-encommon/times/test/test_utils.py::test_utcdatetime 
-[gw0] [ 93%] PASSED encommon/times/test/test_utils.py::test_utcdatetime 
-encommon/times/test/test_utils.py::test_findtz 
-[gw3] [ 93%] PASSED encommon/times/test/test_utils.py::test_strptime 
-[gw0] [ 93%] PASSED encommon/times/test/test_utils.py::test_findtz 
-encommon/utils/test/test_paths.py::test_resolve_path 
-encommon/times/test/test_utils.py::test_findtz_raises 
-[gw0] [ 94%] PASSED encommon/utils/test/test_paths.py::test_resolve_path 
-encommon/utils/test/test_paths.py::test_stats_path 
-[gw3] [ 94%] PASSED encommon/times/test/test_utils.py::test_findtz_raises 
-encommon/utils/test/test_paths.py::test_resolve_paths 
-[gw0] [ 94%] PASSED encommon/utils/test/test_paths.py::test_stats_path 
-encommon/config/test/test_utils.py::test_config_path 
-[gw3] [ 95%] PASSED encommon/utils/test/test_paths.py::test_resolve_paths 
-[gw0] [ 95%] PASSED encommon/config/test/test_utils.py::test_config_path 
-encommon/config/test/test_utils.py::test_config_load 
-encommon/config/test/test_utils.py::test_config_paths 
-[gw0] [ 95%] PASSED encommon/config/test/test_utils.py::test_config_paths 
-[gw3] [ 96%] PASSED encommon/config/test/test_utils.py::test_config_load 
+encommon/parse/test/test_network.py::test_isvalid_ip[True-1.2.3.4/32] 
+[gw1] [ 22%] PASSED encommon/parse/test/test_network.py::test_get_raises[get_cidr_str-1.2.3.4/24] 
+encommon/parse/test/test_network.py::test_get_mac_str[af-af-af-af-af-af- AF.AF.AF.AF.AF.AF ] 
+[gw3] [ 22%] PASSED encommon/parse/test/test_network.py::test_isvalid_ip[True-1.2.3.4/32] 
+encommon/utils/test/test_files.py::test_readsave_text 
+encommon/parse/test/test_network.py::test_isvalid_ipv4[False-value3] 
+[gw2] [ 22%] PASSED encommon/types/test/test_notate.py::test_impate_cover 
+[gw1] [ 22%] PASSED encommon/parse/test/test_network.py::test_get_mac_str[af-af-af-af-af-af- AF.AF.AF.AF.AF.AF ] 
+encommon/types/test/test_notate.py::test_getate 
+[gw0] [ 22%] PASSED encommon/utils/test/test_files.py::test_readsave_text 
+[gw3] [ 22%] PASSED encommon/parse/test/test_network.py::test_isvalid_ipv4[False-value3] 
+encommon/parse/test/test_network.py::test_isvalid_connect[True-localhost] 
+encommon/utils/test/test_files.py::test_append_text 
+encommon/parse/test/test_network.py::test_isvalid_socket[False-1_1] 
+[gw2] [ 22%] PASSED encommon/types/test/test_notate.py::test_getate 
+encommon/types/test/test_notate.py::test_delate 
+[gw1] [ 22%] PASSED encommon/parse/test/test_network.py::test_isvalid_connect[True-localhost] 
+[gw2] [ 23%] PASSED encommon/types/test/test_notate.py::test_delate 
+[gw3] [ 23%] PASSED encommon/parse/test/test_network.py::test_isvalid_socket[False-1_1] 
+encommon/types/test/test_notate.py::test_expate_cover 
+encommon/parse/test/test_network.py::test_isvalid_connect[False-host:9200/path] 
+encommon/parse/test/test_network.py::test_isvalid_cidr[True-2001:db8::/64] 
+[gw0] [ 23%] PASSED encommon/utils/test/test_files.py::test_append_text 
+[gw3] [ 23%] PASSED encommon/parse/test/test_network.py::test_isvalid_connect[False-host:9200/path] 
+encommon/webkit/test/test_tagues.py::test_tagues 
+encommon/parse/test/test_network.py::test_isvalid_ip[True-192.88.99.1] 
+[gw1] [ 23%] PASSED encommon/parse/test/test_network.py::test_isvalid_cidr[True-2001:db8::/64] 
+[gw3] [ 23%] PASSED encommon/parse/test/test_network.py::test_isvalid_ip[True-192.88.99.1] 
+encommon/parse/test/test_network.py::test_get_connect_str[localhost:9200-localhost:9200] 
+[gw2] [ 23%] PASSED encommon/types/test/test_notate.py::test_expate_cover 
+encommon/types/test/test_notate.py::test_setate_raises 
+[gw2] [ 23%] PASSED encommon/types/test/test_notate.py::test_setate_raises 
+encommon/parse/test/test_network.py::test_isunspecified_ip[False-1_1] 
+[gw1] [ 24%] PASSED encommon/parse/test/test_network.py::test_get_connect_str[localhost:9200-localhost:9200] 
+encommon/types/test/test_notate.py::test_impate_raises 
+[gw3] [ 24%] PASSED encommon/parse/test/test_network.py::test_isunspecified_ip[False-1_1] 
+encommon/parse/test/test_network.py::test_Network_ipv6 
+[gw2] [ 24%] PASSED encommon/types/test/test_notate.py::test_impate_raises 
+[gw1] [ 24%] PASSED encommon/parse/test/test_network.py::test_Network_ipv6 
+encommon/times/parse.py::encommon.times.parse.string_time 
+encommon/types/test/test_notate.py::test_expate 
+encommon/parse/test/test_network.py::test_isvalid_connect[False-1.2.3.4/24] 
+[gw1] [ 24%] PASSED encommon/parse/test/test_network.py::test_isvalid_connect[False-1.2.3.4/24] 
+encommon/parse/test/test_network.py::test_isunspecified_ip[False-afafafafafaf] 
+[gw1] [ 24%] PASSED encommon/parse/test/test_network.py::test_isunspecified_ip[False-afafafafafaf] 
+[gw2] [ 24%] PASSED encommon/types/test/test_notate.py::test_expate 
+encommon/webkit/test/test_duration.py::test_duration 
+encommon/parse/test/test_network.py::test_isvalid_cidr[False-1_1] 
+[gw1] [ 24%] PASSED encommon/parse/test/test_network.py::test_isvalid_cidr[False-1_1] 
+encommon/parse/test/test_network.py::test_isvalid_cidr[False-None] 
+[gw3] [ 25%] PASSED encommon/times/parse.py::encommon.times.parse.string_time 
+encommon/times/parse.py::encommon.times.parse.parse_time 
+[gw1] [ 25%] PASSED encommon/parse/test/test_network.py::test_isvalid_cidr[False-None] 
+encommon/parse/test/test_network.py::test_isvalid_socket[False-unix://] 
+[gw3] [ 25%] PASSED encommon/times/parse.py::encommon.times.parse.parse_time 
+[gw1] [ 25%] PASSED encommon/parse/test/test_network.py::test_isvalid_socket[False-unix://] 
+encommon/times/duration.py::encommon.times.duration.Duration 
+encommon/parse/test/test_network.py::test_get_invalid[get_ipv4_str-2001:db8::] 
+[gw1] [ 25%] PASSED encommon/parse/test/test_network.py::test_get_invalid[get_ipv4_str-2001:db8::] 
+[gw3] [ 25%] PASSED encommon/times/duration.py::encommon.times.duration.Duration 
+encommon/times/parse.py::encommon.times.parse.shift_time 
+encommon/parse/test/test_network.py::test_isunspecified_ip[False-1.2.3.4] 
+[gw1] [ 25%] PASSED encommon/parse/test/test_network.py::test_isunspecified_ip[False-1.2.3.4] 
+[gw3] [ 25%] PASSED encommon/times/parse.py::encommon.times.parse.shift_time 
+encommon/parse/test/test_network.py::test_get_invalid[get_ipv6_str-None] 
+encommon/types/strings.py::encommon.types.strings.hasstr 
+[gw1] [ 26%] PASSED encommon/parse/test/test_network.py::test_get_invalid[get_ipv6_str-None] 
+[gw3] [ 26%] PASSED encommon/types/strings.py::encommon.types.strings.hasstr 
+encommon/parse/test/test_network.py::test_isvalid_cidr[True-1.2.3.0/24] 
+encommon/types/notate.py::encommon.types.notate.expate 
+[gw1] [ 26%] PASSED encommon/parse/test/test_network.py::test_isvalid_cidr[True-1.2.3.0/24] 
+encommon/parse/test/test_network.py::test_get_invalid[get_mac_str-azazazazazaz] 
+[gw3] [ 26%] PASSED encommon/types/notate.py::encommon.types.notate.expate 
+encommon/types/process.py::encommon.types.process.process 
+[gw1] [ 26%] PASSED encommon/parse/test/test_network.py::test_get_invalid[get_mac_str-azazazazazaz] 
+encommon/parse/test/test_network.py::test_get_raises[get_mac_str-None] 
+[gw3] [ 26%] PASSED encommon/types/process.py::encommon.types.process.process 
+[gw1] [ 26%] PASSED encommon/parse/test/test_network.py::test_get_raises[get_mac_str-None] 
+encommon/times/utils.py::encommon.times.utils.findtz 
+encommon/parse/test/test_network.py::test_isvalid_ip[True-172.30.200.1] 
+[gw1] [ 26%] PASSED encommon/parse/test/test_network.py::test_isvalid_ip[True-172.30.200.1] 
+encommon/parse/test/test_network.py::test_isvalid_connect[False-1.2.3.4:99999] 
+[gw1] [ 27%] PASSED encommon/parse/test/test_network.py::test_isvalid_connect[False-1.2.3.4:99999] 
+encommon/parse/test/test_network.py::test_isunspecified_ip[True-::] 
+[gw1] [ 27%] PASSED encommon/parse/test/test_network.py::test_isunspecified_ip[True-::] 
+encommon/parse/test/test_network.py::test_isvalid_cidr[False-1.2.3.4] 
+[gw1] [ 27%] PASSED encommon/parse/test/test_network.py::test_isvalid_cidr[False-1.2.3.4] 
+encommon/parse/test/test_network.py::test_get_ip_str[1.2.3.4/32-value7] 
+[gw3] [ 27%] PASSED encommon/times/utils.py::encommon.times.utils.findtz 
+[gw1] [ 27%] PASSED encommon/parse/test/test_network.py::test_get_ip_str[1.2.3.4/32-value7] 
+encommon/parse/test/test_network.py::test_get_port_int[443-443] 
+encommon/types/notate.py::encommon.types.notate.getate 
+[gw1] [ 27%] PASSED encommon/parse/test/test_network.py::test_get_port_int[443-443] 
+encommon/utils/files.py::encommon.utils.files.append_text 
+[gw3] [ 27%] PASSED encommon/types/notate.py::encommon.types.notate.getate 
+encommon/times/window.py::encommon.times.window.Window 
+[gw1] [ 27%] PASSED encommon/utils/files.py::encommon.utils.files.append_text 
+encommon/utils/stdout.py::encommon.utils.stdout.print_ansi 
+[gw1] [ 28%] PASSED encommon/utils/stdout.py::encommon.utils.stdout.print_ansi 
+encommon/utils/files.py::encommon.utils.files.read_text 
+[gw3] [ 28%] PASSED encommon/times/window.py::encommon.times.window.Window 
+encommon/types/notate.py::encommon.types.notate.delate 
+[gw1] [ 28%] PASSED encommon/utils/files.py::encommon.utils.files.read_text 
+encommon/utils/stdout.py::encommon.utils.stdout.strip_ansi 
+[gw3] [ 28%] PASSED encommon/types/notate.py::encommon.types.notate.delate 
+encommon/times/utils.py::encommon.times.utils.strftime 
+[gw1] [ 28%] PASSED encommon/utils/stdout.py::encommon.utils.stdout.strip_ansi 
+encommon/utils/files.py::encommon.utils.files.save_text 
+[gw3] [ 28%] PASSED encommon/times/utils.py::encommon.times.utils.strftime 
+encommon/types/strings.py::encommon.types.strings.strplwr 
+[gw1] [ 28%] PASSED encommon/utils/files.py::encommon.utils.files.save_text 
+encommon/utils/match.py::encommon.utils.match.fuzz_match 
+[gw3] [ 28%] PASSED encommon/types/strings.py::encommon.types.strings.strplwr 
+encommon/types/dicts.py::encommon.types.dicts.delta_dicts 
+[gw1] [ 29%] PASSED encommon/utils/match.py::encommon.utils.match.fuzz_match 
+encommon/utils/paths.py::encommon.utils.paths.stats_path 
+[gw3] [ 29%] PASSED encommon/types/dicts.py::encommon.types.dicts.delta_dicts 
+encommon/types/lists.py::encommon.types.lists.fuzzy_list 
+[gw1] [ 29%] PASSED encommon/utils/paths.py::encommon.utils.paths.stats_path 
+[gw3] [ 29%] PASSED encommon/types/lists.py::encommon.types.lists.fuzzy_list 
+encommon/utils/stdout.py::encommon.utils.stdout.kvpair_ansi 
+encommon/times/timer.py::encommon.times.timer.Timer 
+[gw1] [ 29%] PASSED encommon/utils/stdout.py::encommon.utils.stdout.kvpair_ansi 
+encommon/utils/stdout.py::encommon.utils.stdout.array_ansi 
+[gw1] [ 29%] PASSED encommon/utils/stdout.py::encommon.utils.stdout.array_ansi 
+encommon/utils/match.py::encommon.utils.match.rgxp_match 
+[gw1] [ 29%] PASSED encommon/utils/match.py::encommon.utils.match.rgxp_match 
+encommon/utils/paths.py::encommon.utils.paths.resolve_path 
+[gw1] [ 29%] PASSED encommon/utils/paths.py::encommon.utils.paths.resolve_path 
+encommon/utils/sample.py::encommon.utils.sample.load_sample 
+[gw1] [ 30%] PASSED encommon/utils/sample.py::encommon.utils.sample.load_sample 
+encommon/utils/paths.py::encommon.utils.paths.resolve_paths 
+[gw1] [ 30%] PASSED encommon/utils/paths.py::encommon.utils.paths.resolve_paths 
+encommon/types/test/test_classes.py::test_clsname 
+[gw1] [ 30%] PASSED encommon/types/test/test_classes.py::test_clsname 
+encommon/types/test/test_classes.py::test_lattrs 
+[gw1] [ 30%] PASSED encommon/types/test/test_classes.py::test_lattrs 
+encommon/webkit/test/test_datagrid.py::test_datagrid 
+[gw3] [ 30%] PASSED encommon/times/timer.py::encommon.times.timer.Timer 
+encommon/types/dicts.py::encommon.types.dicts.merge_dicts 
+[gw3] [ 30%] PASSED encommon/types/dicts.py::encommon.types.dicts.merge_dicts 
+encommon/times/timers.py::encommon.times.timers.Timers 
+[gw3] [ 30%] PASSED encommon/times/timers.py::encommon.times.timers.Timers 
+encommon/types/lists.py::encommon.types.lists.dedup_list 
+[gw3] [ 30%] PASSED encommon/types/lists.py::encommon.types.lists.dedup_list 
+encommon/times/time.py::encommon.times.time.Time 
+[gw3] [ 31%] PASSED encommon/times/time.py::encommon.times.time.Time 
+encommon/types/strings.py::encommon.types.strings.instr 
+[gw3] [ 31%] PASSED encommon/types/strings.py::encommon.types.strings.instr 
+encommon/types/strings.py::encommon.types.strings.inrepr 
+[gw3] [ 31%] PASSED encommon/types/strings.py::encommon.types.strings.inrepr 
+encommon/types/empty.py::encommon.types.empty.EmptyType 
+[gw3] [ 31%] PASSED encommon/types/empty.py::encommon.types.empty.EmptyType 
+encommon/times/utils.py::encommon.times.utils.strptime 
+[gw3] [ 31%] PASSED encommon/times/utils.py::encommon.times.utils.strptime 
+encommon/times/utils.py::encommon.times.utils.utcdatetime 
+[gw3] [ 31%] PASSED encommon/times/utils.py::encommon.times.utils.utcdatetime 
+encommon/types/notate.py::encommon.types.notate.impate 
+[gw3] [ 31%] PASSED encommon/types/notate.py::encommon.types.notate.impate 
+encommon/types/dicts.py::encommon.types.dicts.sort_dict 
+[gw3] [ 31%] PASSED encommon/types/dicts.py::encommon.types.dicts.sort_dict 
+encommon/types/lists.py::encommon.types.lists.inlist 
+[gw3] [ 32%] PASSED encommon/types/lists.py::encommon.types.lists.inlist 
+encommon/types/notate.py::encommon.types.notate.setate 
+[gw3] [ 32%] PASSED encommon/types/notate.py::encommon.types.notate.setate 
+encommon/times/windows.py::encommon.times.windows.Windows 
+[gw3] [ 32%] PASSED encommon/times/windows.py::encommon.times.windows.Windows 
+encommon/types/strings.py::encommon.types.strings.rplstr 
+[gw3] [ 32%] PASSED encommon/types/strings.py::encommon.types.strings.rplstr 
+encommon/times/unitime.py::encommon.times.unitime.unitime 
+[gw3] [ 32%] PASSED encommon/times/unitime.py::encommon.times.unitime.unitime 
+encommon/utils/stdout.py::encommon.utils.stdout.make_ansi 
+[gw3] [ 32%] PASSED encommon/utils/stdout.py::encommon.utils.stdout.make_ansi 
+encommon/utils/sample.py::encommon.utils.sample.prep_sample 
+[gw3] [ 32%] PASSED encommon/utils/sample.py::encommon.utils.sample.prep_sample 
+encommon/webkit/test/test_statate.py::test_statate 
+[gw2] [ 32%] PASSED encommon/webkit/test/test_duration.py::test_duration 
+[gw1] [ 33%] PASSED encommon/webkit/test/test_datagrid.py::test_datagrid 
+[gw0] [ 33%] PASSED encommon/webkit/test/test_tagues.py::test_tagues 
+[gw3] [ 33%] PASSED encommon/webkit/test/test_statate.py::test_statate 
+encommon/types/test/test_dicts.py::test_sort_dict 
+[gw2] [ 33%] PASSED encommon/types/test/test_dicts.py::test_sort_dict 
+encommon/colors/test/test_color.py::test_Color_xy[808080-expect6] 
+encommon/types/test/test_dicts.py::test_merge_dicts_nested 
+[gw2] [ 33%] PASSED encommon/types/test/test_dicts.py::test_merge_dicts_nested 
+encommon/types/test/test_dicts.py::test_merge_dicts 
+[gw1] [ 33%] PASSED encommon/colors/test/test_color.py::test_Color_xy[808080-expect6] 
+encommon/colors/test/test_color.py::test_Color_xyz[ff00cc-expect0] 
 encommon/webkit/test/test_image.py::test_image 
-[gw1] [ 96%] PASSED encommon/webkit/test/test_helpers.py::test_helpers_loads 
-encommon/webkit/test/test_helpers.py::test_helpers_isnode 
-[gw2] [ 96%] PASSED encommon/webkit/test/test_datetime.py::test_datestamp 
+[gw1] [ 33%] PASSED encommon/colors/test/test_color.py::test_Color_xyz[ff00cc-expect0] 
+[gw2] [ 33%] PASSED encommon/types/test/test_dicts.py::test_merge_dicts 
+encommon/types/test/test_dicts.py::test_delta_dicts 
+[gw2] [ 34%] PASSED encommon/types/test/test_dicts.py::test_delta_dicts 
+encommon/webkit/test/test_datetime.py::test_datestamp 
+encommon/colors/test/test_color.py::test_Color_rgb[808080-expect6] 
+[gw1] [ 34%] PASSED encommon/colors/test/test_color.py::test_Color_rgb[808080-expect6] 
+encommon/colors/test/test_color.py::test_Color_hsl[808080-expect6] 
+[gw1] [ 34%] PASSED encommon/colors/test/test_color.py::test_Color_hsl[808080-expect6] 
+encommon/colors/test/test_color.py::test_Color_hsl[ffff00-expect7] 
+[gw1] [ 34%] PASSED encommon/colors/test/test_color.py::test_Color_hsl[ffff00-expect7] 
+encommon/colors/test/test_color.py::test_Color_rgb[ffff00-expect7] 
+encommon/webkit/test/test_message.py::test_message 
+[gw1] [ 34%] PASSED encommon/colors/test/test_color.py::test_Color_rgb[ffff00-expect7] 
+encommon/colors/test/test_color.py::test_Color_xy[ffff00-expect7] 
+[gw1] [ 34%] PASSED encommon/colors/test/test_color.py::test_Color_xy[ffff00-expect7] 
+encommon/colors/test/test_color.py::test_Color_xy[0000ff-expect5] 
+[gw1] [ 34%] PASSED encommon/colors/test/test_color.py::test_Color_xy[0000ff-expect5] 
+encommon/colors/test/test_color.py::test_Color_xy[ff0000-expect3] 
+[gw1] [ 34%] PASSED encommon/colors/test/test_color.py::test_Color_xy[ff0000-expect3] 
+encommon/colors/test/test_color.py::test_Color_rgb[ff0000-expect3] 
+[gw1] [ 35%] PASSED encommon/colors/test/test_color.py::test_Color_rgb[ff0000-expect3] 
+encommon/colors/test/test_color.py::test_Color_rgb[0000ff-expect5] 
+[gw1] [ 35%] PASSED encommon/colors/test/test_color.py::test_Color_rgb[0000ff-expect5] 
+encommon/colors/test/test_color.py::test_Color_hsl[ff0000-expect3] 
+[gw1] [ 35%] PASSED encommon/colors/test/test_color.py::test_Color_hsl[ff0000-expect3] 
+encommon/colors/test/test_color.py::test_Color_hsl[0000ff-expect5] 
+[gw1] [ 35%] PASSED encommon/colors/test/test_color.py::test_Color_hsl[0000ff-expect5] 
+encommon/colors/test/test_color.py::test_Color_hsl[80007F-expect10] 
+[gw1] [ 35%] PASSED encommon/colors/test/test_color.py::test_Color_hsl[80007F-expect10] 
+encommon/colors/test/test_color.py::test_Color_xyz[00ffff-expect8] 
+[gw1] [ 35%] PASSED encommon/colors/test/test_color.py::test_Color_xyz[00ffff-expect8] 
+encommon/colors/test/test_color.py::test_Color_hsl[ffffff-expect1] 
+[gw1] [ 35%] PASSED encommon/colors/test/test_color.py::test_Color_hsl[ffffff-expect1] 
+encommon/times/test/test_time.py::test_Time_pydantic_json["2000-01-01T00:00:00.000000+0000"] 
+[gw1] [ 35%] PASSED encommon/times/test/test_time.py::test_Time_pydantic_json["2000-01-01T00:00:00.000000+0000"] 
+encommon/times/test/test_time.py::test_Time_pydantic_invalid[value2] 
+[gw1] [ 36%] PASSED encommon/times/test/test_time.py::test_Time_pydantic_invalid[value2] 
+encommon/times/test/test_time.py::test_Time_pydantic_python[1/1/2000 12:00am] 
+[gw1] [ 36%] PASSED encommon/times/test/test_time.py::test_Time_pydantic_python[1/1/2000 12:00am] 
+encommon/times/test/test_time.py::test_Time_pydantic_invalid[value3] 
+[gw1] [ 36%] PASSED encommon/times/test/test_time.py::test_Time_pydantic_invalid[value3] 
+encommon/times/test/test_timers.py::test_Timers_raises 
+[gw1] [ 36%] PASSED encommon/times/test/test_timers.py::test_Timers_raises 
+encommon/times/test/test_timers.py::test_Timers 
+[gw1] [ 36%] PASSED encommon/times/test/test_timers.py::test_Timers 
+encommon/times/test/test_timers.py::test_Timers_cover 
+[gw3] [ 36%] PASSED encommon/webkit/test/test_message.py::test_message 
+[gw0] [ 36%] PASSED encommon/webkit/test/test_image.py::test_image 
+encommon/times/test/test_utils.py::test_findtz 
+[gw3] [ 36%] PASSED encommon/times/test/test_utils.py::test_findtz 
+encommon/times/test/test_utils.py::test_utcdatetime 
+[gw3] [ 37%] PASSED encommon/times/test/test_utils.py::test_utcdatetime 
+encommon/times/test/test_utils.py::test_strptime_raises 
+[gw2] [ 37%] PASSED encommon/webkit/test/test_datetime.py::test_datestamp 
+[gw3] [ 37%] PASSED encommon/times/test/test_utils.py::test_strptime_raises 
+encommon/times/test/test_utils.py::test_strptime 
+[gw3] [ 37%] PASSED encommon/times/test/test_utils.py::test_strptime 
+encommon/times/test/test_utils.py::test_findtz_raises 
+[gw3] [ 37%] PASSED encommon/times/test/test_utils.py::test_findtz_raises 
+encommon/utils/test/test_paths.py::test_stats_path 
+[gw3] [ 37%] PASSED encommon/utils/test/test_paths.py::test_stats_path 
+encommon/utils/test/test_paths.py::test_resolve_paths 
+[gw3] [ 37%] PASSED encommon/utils/test/test_paths.py::test_resolve_paths 
+encommon/utils/test/test_paths.py::test_resolve_path 
+[gw3] [ 37%] PASSED encommon/utils/test/test_paths.py::test_resolve_path 
+encommon/times/test/test_timer.py::test_Timer 
+encommon/config/test/test_utils.py::test_config_paths 
+[gw0] [ 38%] PASSED encommon/config/test/test_utils.py::test_config_paths 
+encommon/config/test/test_utils.py::test_config_load 
+[gw0] [ 38%] PASSED encommon/config/test/test_utils.py::test_config_load 
+encommon/config/test/test_utils.py::test_config_path 
+[gw0] [ 38%] PASSED encommon/config/test/test_utils.py::test_config_path 
+encommon/times/test/test_parse.py::test_shift_time[-1d@d-expect21] 
+[gw0] [ 38%] PASSED encommon/times/test/test_parse.py::test_shift_time[-1d@d-expect21] 
+encommon/times/test/test_parse.py::test_shift_time[+1mon@m+1mon-expect10] 
+encommon/types/test/test_funcs.py::test_funcname 
+[gw0] [ 38%] PASSED encommon/times/test/test_parse.py::test_shift_time[+1mon@m+1mon-expect10] 
+encommon/times/test/test_parse.py::test_shift_time[+1mon-expect6] 
+[gw2] [ 38%] PASSED encommon/types/test/test_funcs.py::test_funcname 
+[gw0] [ 38%] PASSED encommon/times/test/test_parse.py::test_shift_time[+1mon-expect6] 
+encommon/config/test/test_files.py::test_ConfigFile 
+encommon/times/test/test_parse.py::test_shift_time[+1d-expect18] 
+[gw0] [ 38%] PASSED encommon/times/test/test_parse.py::test_shift_time[+1d-expect18] 
+encommon/times/test/test_parse.py::test_shift_time[+1w@h+1w-expect16] 
+[gw0] [ 39%] PASSED encommon/times/test/test_parse.py::test_shift_time[+1w@h+1w-expect16] 
+encommon/times/test/test_parse.py::test_parse_time 
+[gw0] [ 39%] PASSED encommon/times/test/test_parse.py::test_parse_time 
+encommon/times/test/test_parse.py::test_shift_time[+1d@d-expect20] 
+[gw0] [ 39%] PASSED encommon/times/test/test_parse.py::test_shift_time[+1d@d-expect20] 
+encommon/times/test/test_parse.py::test_since_time 
+[gw0] [ 39%] PASSED encommon/times/test/test_parse.py::test_since_time 
+encommon/times/test/test_parse.py::test_shift_time[-1y@s-expect3] 
+[gw0] [ 39%] PASSED encommon/times/test/test_parse.py::test_shift_time[-1y@s-expect3] 
+encommon/times/test/test_parse.py::test_shift_time[-1mon@m-1mon-expect11] 
+[gw2] [ 39%] PASSED encommon/config/test/test_files.py::test_ConfigFile 
+[gw0] [ 39%] PASSED encommon/times/test/test_parse.py::test_shift_time[-1mon@m-1mon-expect11] 
+encommon/config/test/test_files.py::test_ConfigFiles_cover 
+encommon/times/test/test_parse.py::test_shift_time[+1y-expect0] 
+[gw0] [ 40%] PASSED encommon/times/test/test_parse.py::test_shift_time[+1y-expect0] 
+encommon/times/test/test_parse.py::test_shift_time[+1w@h-expect14] 
+[gw0] [ 40%] PASSED encommon/times/test/test_parse.py::test_shift_time[+1w@h-expect14] 
+encommon/times/test/test_parse.py::test_shift_time[-1w-expect13] 
+[gw0] [ 40%] PASSED encommon/times/test/test_parse.py::test_shift_time[-1w-expect13] 
+encommon/times/test/test_parse.py::test_shift_time[-1w@h-expect15] 
+[gw0] [ 40%] PASSED encommon/times/test/test_parse.py::test_shift_time[-1w@h-expect15] 
+encommon/times/test/test_parse.py::test_shift_time[-1d@d-30d-expect23] 
+[gw2] [ 40%] PASSED encommon/config/test/test_files.py::test_ConfigFiles_cover 
+[gw0] [ 40%] PASSED encommon/times/test/test_parse.py::test_shift_time[-1d@d-30d-expect23] 
+encommon/config/test/test_files.py::test_ConfigFiles 
+encommon/times/test/test_parse.py::test_shift_time[-1w@h-1w-expect17] 
+[gw0] [ 40%] PASSED encommon/times/test/test_parse.py::test_shift_time[-1w@h-1w-expect17] 
+encommon/times/test/test_parse.py::test_shift_time[-1mon@m-expect9] 
+[gw0] [ 40%] PASSED encommon/times/test/test_parse.py::test_shift_time[-1mon@m-expect9] 
+encommon/times/test/test_parse.py::test_shift_time[+1y@s-expect2] 
+[gw0] [ 41%] PASSED encommon/times/test/test_parse.py::test_shift_time[+1y@s-expect2] 
+encommon/times/test/test_parse.py::test_shift_time[-1y-expect1] 
+[gw0] [ 41%] PASSED encommon/times/test/test_parse.py::test_shift_time[-1y-expect1] 
+encommon/times/test/test_parse.py::test_shift_time[-1d-expect19] 
+[gw2] [ 41%] PASSED encommon/config/test/test_files.py::test_ConfigFiles 
+encommon/crypts/test/test_hashes.py::test_Hashes 
+[gw0] [ 41%] PASSED encommon/times/test/test_parse.py::test_shift_time[-1d-expect19] 
+encommon/times/test/test_parse.py::test_shift_time[+1y@s+1h-expect4] 
+[gw2] [ 41%] PASSED encommon/crypts/test/test_hashes.py::test_Hashes 
+[gw0] [ 41%] PASSED encommon/times/test/test_parse.py::test_shift_time[+1y@s+1h-expect4] 
+encommon/types/test/test_empty.py::test_EmptyType 
+encommon/times/test/test_parse.py::test_shift_time[+1mon@m-expect8] 
+[gw2] [ 41%] PASSED encommon/types/test/test_empty.py::test_EmptyType 
+[gw0] [ 41%] PASSED encommon/times/test/test_parse.py::test_shift_time[+1mon@m-expect8] 
+encommon/webkit/test/test_numeric.py::test_numeric 
+encommon/times/test/test_parse.py::test_shift_time[+1w-expect12] 
+[gw0] [ 42%] PASSED encommon/times/test/test_parse.py::test_shift_time[+1w-expect12] 
+encommon/times/test/test_parse.py::test_string_time 
+[gw0] [ 42%] PASSED encommon/times/test/test_parse.py::test_string_time 
+encommon/times/test/test_parse.py::test_shift_time[-1y@s-1h-expect5] 
+[gw0] [ 42%] PASSED encommon/times/test/test_parse.py::test_shift_time[-1y@s-1h-expect5] 
+encommon/times/test/test_parse.py::test_shift_time[-1mon-expect7] 
+[gw0] [ 42%] PASSED encommon/times/test/test_parse.py::test_shift_time[-1mon-expect7] 
+encommon/times/test/test_parse.py::test_shift_time[+1d@d+30d-expect22] 
+[gw0] [ 42%] PASSED encommon/times/test/test_parse.py::test_shift_time[+1d@d+30d-expect22] 
+encommon/types/test/test_notate.py::test_delate_raises 
+[gw0] [ 42%] PASSED encommon/types/test/test_notate.py::test_delate_raises 
+encommon/parse/test/test_domain.py::test_isvalid_addom[True-acme.com] 
+[gw0] [ 42%] PASSED encommon/parse/test/test_domain.py::test_isvalid_addom[True-acme.com] 
+encommon/parse/test/test_domain.py::test_get_addom_str[acme.com-CN=Bob,DC=acme,DC=com] 
+[gw0] [ 42%] PASSED encommon/parse/test/test_domain.py::test_get_addom_str[acme.com-CN=Bob,DC=acme,DC=com] 
+encommon/parse/test/test_domain.py::test_get_host_str[hostname-hostname$] 
+[gw0] [ 43%] PASSED encommon/parse/test/test_domain.py::test_get_host_str[hostname-hostname$] 
+encommon/parse/test/test_domain.py::test_isvalid_agent[True-1_1] 
+[gw0] [ 43%] PASSED encommon/parse/test/test_domain.py::test_isvalid_agent[True-1_1] 
+encommon/parse/test/test_domain.py::test_isvalid_user[False-username$] 
+[gw0] [ 43%] PASSED encommon/parse/test/test_domain.py::test_isvalid_user[False-username$] 
+encommon/parse/test/test_domain.py::test_get_adhost_str[domain\\\\hostname- DOMAIN\\\\hostname ] 
+[gw0] [ 43%] PASSED encommon/parse/test/test_domain.py::test_get_adhost_str[domain\\\\hostname- DOMAIN\\\\hostname ] 
+encommon/parse/test/test_domain.py::test_isvalid_user[True-host.domain.tld] 
+[gw0] [ 43%] PASSED encommon/parse/test/test_domain.py::test_isvalid_user[True-host.domain.tld] 
+encommon/parse/test/test_domain.py::test_isvalid_agent[True-arn:aws:iam::123:role/agent] 
+[gw0] [ 43%] PASSED encommon/parse/test/test_domain.py::test_isvalid_agent[True-arn:aws:iam::123:role/agent] 
+encommon/parse/test/test_domain.py::test_isvalid_adgroup[False-domain\\\\grpname$] 
+[gw0] [ 43%] PASSED encommon/parse/test/test_domain.py::test_isvalid_adgroup[False-domain\\\\grpname$] 
+encommon/parse/test/test_domain.py::test_isvalid_dns[False-] 
+[gw0] [ 43%] PASSED encommon/parse/test/test_domain.py::test_isvalid_dns[False-] 
+encommon/parse/test/test_domain.py::test_isvalid_agent[True-0oa1abcdef] 
+[gw0] [ 44%] PASSED encommon/parse/test/test_domain.py::test_isvalid_agent[True-0oa1abcdef] 
+encommon/parse/test/test_domain.py::test_get_addom_str[domain-domain\\\\user@domain.tld] 
+[gw0] [ 44%] PASSED encommon/parse/test/test_domain.py::test_get_addom_str[domain-domain\\\\user@domain.tld] 
+encommon/parse/test/test_domain.py::test_get_invalid[get_fqdn_str-host..tld] 
+[gw0] [ 44%] PASSED encommon/parse/test/test_domain.py::test_get_invalid[get_fqdn_str-host..tld] 
+encommon/parse/test/test_domain.py::test_isvalid_agent[False-a@b\\c.tld] 
+[gw0] [ 44%] PASSED encommon/parse/test/test_domain.py::test_isvalid_agent[False-a@b\\c.tld] 
+encommon/parse/test/test_domain.py::test_isvalid_addn[False-] 
+[gw0] [ 44%] PASSED encommon/parse/test/test_domain.py::test_isvalid_addn[False-] 
+encommon/parse/test/test_domain.py::test_isvalid_fqdn[True-host.domain.tld$] 
+[gw0] [ 44%] PASSED encommon/parse/test/test_domain.py::test_isvalid_fqdn[True-host.domain.tld$] 
+encommon/parse/test/test_domain.py::test_isvalid_email[False-bob\n@domain.tld] 
+[gw0] [ 44%] PASSED encommon/parse/test/test_domain.py::test_isvalid_email[False-bob\n@domain.tld] 
+encommon/parse/test/test_domain.py::test_isvalid_addn[False-acme.com] 
+[gw0] [ 44%] PASSED encommon/parse/test/test_domain.py::test_isvalid_addn[False-acme.com] 
+encommon/parse/test/test_domain.py::test_isvalid_user[False-192.168.143.2] 
+[gw0] [ 45%] PASSED encommon/parse/test/test_domain.py::test_isvalid_user[False-192.168.143.2] 
+encommon/parse/test/test_domain.py::test_isvalid_email[False-host.domain.tld] 
+[gw0] [ 45%] PASSED encommon/parse/test/test_domain.py::test_isvalid_email[False-host.domain.tld] 
+encommon/parse/test/test_domain.py::test_isvalid_user[True-user@domain.tld] 
+[gw0] [ 45%] PASSED encommon/parse/test/test_domain.py::test_isvalid_user[True-user@domain.tld] 
+encommon/parse/test/test_domain.py::test_isvalid_adhost[False-None] 
+[gw0] [ 45%] PASSED encommon/parse/test/test_domain.py::test_isvalid_adhost[False-None] 
+encommon/parse/test/test_domain.py::test_get_fqdn_str[1.2.3.4-1.2.3.4] 
+[gw0] [ 45%] PASSED encommon/parse/test/test_domain.py::test_get_fqdn_str[1.2.3.4-1.2.3.4] 
+encommon/parse/test/test_domain.py::test_isvalid_host[True-abc-def-012-345] 
+[gw0] [ 45%] PASSED encommon/parse/test/test_domain.py::test_isvalid_host[True-abc-def-012-345] 
+encommon/parse/test/test_domain.py::test_get_user_str[username-DOMAIN\\\\UserName] 
+[gw0] [ 45%] PASSED encommon/parse/test/test_domain.py::test_get_user_str[username-DOMAIN\\\\UserName] 
+encommon/parse/test/test_domain.py::test_get_invalid[get_host_str-.hostname] 
+[gw0] [ 45%] PASSED encommon/parse/test/test_domain.py::test_get_invalid[get_host_str-.hostname] 
+encommon/parse/test/test_domain.py::test_isvalid_host[True-domain\\\\hostname] 
+[gw0] [ 46%] PASSED encommon/parse/test/test_domain.py::test_isvalid_host[True-domain\\\\hostname] 
+encommon/parse/test/test_domain.py::test_isvalid_agent[True-1_0] 
+[gw0] [ 46%] PASSED encommon/parse/test/test_domain.py::test_isvalid_agent[True-1_0] 
+encommon/parse/test/test_domain.py::test_isvalid_group[False-None] 
+[gw0] [ 46%] PASSED encommon/parse/test/test_domain.py::test_isvalid_group[False-None] 
+encommon/parse/test/test_domain.py::test_isvalid_host[False-192.168.143.2] 
+[gw0] [ 46%] PASSED encommon/parse/test/test_domain.py::test_isvalid_host[False-192.168.143.2] 
+encommon/parse/test/test_domain.py::test_get_raises[get_adhost_str-domain\\\\xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx] 
+[gw0] [ 46%] PASSED encommon/parse/test/test_domain.py::test_get_raises[get_adhost_str-domain\\\\xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx] 
+encommon/parse/test/test_domain.py::test_get_invalid[get_host_str-user@domain.tld] 
+[gw0] [ 46%] PASSED encommon/parse/test/test_domain.py::test_get_invalid[get_host_str-user@domain.tld] 
+encommon/parse/test/test_domain.py::test_get_agent_str[agent-Acme (Azure)\\\\Agent] 
+[gw0] [ 46%] PASSED encommon/parse/test/test_domain.py::test_get_agent_str[agent-Acme (Azure)\\\\Agent] 
+encommon/parse/test/test_domain.py::test_get_dns_str[domain.tld- Domain.TLD ] 
+[gw0] [ 46%] PASSED encommon/parse/test/test_domain.py::test_get_dns_str[domain.tld- Domain.TLD ] 
+encommon/parse/test/test_domain.py::test_get_user_str[1-1] 
+[gw0] [ 47%] PASSED encommon/parse/test/test_domain.py::test_get_user_str[1-1] 
+encommon/parse/test/test_domain.py::test_get_user_str[host.domain.tld-host.domain.tld] 
+[gw0] [ 47%] PASSED encommon/parse/test/test_domain.py::test_get_user_str[host.domain.tld-host.domain.tld] 
+encommon/parse/test/test_domain.py::test_get_raises[get_group_str-grpname$] 
+[gw0] [ 47%] PASSED encommon/parse/test/test_domain.py::test_get_raises[get_group_str-grpname$] 
+encommon/parse/test/test_domain.py::test_isvalid_user[True-domain\\\\username] 
+[gw0] [ 47%] PASSED encommon/parse/test/test_domain.py::test_isvalid_user[True-domain\\\\username] 
+encommon/parse/test/test_domain.py::test_get_invalid[get_fqdn_str-hostname] 
+[gw0] [ 47%] PASSED encommon/parse/test/test_domain.py::test_get_invalid[get_fqdn_str-hostname] 
+encommon/parse/test/test_domain.py::test_isvalid_email[False-bob\\@domain.tld] 
+[gw0] [ 47%] PASSED encommon/parse/test/test_domain.py::test_isvalid_email[False-bob\\@domain.tld] 
+encommon/parse/test/test_domain.py::test_get_invalid[get_aduser_str-None] 
+[gw0] [ 47%] PASSED encommon/parse/test/test_domain.py::test_get_invalid[get_aduser_str-None] 
+encommon/parse/test/test_domain.py::test_isvalid_group[True-domain users] 
+[gw0] [ 47%] PASSED encommon/parse/test/test_domain.py::test_isvalid_group[True-domain users] 
+encommon/parse/test/test_domain.py::test_isvalid_addn[True-CN=Bob Smith,DC=acme,DC=com] 
+[gw0] [ 48%] PASSED encommon/parse/test/test_domain.py::test_isvalid_addn[True-CN=Bob Smith,DC=acme,DC=com] 
+encommon/parse/test/test_domain.py::test_isvalid_agent[True-client_id:abc|def=ghi] 
+[gw0] [ 48%] PASSED encommon/parse/test/test_domain.py::test_isvalid_agent[True-client_id:abc|def=ghi] 
+encommon/parse/test/test_domain.py::test_isvalid_fqdn[False-1_0] 
+[gw0] [ 48%] PASSED encommon/parse/test/test_domain.py::test_isvalid_fqdn[False-1_0] 
+encommon/parse/test/test_domain.py::test_isvalid_adhost[True-DOMAIN\\\\hostname] 
+[gw0] [ 48%] PASSED encommon/parse/test/test_domain.py::test_isvalid_adhost[True-DOMAIN\\\\hostname] 
+encommon/parse/test/test_domain.py::test_isvalid_adgroup[False-] 
+[gw0] [ 48%] PASSED encommon/parse/test/test_domain.py::test_isvalid_adgroup[False-] 
+encommon/parse/test/test_domain.py::test_get_raises[get_fqdn_str-hostname] 
+[gw0] [ 48%] PASSED encommon/parse/test/test_domain.py::test_get_raises[get_fqdn_str-hostname] 
+encommon/parse/test/test_domain.py::test_isvalid_agent[True-spiffe://domain.tld/ns/agent] 
+[gw0] [ 48%] PASSED encommon/parse/test/test_domain.py::test_isvalid_agent[True-spiffe://domain.tld/ns/agent] 
+encommon/parse/test/test_domain.py::test_isvalid_agent[True-user@domain.tld] 
+[gw0] [ 48%] PASSED encommon/parse/test/test_domain.py::test_isvalid_agent[True-user@domain.tld] 
+encommon/parse/test/test_domain.py::test_isvalid_agent[True--abcdef012345] 
+[gw0] [ 49%] PASSED encommon/parse/test/test_domain.py::test_isvalid_agent[True--abcdef012345] 
+encommon/parse/test/test_domain.py::test_get_agent_str[1-1] 
+[gw0] [ 49%] PASSED encommon/parse/test/test_domain.py::test_get_agent_str[1-1] 
+encommon/parse/test/test_domain.py::test_get_raises[get_host_str-user@domain.tld] 
+[gw0] [ 49%] PASSED encommon/parse/test/test_domain.py::test_get_raises[get_host_str-user@domain.tld] 
+encommon/parse/test/test_domain.py::test_isvalid_addn[False-dc=acme,dc=com] 
+[gw0] [ 49%] PASSED encommon/parse/test/test_domain.py::test_isvalid_addn[False-dc=acme,dc=com] 
+encommon/parse/test/test_domain.py::test_get_host_str[hostname-hostname] 
+[gw0] [ 49%] PASSED encommon/parse/test/test_domain.py::test_get_host_str[hostname-hostname] 
+encommon/parse/test/test_domain.py::test_isvalid_group[False-] 
+[gw0] [ 49%] PASSED encommon/parse/test/test_domain.py::test_isvalid_group[False-] 
+encommon/parse/test/test_domain.py::test_isvalid_fqdn[False-1_1] 
+[gw0] [ 49%] PASSED encommon/parse/test/test_domain.py::test_isvalid_fqdn[False-1_1] 
+encommon/parse/test/test_domain.py::test_isvalid_addom[False-acme.com!] 
+[gw0] [ 49%] PASSED encommon/parse/test/test_domain.py::test_isvalid_addom[False-acme.com!] 
+encommon/parse/test/test_domain.py::test_isvalid_adgroup[False-grpname] 
+[gw0] [ 50%] PASSED encommon/parse/test/test_domain.py::test_isvalid_adgroup[False-grpname] 
+encommon/parse/test/test_domain.py::test_isvalid_addom[False-] 
+[gw0] [ 50%] PASSED encommon/parse/test/test_domain.py::test_isvalid_addom[False-] 
+encommon/parse/test/test_domain.py::test_isvalid_email[True-first last@domain.tld] 
+[gw0] [ 50%] PASSED encommon/parse/test/test_domain.py::test_isvalid_email[True-first last@domain.tld] 
+encommon/parse/test/test_domain.py::test_isvalid_host[False-None] 
+[gw0] [ 50%] PASSED encommon/parse/test/test_domain.py::test_isvalid_host[False-None] 
+encommon/parse/test/test_domain.py::test_isvalid_fqdn[False-host name.tld] 
+[gw0] [ 50%] PASSED encommon/parse/test/test_domain.py::test_isvalid_fqdn[False-host name.tld] 
+encommon/parse/test/test_domain.py::test_isvalid_email[False-user@] 
+[gw0] [ 50%] PASSED encommon/parse/test/test_domain.py::test_isvalid_email[False-user@] 
+encommon/parse/test/test_domain.py::test_isvalid_aduser[False-1] 
+[gw0] [ 50%] PASSED encommon/parse/test/test_domain.py::test_isvalid_aduser[False-1] 
+encommon/parse/test/test_domain.py::test_isvalid_group[False- \\\\grpname] 
+[gw0] [ 50%] PASSED encommon/parse/test/test_domain.py::test_isvalid_group[False- \\\\grpname] 
+encommon/parse/test/test_domain.py::test_isvalid_aduser[True-domain\\\\user name] 
+[gw0] [ 51%] PASSED encommon/parse/test/test_domain.py::test_isvalid_aduser[True-domain\\\\user name] 
+encommon/parse/test/test_domain.py::test_get_fqdn_str[host.domain.tld-host.domain.tld$] 
+[gw0] [ 51%] PASSED encommon/parse/test/test_domain.py::test_get_fqdn_str[host.domain.tld-host.domain.tld$] 
+encommon/parse/test/test_domain.py::test_isvalid_fqdn[False-None] 
+[gw0] [ 51%] PASSED encommon/parse/test/test_domain.py::test_isvalid_fqdn[False-None] 
+encommon/parse/test/test_domain.py::test_isvalid_user[False-user tee<h>ee] 
+[gw0] [ 51%] PASSED encommon/parse/test/test_domain.py::test_isvalid_user[False-user tee<h>ee] 
+encommon/parse/test/test_domain.py::test_isvalid_adhost[True-domain\\\\hostname$] 
+[gw0] [ 51%] PASSED encommon/parse/test/test_domain.py::test_isvalid_adhost[True-domain\\\\hostname$] 
+encommon/parse/test/test_domain.py::test_get_agent_str[agent name- AGENT Name ] 
+[gw0] [ 51%] PASSED encommon/parse/test/test_domain.py::test_get_agent_str[agent name- AGENT Name ] 
+encommon/parse/test/test_domain.py::test_get_user_str[agent_name-agent_name@system.fqdn.whatever] 
+[gw0] [ 51%] PASSED encommon/parse/test/test_domain.py::test_get_user_str[agent_name-agent_name@system.fqdn.whatever] 
+encommon/parse/test/test_domain.py::test_get_raises[get_addn_str-cn=bob] 
+[gw0] [ 51%] PASSED encommon/parse/test/test_domain.py::test_get_raises[get_addn_str-cn=bob] 
+encommon/parse/test/test_domain.py::test_get_invalid[get_group_str-.grpname] 
+[gw0] [ 52%] PASSED encommon/parse/test/test_domain.py::test_get_invalid[get_group_str-.grpname] 
+encommon/parse/test/test_domain.py::test_get_invalid[get_adhost_str-hostname] 
+[gw0] [ 52%] PASSED encommon/parse/test/test_domain.py::test_get_invalid[get_adhost_str-hostname] 
+encommon/parse/test/test_domain.py::test_get_raises[get_addn_str-None] 
+[gw0] [ 52%] PASSED encommon/parse/test/test_domain.py::test_get_raises[get_addn_str-None] 
+encommon/parse/test/test_domain.py::test_get_group_str[grpname-DOMAIN\\\\GrpName] 
+[gw0] [ 52%] PASSED encommon/parse/test/test_domain.py::test_get_group_str[grpname-DOMAIN\\\\GrpName] 
+encommon/parse/test/test_domain.py::test_isvalid_aduser[False-] 
+[gw0] [ 52%] PASSED encommon/parse/test/test_domain.py::test_isvalid_aduser[False-] 
+encommon/parse/test/test_domain.py::test_isvalid_dns[False-user@domain.tld] 
+[gw0] [ 52%] PASSED encommon/parse/test/test_domain.py::test_isvalid_dns[False-user@domain.tld] 
+encommon/parse/test/test_domain.py::test_isvalid_email[False-<b>@domain.tld] 
+[gw0] [ 52%] PASSED encommon/parse/test/test_domain.py::test_isvalid_email[False-<b>@domain.tld] 
+encommon/parse/test/test_domain.py::test_isvalid_dns[False-host name] 
+[gw0] [ 52%] PASSED encommon/parse/test/test_domain.py::test_isvalid_dns[False-host name] 
+encommon/parse/test/test_domain.py::test_get_aduser_str[domain\\\\username- DOMAIN\\\\UserName ] 
+[gw0] [ 53%] PASSED encommon/parse/test/test_domain.py::test_get_aduser_str[domain\\\\username- DOMAIN\\\\UserName ] 
+encommon/parse/test/test_domain.py::test_isvalid_agent[False-0.0.0.0] 
+[gw0] [ 53%] PASSED encommon/parse/test/test_domain.py::test_isvalid_agent[False-0.0.0.0] 
+encommon/parse/test/test_domain.py::test_get_group_str[1-1] 
+[gw0] [ 53%] PASSED encommon/parse/test/test_domain.py::test_get_group_str[1-1] 
+encommon/parse/test/test_domain.py::test_isvalid_dns[True-host.domain.tld] 
+[gw0] [ 53%] PASSED encommon/parse/test/test_domain.py::test_isvalid_dns[True-host.domain.tld] 
+encommon/parse/test/test_domain.py::test_get_fqdn_str[host.domain.tld-host.domain.tld] 
+[gw0] [ 53%] PASSED encommon/parse/test/test_domain.py::test_get_fqdn_str[host.domain.tld-host.domain.tld] 
+encommon/parse/test/test_domain.py::test_isvalid_host[False-] 
+[gw0] [ 53%] PASSED encommon/parse/test/test_domain.py::test_isvalid_host[False-] 
+encommon/parse/test/test_domain.py::test_get_raises[get_email_str-None] 
+[gw0] [ 53%] PASSED encommon/parse/test/test_domain.py::test_get_raises[get_email_str-None] 
+encommon/parse/test/test_domain.py::test_isvalid_email[False-] 
+[gw0] [ 53%] PASSED encommon/parse/test/test_domain.py::test_isvalid_email[False-] 
+encommon/parse/test/test_domain.py::test_isvalid_fqdn[True-host.domain.tld] 
+[gw0] [ 54%] PASSED encommon/parse/test/test_domain.py::test_isvalid_fqdn[True-host.domain.tld] 
+encommon/parse/test/test_domain.py::test_isvalid_fqdn[True-DOMAIN\\\\host.domain.tld] 
+[gw0] [ 54%] PASSED encommon/parse/test/test_domain.py::test_isvalid_fqdn[True-DOMAIN\\\\host.domain.tld] 
+encommon/parse/test/test_domain.py::test_isvalid_adhost[False-hostname] 
+[gw0] [ 54%] PASSED encommon/parse/test/test_domain.py::test_isvalid_adhost[False-hostname] 
+encommon/parse/test/test_domain.py::test_get_host_str[hostname-DOMAIN\\\\hostname] 
+[gw0] [ 54%] PASSED encommon/parse/test/test_domain.py::test_get_host_str[hostname-DOMAIN\\\\hostname] 
+encommon/parse/test/test_domain.py::test_get_fqdn_str[host.domain.tld- Host.Domain.TLD ] 
+[gw0] [ 54%] PASSED encommon/parse/test/test_domain.py::test_get_fqdn_str[host.domain.tld- Host.Domain.TLD ] 
+encommon/parse/test/test_domain.py::test_get_invalid[get_email_str-None] 
+[gw0] [ 54%] PASSED encommon/parse/test/test_domain.py::test_get_invalid[get_email_str-None] 
+encommon/parse/test/test_domain.py::test_isvalid_dns[False-hostname$] 
+[gw0] [ 54%] PASSED encommon/parse/test/test_domain.py::test_isvalid_dns[False-hostname$] 
+encommon/parse/test/test_domain.py::test_get_invalid[get_adgroup_str-grpname] 
+[gw2] [ 54%] PASSED encommon/webkit/test/test_numeric.py::test_numeric 
+[gw0] [ 55%] PASSED encommon/parse/test/test_domain.py::test_get_invalid[get_adgroup_str-grpname] 
+encommon/parse/test/test_domain.py::test_isvalid_user[False-af:af:af:af:af:af] 
+[gw0] [ 55%] PASSED encommon/parse/test/test_domain.py::test_isvalid_user[False-af:af:af:af:af:af] 
+encommon/parse/test/test_domain.py::test_isvalid_addom[True-ACME\\\\Bob] 
+[gw0] [ 55%] PASSED encommon/parse/test/test_domain.py::test_isvalid_addom[True-ACME\\\\Bob] 
+encommon/parse/test/test_domain.py::test_get_invalid[get_adhost_str-domain\\\\xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx] 
+[gw0] [ 55%] PASSED encommon/parse/test/test_domain.py::test_get_invalid[get_adhost_str-domain\\\\xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx] 
+encommon/parse/test/test_domain.py::test_get_invalid[get_addom_str-None] 
+[gw0] [ 55%] PASSED encommon/parse/test/test_domain.py::test_get_invalid[get_addom_str-None] 
+encommon/parse/test/test_domain.py::test_isvalid_agent[False-agent$] 
+[gw0] [ 55%] PASSED encommon/parse/test/test_domain.py::test_isvalid_agent[False-agent$] 
+encommon/parse/test/test_domain.py::test_get_raises[get_email_str-user@] 
+[gw0] [ 55%] PASSED encommon/parse/test/test_domain.py::test_get_raises[get_email_str-user@] 
+encommon/parse/test/test_domain.py::test_get_invalid[get_host_str-None] 
+[gw0] [ 55%] PASSED encommon/parse/test/test_domain.py::test_get_invalid[get_host_str-None] 
+encommon/parse/test/test_domain.py::test_get_group_str[domain users- Domain Users ] 
+[gw0] [ 56%] PASSED encommon/parse/test/test_domain.py::test_get_group_str[domain users- Domain Users ] 
+encommon/parse/test/test_domain.py::test_isvalid_agent[False-afaf.afaf.afaf] 
+[gw0] [ 56%] PASSED encommon/parse/test/test_domain.py::test_isvalid_agent[False-afaf.afaf.afaf] 
+encommon/parse/test/test_domain.py::test_get_raises[get_addom_str-None] 
+[gw0] [ 56%] PASSED encommon/parse/test/test_domain.py::test_get_raises[get_addom_str-None] 
+encommon/parse/test/test_domain.py::test_isvalid_agent[False-agent\nid] 
+[gw0] [ 56%] PASSED encommon/parse/test/test_domain.py::test_isvalid_agent[False-agent\nid] 
+encommon/parse/test/test_domain.py::test_isvalid_aduser[True-DOMAIN\\\\UserName] 
+[gw0] [ 56%] PASSED encommon/parse/test/test_domain.py::test_isvalid_aduser[True-DOMAIN\\\\UserName] 
+encommon/parse/test/test_domain.py::test_isvalid_fqdn[False-host..tld] 
+[gw0] [ 56%] PASSED encommon/parse/test/test_domain.py::test_isvalid_fqdn[False-host..tld] 
+encommon/parse/test/test_domain.py::test_isvalid_agent[False-192.168.143.2] 
+[gw0] [ 56%] PASSED encommon/parse/test/test_domain.py::test_isvalid_agent[False-192.168.143.2] 
+encommon/parse/test/test_domain.py::test_get_raises[get_agent_str-x" or "*] 
+[gw0] [ 56%] PASSED encommon/parse/test/test_domain.py::test_get_raises[get_agent_str-x" or "*] 
+encommon/parse/test/test_domain.py::test_get_fqdn_str[host.domain.tld-DOMAIN\\\\host.domain.tld$] 
+[gw0] [ 57%] PASSED encommon/parse/test/test_domain.py::test_get_fqdn_str[host.domain.tld-DOMAIN\\\\host.domain.tld$] 
+encommon/parse/test/test_domain.py::test_isvalid_email[False-1_0] 
+[gw0] [ 57%] PASSED encommon/parse/test/test_domain.py::test_isvalid_email[False-1_0] 
+encommon/parse/test/test_domain.py::test_get_raises[get_group_str-.grpname] 
+[gw0] [ 57%] PASSED encommon/parse/test/test_domain.py::test_get_raises[get_group_str-.grpname] 
+encommon/parse/test/test_domain.py::test_isvalid_host[True-hostname$] 
+[gw0] [ 57%] PASSED encommon/parse/test/test_domain.py::test_isvalid_host[True-hostname$] 
+encommon/parse/test/test_domain.py::test_isvalid_host[False-afaf.afaf.afaf] 
+[gw0] [ 57%] PASSED encommon/parse/test/test_domain.py::test_isvalid_host[False-afaf.afaf.afaf] 
+encommon/parse/test/test_domain.py::test_get_raises[get_adgroup_str-domain\\\\xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx] 
+[gw0] [ 57%] PASSED encommon/parse/test/test_domain.py::test_get_raises[get_adgroup_str-domain\\\\xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx] 
+encommon/parse/test/test_domain.py::test_isvalid_fqdn[False-hostname.] 
+[gw0] [ 57%] PASSED encommon/parse/test/test_domain.py::test_isvalid_fqdn[False-hostname.] 
+encommon/parse/test/test_domain.py::test_get_raises[get_aduser_str-domain\\\\xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx] 
+[gw0] [ 57%] PASSED encommon/parse/test/test_domain.py::test_get_raises[get_aduser_str-domain\\\\xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx] 
+encommon/parse/test/test_domain.py::test_isvalid_fqdn[True-1.2.3.4] 
+[gw0] [ 58%] PASSED encommon/parse/test/test_domain.py::test_isvalid_fqdn[True-1.2.3.4] 
+encommon/parse/test/test_domain.py::test_isvalid_fqdn[False-] 
+encommon/webkit/test/test_numeric.py::test_numeric_bytes 
+[gw0] [ 58%] PASSED encommon/parse/test/test_domain.py::test_isvalid_fqdn[False-] 
+encommon/parse/test/test_domain.py::test_isvalid_email[False-domain\\\\username] 
+[gw0] [ 58%] PASSED encommon/parse/test/test_domain.py::test_isvalid_email[False-domain\\\\username] 
+encommon/parse/test/test_domain.py::test_isvalid_user[False-None] 
+[gw0] [ 58%] PASSED encommon/parse/test/test_domain.py::test_isvalid_user[False-None] 
+encommon/parse/test/test_domain.py::test_get_addom_str[acme.com- ACME.com ] 
+[gw0] [ 58%] PASSED encommon/parse/test/test_domain.py::test_get_addom_str[acme.com- ACME.com ] 
+encommon/parse/test/test_domain.py::test_isvalid_agent[False-None] 
+[gw0] [ 58%] PASSED encommon/parse/test/test_domain.py::test_isvalid_agent[False-None] 
+encommon/parse/test/test_domain.py::test_isvalid_email[True-mailto:user@domain.tld] 
+[gw0] [ 58%] PASSED encommon/parse/test/test_domain.py::test_isvalid_email[True-mailto:user@domain.tld] 
+encommon/parse/test/test_domain.py::test_isvalid_agent[False-x" or "*] 
+[gw0] [ 58%] PASSED encommon/parse/test/test_domain.py::test_isvalid_agent[False-x" or "*] 
+encommon/parse/test/test_domain.py::test_get_invalid[get_user_str-None] 
+[gw0] [ 59%] PASSED encommon/parse/test/test_domain.py::test_get_invalid[get_user_str-None] 
+encommon/parse/test/test_domain.py::test_get_host_str[host-host.domain.tld] 
+[gw0] [ 59%] PASSED encommon/parse/test/test_domain.py::test_get_host_str[host-host.domain.tld] 
+encommon/parse/test/test_domain.py::test_get_addn_str[cn=bob,dc=acme,dc=com- CN=Bob,DC=acme,DC=com ] 
+[gw0] [ 59%] PASSED encommon/parse/test/test_domain.py::test_get_addn_str[cn=bob,dc=acme,dc=com- CN=Bob,DC=acme,DC=com ] 
+encommon/parse/test/test_domain.py::test_isvalid_email[False-x" or "*@domain.tld] 
+[gw0] [ 59%] PASSED encommon/parse/test/test_domain.py::test_isvalid_email[False-x" or "*@domain.tld] 
+encommon/parse/test/test_domain.py::test_get_user_str[user name- USER NAME ] 
+[gw0] [ 59%] PASSED encommon/parse/test/test_domain.py::test_get_user_str[user name- USER NAME ] 
+encommon/parse/test/test_domain.py::test_get_raises[get_adgroup_str-domain\\\\grpname$] 
+[gw0] [ 59%] PASSED encommon/parse/test/test_domain.py::test_get_raises[get_adgroup_str-domain\\\\grpname$] 
+encommon/parse/test/test_domain.py::test_get_raises[get_agent_str-None] 
+[gw0] [ 59%] PASSED encommon/parse/test/test_domain.py::test_get_raises[get_agent_str-None] 
+encommon/parse/test/test_domain.py::test_isvalid_adgroup[True-domain\\\\grp name] 
+[gw0] [ 60%] PASSED encommon/parse/test/test_domain.py::test_isvalid_adgroup[True-domain\\\\grp name] 
+encommon/parse/test/test_domain.py::test_get_invalid[get_agent_str-None] 
+[gw1] [ 60%] PASSED encommon/times/test/test_timers.py::test_Timers_cover 
+encommon/parse/test/test_jinja2.py::test_Jinja2_parse[1.0-1.0] 
+[gw0] [ 60%] PASSED encommon/parse/test/test_domain.py::test_get_invalid[get_agent_str-None] 
+encommon/parse/test/test_domain.py::test_get_user_str[user-user@domain.tld] 
+[gw0] [ 60%] PASSED encommon/parse/test/test_domain.py::test_get_user_str[user-user@domain.tld] 
+encommon/parse/test/test_domain.py::test_isvalid_email[False-1_1] 
+[gw0] [ 60%] PASSED encommon/parse/test/test_domain.py::test_isvalid_email[False-1_1] 
+encommon/parse/test/test_domain.py::test_isvalid_addn[True-cn=bob,dc=acme,dc=com] 
+[gw0] [ 60%] PASSED encommon/parse/test/test_domain.py::test_isvalid_addn[True-cn=bob,dc=acme,dc=com] 
+encommon/parse/test/test_domain.py::test_get_invalid[get_agent_str-x" or "*] 
+[gw0] [ 60%] PASSED encommon/parse/test/test_domain.py::test_get_invalid[get_agent_str-x" or "*] 
+[gw1] [ 60%] PASSED encommon/parse/test/test_jinja2.py::test_Jinja2_parse[1.0-1.0] 
+encommon/parse/test/test_jinja2.py::test_Jinja2_parse[{{ 1 }}-1] 
+encommon/parse/test/test_domain.py::test_get_invalid[get_aduser_str-domain\\\\username$] 
+[gw0] [ 61%] PASSED encommon/parse/test/test_domain.py::test_get_invalid[get_aduser_str-domain\\\\username$] 
+encommon/parse/test/test_domain.py::test_isvalid_host[True-host name] 
+[gw0] [ 61%] PASSED encommon/parse/test/test_domain.py::test_isvalid_host[True-host name] 
+encommon/parse/test/test_domain.py::test_get_agent_str[agent-DOMAIN\\\\Agent] 
+[gw0] [ 61%] PASSED encommon/parse/test/test_domain.py::test_get_agent_str[agent-DOMAIN\\\\Agent] 
+encommon/parse/test/test_domain.py::test_get_raises[get_user_str-] 
+[gw0] [ 61%] PASSED encommon/parse/test/test_domain.py::test_get_raises[get_user_str-] 
+[gw1] [ 61%] PASSED encommon/parse/test/test_jinja2.py::test_Jinja2_parse[{{ 1 }}-1] 
+encommon/parse/test/test_jinja2.py::test_Jinja2_parse[1-1] 
+encommon/parse/test/test_domain.py::test_get_invalid[get_group_str-None] 
+[gw0] [ 61%] PASSED encommon/parse/test/test_domain.py::test_get_invalid[get_group_str-None] 
+[gw1] [ 61%] PASSED encommon/parse/test/test_jinja2.py::test_Jinja2_parse[1-1] 
+encommon/parse/test/test_jinja2.py::test_Jinja2_parse[01-01] 
+encommon/parse/test/test_domain.py::test_get_raises[get_group_str-None] 
+[gw1] [ 61%] PASSED encommon/parse/test/test_jinja2.py::test_Jinja2_parse[01-01] 
+[gw0] [ 62%] PASSED encommon/parse/test/test_domain.py::test_get_raises[get_group_str-None] 
+encommon/parse/test/test_domain.py::test_isvalid_agent[False-af:af:af:af:af:af] 
+encommon/parse/test/test_jinja2.py::test_Jinja2_parse[1.0.0-1.0.0] 
+[gw1] [ 62%] PASSED encommon/parse/test/test_jinja2.py::test_Jinja2_parse[1.0.0-1.0.0] 
+encommon/parse/test/test_jinja2.py::test_Jinja2_parse[10.001-10.001_1] 
+[gw1] [ 62%] PASSED encommon/parse/test/test_jinja2.py::test_Jinja2_parse[10.001-10.001_1] 
+encommon/parse/test/test_jinja2.py::test_Jinja2_parse[value14-expect14] 
+[gw1] [ 62%] PASSED encommon/parse/test/test_jinja2.py::test_Jinja2_parse[value14-expect14] 
+[gw0] [ 62%] PASSED encommon/parse/test/test_domain.py::test_isvalid_agent[False-af:af:af:af:af:af] 
+encommon/parse/test/test_jinja2.py::test_Jinja2_cover 
+encommon/parse/test/test_domain.py::test_get_invalid[get_group_str-grpname$] 
+[gw1] [ 62%] PASSED encommon/parse/test/test_jinja2.py::test_Jinja2_cover 
+[gw0] [ 62%] PASSED encommon/parse/test/test_domain.py::test_get_invalid[get_group_str-grpname$] 
+encommon/parse/test/test_domain.py::test_isvalid_agent[True-value8] 
+[gw0] [ 62%] PASSED encommon/parse/test/test_domain.py::test_isvalid_agent[True-value8] 
+encommon/parse/test/test_jinja2.py::test_Jinja2_parse[10.001-10.001_0] 
+[gw1] [ 63%] PASSED encommon/parse/test/test_jinja2.py::test_Jinja2_parse[10.001-10.001_0] 
+encommon/parse/test/test_jinja2.py::test_Jinja2 
+encommon/parse/test/test_domain.py::test_get_adgroup_str[domain\\\\grpname- DOMAIN\\\\GrpName ] 
+[gw1] [ 63%] PASSED encommon/parse/test/test_jinja2.py::test_Jinja2 
+encommon/parse/test/test_jinja2.py::test_Jinja2_parse[foo-foo] 
+[gw0] [ 63%] PASSED encommon/parse/test/test_domain.py::test_get_adgroup_str[domain\\\\grpname- DOMAIN\\\\GrpName ] 
+[gw1] [ 63%] PASSED encommon/parse/test/test_jinja2.py::test_Jinja2_parse[foo-foo] 
+encommon/parse/test/test_jinja2.py::test_Jinja2_parse[{'a': 'b'}-expect5] 
+[gw1] [ 63%] PASSED encommon/parse/test/test_jinja2.py::test_Jinja2_parse[{'a': 'b'}-expect5] 
+encommon/parse/test/test_jinja2.py::test_Jinja2_parse[{{ "-01" }}--01] 
+encommon/parse/test/test_domain.py::test_get_invalid[get_agent_str-agent$] 
+[gw1] [ 63%] PASSED encommon/parse/test/test_jinja2.py::test_Jinja2_parse[{{ "-01" }}--01] 
+[gw0] [ 63%] PASSED encommon/parse/test/test_domain.py::test_get_invalid[get_agent_str-agent$] 
+encommon/parse/test/test_jinja2.py::test_Jinja2_parse[{{ "1" | int }}-1] 
+encommon/parse/test/test_domain.py::test_isvalid_user[True-abc-def-012-345] 
+[gw1] [ 63%] PASSED encommon/parse/test/test_jinja2.py::test_Jinja2_parse[{{ "1" | int }}-1] 
+encommon/parse/test/test_jinja2.py::test_Jinja2_literal[{{ 123 }}-123] 
+[gw0] [ 64%] PASSED encommon/parse/test/test_domain.py::test_isvalid_user[True-abc-def-012-345] 
+encommon/parse/test/test_domain.py::test_isvalid_agent[False-value17] 
+[gw1] [ 64%] PASSED encommon/parse/test/test_jinja2.py::test_Jinja2_literal[{{ 123 }}-123] 
+encommon/parse/test/test_jinja2.py::test_Jinja2_literal[{{ -1.2 }}--1.2] 
+[gw0] [ 64%] PASSED encommon/parse/test/test_domain.py::test_isvalid_agent[False-value17] 
+encommon/parse/test/test_domain.py::test_get_fqdn_str[host.domain.tld-host.domain.tld.] 
+[gw0] [ 64%] PASSED encommon/parse/test/test_domain.py::test_get_fqdn_str[host.domain.tld-host.domain.tld.] 
+encommon/parse/test/test_domain.py::test_isvalid_addom[False-user@domain.tld] 
+[gw1] [ 64%] PASSED encommon/parse/test/test_jinja2.py::test_Jinja2_literal[{{ -1.2 }}--1.2] 
+encommon/parse/test/test_jinja2.py::test_Jinja2_parse[{{ "1" | float }}-1.0] 
+[gw0] [ 64%] PASSED encommon/parse/test/test_domain.py::test_isvalid_addom[False-user@domain.tld] 
+encommon/parse/test/test_domain.py::test_get_invalid[get_user_str-] 
+[gw0] [ 64%] PASSED encommon/parse/test/test_domain.py::test_get_invalid[get_user_str-] 
+encommon/parse/test/test_domain.py::test_isvalid_fqdn[False-user@domain.tld] 
+[gw1] [ 64%] PASSED encommon/parse/test/test_jinja2.py::test_Jinja2_parse[{{ "1" | float }}-1.0] 
+[gw0] [ 65%] PASSED encommon/parse/test/test_domain.py::test_isvalid_fqdn[False-user@domain.tld] 
+encommon/parse/test/test_jinja2.py::test_Jinja2_literal[{{ 1.2 }}-1.2] 
+encommon/parse/test/test_domain.py::test_get_raises[get_adgroup_str-None] 
+[gw0] [ 65%] PASSED encommon/parse/test/test_domain.py::test_get_raises[get_adgroup_str-None] 
+encommon/parse/test/test_domain.py::test_isvalid_agent[True-user@agentid] 
+[gw1] [ 65%] PASSED encommon/parse/test/test_jinja2.py::test_Jinja2_literal[{{ 1.2 }}-1.2] 
+encommon/parse/test/test_jinja2.py::test_Jinja2_parse[100000-100000_1] 
+[gw1] [ 65%] PASSED encommon/parse/test/test_jinja2.py::test_Jinja2_parse[100000-100000_1] 
+[gw0] [ 65%] PASSED encommon/parse/test/test_domain.py::test_isvalid_agent[True-user@agentid] 
+encommon/parse/test/test_domain.py::test_get_raises[get_adhost_str-hostname] 
+encommon/parse/test/test_jinja2.py::test_Jinja2_recurse 
+[gw0] [ 65%] PASSED encommon/parse/test/test_domain.py::test_get_raises[get_adhost_str-hostname] 
+encommon/parse/test/test_domain.py::test_get_raises[get_fqdn_str-None] 
+[gw0] [ 65%] PASSED encommon/parse/test/test_domain.py::test_get_raises[get_fqdn_str-None] 
+encommon/parse/test/test_domain.py::test_get_invalid[get_host_str-domain\\\\ $] 
+[gw0] [ 65%] PASSED encommon/parse/test/test_domain.py::test_get_invalid[get_host_str-domain\\\\ $] 
+encommon/parse/test/test_domain.py::test_isvalid_agent[False-::] 
+[gw1] [ 66%] PASSED encommon/parse/test/test_jinja2.py::test_Jinja2_recurse 
+encommon/parse/test/test_jinja2.py::test_Jinja2_parse[100000-100000_0] 
+[gw1] [ 66%] PASSED encommon/parse/test/test_jinja2.py::test_Jinja2_parse[100000-100000_0] 
+encommon/parse/test/test_jinja2.py::test_Jinja2_literal[{{ none }}-None] 
+[gw0] [ 66%] PASSED encommon/parse/test/test_domain.py::test_isvalid_agent[False-::] 
+encommon/parse/test/test_domain.py::test_isvalid_agent[False-agent\\] 
+[gw1] [ 66%] PASSED encommon/parse/test/test_jinja2.py::test_Jinja2_literal[{{ none }}-None] 
+[gw0] [ 66%] PASSED encommon/parse/test/test_domain.py::test_isvalid_agent[False-agent\\] 
+encommon/parse/test/test_domain.py::test_isvalid_dns[True-1_0] 
+encommon/parse/test/test_jinja2.py::test_Jinja2_parse[-01--01] 
+[gw1] [ 66%] PASSED encommon/parse/test/test_jinja2.py::test_Jinja2_parse[-01--01] 
+encommon/parse/test/test_jinja2.py::test_Jinja2_parse[[1, 2]-expect15] 
+[gw0] [ 66%] PASSED encommon/parse/test/test_domain.py::test_isvalid_dns[True-1_0] 
+[gw1] [ 66%] PASSED encommon/parse/test/test_jinja2.py::test_Jinja2_parse[[1, 2]-expect15] 
+encommon/parse/test/test_domain.py::test_isvalid_addom[True-1] 
+encommon/parse/test/test_jinja2.py::test_Jinja2_parse[{{ 0 | Time }}-1970-01-01T00:00:00.000000+0000] 
+[gw0] [ 67%] PASSED encommon/parse/test/test_domain.py::test_isvalid_addom[True-1] 
+encommon/parse/test/test_domain.py::test_isvalid_agent[False-x"<b>@domain.tld] 
+[gw1] [ 67%] PASSED encommon/parse/test/test_jinja2.py::test_Jinja2_parse[{{ 0 | Time }}-1970-01-01T00:00:00.000000+0000] 
+encommon/parse/test/test_jinja2.py::test_Jinja2_parse[{{ "01" }}-01] 
+[gw0] [ 67%] PASSED encommon/parse/test/test_domain.py::test_isvalid_agent[False-x"<b>@domain.tld] 
+encommon/parse/test/test_domain.py::test_get_email_str[user@domain.tld-smtp:user@domain.tld] 
+[gw0] [ 67%] PASSED encommon/parse/test/test_domain.py::test_get_email_str[user@domain.tld-smtp:user@domain.tld] 
+encommon/parse/test/test_domain.py::test_get_host_str[afafafafafaf-afafafafafaf] 
+[gw1] [ 67%] PASSED encommon/parse/test/test_jinja2.py::test_Jinja2_parse[{{ "01" }}-01] 
+encommon/parse/test/test_jinja2.py::test_Jinja2_parse[value4-expect4] 
+[gw0] [ 67%] PASSED encommon/parse/test/test_domain.py::test_get_host_str[afafafafafaf-afafafafafaf] 
+encommon/parse/test/test_domain.py::test_isvalid_addn[False-1] 
+[gw0] [ 67%] PASSED encommon/parse/test/test_domain.py::test_isvalid_addn[False-1] 
+encommon/parse/test/test_domain.py::test_get_invalid[get_adgroup_str-None] 
+[gw1] [ 67%] PASSED encommon/parse/test/test_jinja2.py::test_Jinja2_parse[value4-expect4] 
+[gw0] [ 68%] PASSED encommon/parse/test/test_domain.py::test_get_invalid[get_adgroup_str-None] 
+encommon/parse/test/test_domain.py::test_isvalid_user[True-agent_name@system.fqdn.whatever] 
+[gw0] [ 68%] PASSED encommon/parse/test/test_domain.py::test_isvalid_user[True-agent_name@system.fqdn.whatever] 
+encommon/parse/test/test_domain.py::test_isvalid_dns[True-1_1] 
+encommon/parse/test/test_domain.py::test_get_dns_str[domain.tld-domain.tld] 
+[gw1] [ 68%] PASSED encommon/parse/test/test_domain.py::test_get_dns_str[domain.tld-domain.tld] 
+encommon/parse/test/test_domain.py::test_isvalid_group[True-grp-name] 
+[gw0] [ 68%] PASSED encommon/parse/test/test_domain.py::test_isvalid_dns[True-1_1] 
+encommon/parse/test/test_domain.py::test_isvalid_addom[False-None] 
+[gw1] [ 68%] PASSED encommon/parse/test/test_domain.py::test_isvalid_group[True-grp-name] 
+encommon/parse/test/test_domain.py::test_isvalid_agent[False-] 
+[gw0] [ 68%] PASSED encommon/parse/test/test_domain.py::test_isvalid_addom[False-None] 
+encommon/parse/test/test_domain.py::test_isvalid_email[True-smtp:user@domain.tld] 
+[gw1] [ 68%] PASSED encommon/parse/test/test_domain.py::test_isvalid_agent[False-] 
+encommon/parse/test/test_domain.py::test_isvalid_user[False-] 
+[gw0] [ 68%] PASSED encommon/parse/test/test_domain.py::test_isvalid_email[True-smtp:user@domain.tld] 
+encommon/parse/test/test_domain.py::test_isvalid_host[True-hostname] 
+[gw1] [ 69%] PASSED encommon/parse/test/test_domain.py::test_isvalid_user[False-] 
+[gw0] [ 69%] PASSED encommon/parse/test/test_domain.py::test_isvalid_host[True-hostname] 
+encommon/parse/test/test_domain.py::test_isvalid_dns[True-hostname] 
+[gw1] [ 69%] PASSED encommon/parse/test/test_domain.py::test_isvalid_dns[True-hostname] 
+encommon/parse/test/test_domain.py::test_get_invalid[get_addn_str-None] 
+encommon/parse/test/test_domain.py::test_isvalid_host[True-host.domain.tld] 
+[gw1] [ 69%] PASSED encommon/parse/test/test_domain.py::test_get_invalid[get_addn_str-None] 
+[gw0] [ 69%] PASSED encommon/parse/test/test_domain.py::test_isvalid_host[True-host.domain.tld] 
+encommon/parse/test/test_domain.py::test_isvalid_email[True-user@domain.tld] 
+[gw0] [ 69%] PASSED encommon/parse/test/test_domain.py::test_isvalid_email[True-user@domain.tld] 
+encommon/parse/test/test_domain.py::test_get_invalid[get_dns_str-None] 
+[gw1] [ 69%] PASSED encommon/parse/test/test_domain.py::test_get_invalid[get_dns_str-None] 
+encommon/parse/test/test_domain.py::test_isvalid_group[True-domain\\\\grpname] 
+[gw1] [ 69%] PASSED encommon/parse/test/test_domain.py::test_isvalid_group[True-domain\\\\grpname] 
+encommon/parse/test/test_domain.py::test_get_raises[get_aduser_str-domain\\\\username$] 
+[gw1] [ 70%] PASSED encommon/parse/test/test_domain.py::test_get_raises[get_aduser_str-domain\\\\username$] 
+encommon/parse/test/test_domain.py::test_get_host_str[hostname- HOSTNAME ] 
+encommon/parse/test/test_domain.py::test_get_raises[get_agent_str-agent$] 
+[gw0] [ 70%] PASSED encommon/parse/test/test_domain.py::test_get_raises[get_agent_str-agent$] 
+[gw1] [ 70%] PASSED encommon/parse/test/test_domain.py::test_get_host_str[hostname- HOSTNAME ] 
+encommon/parse/test/test_domain.py::test_get_invalid[get_addom_str-user@domain.tld] 
+encommon/parse/test/test_domain.py::test_isvalid_aduser[False-domain\\\\username$] 
+[gw1] [ 70%] PASSED encommon/parse/test/test_domain.py::test_get_invalid[get_addom_str-user@domain.tld] 
+encommon/parse/test/test_domain.py::test_isvalid_host[True-1_0] 
+[gw0] [ 70%] PASSED encommon/parse/test/test_domain.py::test_isvalid_aduser[False-domain\\\\username$] 
+[gw1] [ 70%] PASSED encommon/parse/test/test_domain.py::test_isvalid_host[True-1_0] 
+encommon/parse/test/test_domain.py::test_get_raises[get_adgroup_str-grpname] 
+encommon/parse/test/test_domain.py::test_get_raises[get_adhost_str-None] 
+[gw1] [ 70%] PASSED encommon/parse/test/test_domain.py::test_get_raises[get_adhost_str-None] 
+[gw0] [ 70%] PASSED encommon/parse/test/test_domain.py::test_get_raises[get_adgroup_str-grpname] 
+encommon/parse/test/test_domain.py::test_get_invalid[get_adhost_str-None] 
+encommon/parse/test/test_domain.py::test_isvalid_group[False-grpname$] 
+[gw1] [ 71%] PASSED encommon/parse/test/test_domain.py::test_isvalid_group[False-grpname$] 
+encommon/parse/test/test_domain.py::test_isvalid_adhost[False-] 
+[gw0] [ 71%] PASSED encommon/parse/test/test_domain.py::test_get_invalid[get_adhost_str-None] 
+encommon/parse/test/test_domain.py::test_get_invalid[get_aduser_str-domain\\\\xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx] 
+[gw0] [ 71%] PASSED encommon/parse/test/test_domain.py::test_get_invalid[get_aduser_str-domain\\\\xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx] 
+encommon/parse/test/test_domain.py::test_isvalid_adhost[False-domain\\\\user@domain.tld] 
+[gw0] [ 71%] PASSED encommon/parse/test/test_domain.py::test_isvalid_adhost[False-domain\\\\user@domain.tld] 
+[gw1] [ 71%] PASSED encommon/parse/test/test_domain.py::test_isvalid_adhost[False-] 
+encommon/parse/test/test_domain.py::test_get_invalid[get_aduser_str-username] 
+[gw1] [ 71%] PASSED encommon/parse/test/test_domain.py::test_get_invalid[get_aduser_str-username] 
+encommon/parse/test/test_domain.py::test_isvalid_group[False-.grpname] 
+[gw0] [ 71%] PASSED encommon/parse/test/test_domain.py::test_isvalid_group[False-.grpname] 
+encommon/parse/test/test_domain.py::test_get_invalid[get_email_str-user@] 
+encommon/parse/test/test_domain.py::test_get_agent_str[arn:aws:iam::123:role/agent-arn:aws:iam::123:role/Agent] 
+[gw0] [ 71%] PASSED encommon/parse/test/test_domain.py::test_get_invalid[get_email_str-user@] 
+encommon/parse/test/test_domain.py::test_isvalid_fqdn[False-hostname] 
+[gw1] [ 72%] PASSED encommon/parse/test/test_domain.py::test_get_agent_str[arn:aws:iam::123:role/agent-arn:aws:iam::123:role/Agent] 
+[gw0] [ 72%] PASSED encommon/parse/test/test_domain.py::test_isvalid_fqdn[False-hostname] 
+encommon/parse/test/test_domain.py::test_get_raises[get_fqdn_str-host..tld] 
+encommon/parse/test/test_domain.py::test_isvalid_agent[True-abc-def-012-345] 
+[gw1] [ 72%] PASSED encommon/parse/test/test_domain.py::test_get_raises[get_fqdn_str-host..tld] 
+[gw0] [ 72%] PASSED encommon/parse/test/test_domain.py::test_isvalid_agent[True-abc-def-012-345] 
+encommon/parse/test/test_domain.py::test_isvalid_adgroup[False-None] 
+encommon/parse/test/test_domain.py::test_isvalid_agent[True-agent name] 
+[gw0] [ 72%] PASSED encommon/parse/test/test_domain.py::test_isvalid_adgroup[False-None] 
+encommon/parse/test/test_domain.py::test_isvalid_adgroup[False-1] 
+[gw1] [ 72%] PASSED encommon/parse/test/test_domain.py::test_isvalid_agent[True-agent name] 
+encommon/parse/test/test_domain.py::test_get_agent_str[user@agentid-User@AgentID] 
+[gw0] [ 72%] PASSED encommon/parse/test/test_domain.py::test_isvalid_adgroup[False-1] 
+encommon/parse/test/test_domain.py::test_get_agent_str[agent@okta.com-mailto:Agent@Okta.com] 
+[gw1] [ 72%] PASSED encommon/parse/test/test_domain.py::test_get_agent_str[user@agentid-User@AgentID] 
+encommon/parse/test/test_domain.py::test_get_invalid[get_adgroup_str-domain\\\\xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx] 
+[gw0] [ 73%] PASSED encommon/parse/test/test_domain.py::test_get_agent_str[agent@okta.com-mailto:Agent@Okta.com] 
+[gw1] [ 73%] PASSED encommon/parse/test/test_domain.py::test_get_invalid[get_adgroup_str-domain\\\\xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx] 
+encommon/parse/test/test_domain.py::test_isvalid_fqdn[True-host.domain.tld.] 
+[gw1] [ 73%] PASSED encommon/parse/test/test_domain.py::test_isvalid_fqdn[True-host.domain.tld.] 
+encommon/parse/test/test_domain.py::test_isvalid_addn[False-None] 
+encommon/parse/test/test_domain.py::test_get_raises[get_aduser_str-username] 
+[gw1] [ 73%] PASSED encommon/parse/test/test_domain.py::test_isvalid_addn[False-None] 
+encommon/parse/test/test_domain.py::test_get_raises[get_host_str-.hostname] 
+[gw1] [ 73%] PASSED encommon/parse/test/test_domain.py::test_get_raises[get_host_str-.hostname] 
+encommon/parse/test/test_domain.py::test_get_dns_str[1-1] 
+[gw0] [ 73%] PASSED encommon/parse/test/test_domain.py::test_get_raises[get_aduser_str-username] 
+[gw1] [ 73%] PASSED encommon/parse/test/test_domain.py::test_get_dns_str[1-1] 
+encommon/parse/test/test_domain.py::test_isvalid_agent[True-afafafafafaf] 
+encommon/parse/test/test_domain.py::test_isvalid_email[False-user] 
+[gw0] [ 73%] PASSED encommon/parse/test/test_domain.py::test_isvalid_email[False-user] 
+encommon/parse/test/test_domain.py::test_get_invalid[get_fqdn_str-None] 
+[gw0] [ 74%] PASSED encommon/parse/test/test_domain.py::test_get_invalid[get_fqdn_str-None] 
+[gw1] [ 74%] PASSED encommon/parse/test/test_domain.py::test_isvalid_agent[True-afafafafafaf] 
+encommon/parse/test/test_domain.py::test_isvalid_user[True-1_1] 
+[gw1] [ 74%] PASSED encommon/parse/test/test_domain.py::test_isvalid_user[True-1_1] 
+encommon/parse/test/test_domain.py::test_get_raises[get_host_str-domain\\\\ $] 
+[gw0] [ 74%] PASSED encommon/parse/test/test_domain.py::test_get_raises[get_host_str-domain\\\\ $] 
+encommon/parse/test/test_domain.py::test_isvalid_adgroup[True-DOMAIN\\\\GrpName] 
+encommon/parse/test/test_domain.py::test_isvalid_adhost[False-1] 
+[gw1] [ 74%] PASSED encommon/parse/test/test_domain.py::test_isvalid_adhost[False-1] 
+encommon/parse/test/test_domain.py::test_get_raises[get_user_str-None] 
+[gw0] [ 74%] PASSED encommon/parse/test/test_domain.py::test_isvalid_adgroup[True-DOMAIN\\\\GrpName] 
+encommon/parse/test/test_domain.py::test_isvalid_host[False-af-af-af-af-af-af] 
+[gw1] [ 74%] PASSED encommon/parse/test/test_domain.py::test_get_raises[get_user_str-None] 
+[gw0] [ 74%] PASSED encommon/parse/test/test_domain.py::test_isvalid_host[False-af-af-af-af-af-af] 
+encommon/parse/test/test_domain.py::test_isvalid_user[True-afafafafafaf] 
+encommon/parse/test/test_domain.py::test_get_email_str[user@domain.tld- USER@Domain.TLD ] 
+[gw1] [ 75%] PASSED encommon/parse/test/test_domain.py::test_isvalid_user[True-afafafafafaf] 
+[gw0] [ 75%] PASSED encommon/parse/test/test_domain.py::test_get_email_str[user@domain.tld- USER@Domain.TLD ] 
+encommon/parse/test/test_domain.py::test_get_invalid[get_addn_str-cn=bob] 
+[gw0] [ 75%] PASSED encommon/parse/test/test_domain.py::test_get_invalid[get_addn_str-cn=bob] 
+encommon/parse/test/test_domain.py::test_isvalid_user[True-1_0] 
+[gw1] [ 75%] PASSED encommon/parse/test/test_domain.py::test_isvalid_user[True-1_0] 
+encommon/parse/test/test_domain.py::test_get_addom_str[acme-ACME\\\\Bob] 
+encommon/parse/test/test_domain.py::test_get_raises[get_aduser_str-None] 
+[gw1] [ 75%] PASSED encommon/parse/test/test_domain.py::test_get_raises[get_aduser_str-None] 
+[gw0] [ 75%] PASSED encommon/parse/test/test_domain.py::test_get_addom_str[acme-ACME\\\\Bob] 
+encommon/parse/test/test_domain.py::test_isvalid_user[True-username] 
+[gw0] [ 75%] PASSED encommon/parse/test/test_domain.py::test_isvalid_user[True-username] 
+encommon/parse/test/test_domain.py::test_get_user_str_long[get_agent_str] 
+encommon/parse/test/test_domain.py::test_isvalid_aduser[False-None] 
+[gw0] [ 75%] PASSED encommon/parse/test/test_domain.py::test_isvalid_aduser[False-None] 
+encommon/parse/test/test_domain.py::test_get_raises[get_dns_str-None] 
+[gw1] [ 76%] PASSED encommon/parse/test/test_domain.py::test_get_user_str_long[get_agent_str] 
+encommon/parse/test/test_domain.py::test_isvalid_email[True-agent_name@system.fqdn.whatever] 
+[gw0] [ 76%] PASSED encommon/parse/test/test_domain.py::test_get_raises[get_dns_str-None] 
+encommon/parse/test/test_domain.py::test_isvalid_aduser[False-username] 
+[gw0] [ 76%] PASSED encommon/parse/test/test_domain.py::test_isvalid_aduser[False-username] 
+encommon/webkit/test/test_color.py::test_colordiv 
+[gw1] [ 76%] PASSED encommon/parse/test/test_domain.py::test_isvalid_email[True-agent_name@system.fqdn.whatever] 
+encommon/parse/test/test_domain.py::test_isvalid_host[False-user@domain.tld] 
+[gw1] [ 76%] PASSED encommon/parse/test/test_domain.py::test_isvalid_host[False-user@domain.tld] 
+encommon/parse/test/test_domain.py::test_get_host_str[1-1] 
+[gw1] [ 76%] PASSED encommon/parse/test/test_domain.py::test_get_host_str[1-1] 
+encommon/parse/test/test_domain.py::test_get_raises[get_user_str-username$] 
+[gw1] [ 76%] PASSED encommon/parse/test/test_domain.py::test_get_raises[get_user_str-username$] 
+encommon/parse/test/test_domain.py::test_isvalid_user[True-user name] 
+[gw1] [ 76%] PASSED encommon/parse/test/test_domain.py::test_isvalid_user[True-user name] 
+encommon/parse/test/test_domain.py::test_get_user_str[username-username] 
+[gw1] [ 77%] PASSED encommon/parse/test/test_domain.py::test_get_user_str[username-username] 
+encommon/parse/test/test_domain.py::test_isvalid_dns[False-None] 
+[gw1] [ 77%] PASSED encommon/parse/test/test_domain.py::test_isvalid_dns[False-None] 
+encommon/parse/test/test_domain.py::test_isvalid_dns[True-domain.tld] 
+[gw1] [ 77%] PASSED encommon/parse/test/test_domain.py::test_isvalid_dns[True-domain.tld] 
+encommon/parse/test/test_pattern.py::test_get_hex_str 
+[gw1] [ 77%] PASSED encommon/parse/test/test_pattern.py::test_get_hex_str 
+encommon/webkit/test/test_default.py::test_default_content 
+[gw3] [ 77%] PASSED encommon/times/test/test_timer.py::test_Timer 
+encommon/utils/test/test_diff.py::test_prep_diff 
+[gw3] [ 77%] PASSED encommon/utils/test/test_diff.py::test_prep_diff 
+encommon/times/test/test_time.py::test_Time_pydantic_json[946684800.0] 
+[gw3] [ 77%] PASSED encommon/times/test/test_time.py::test_Time_pydantic_json[946684800.0] 
+encommon/times/test/test_time.py::test_Time_pydantic_python[value5] 
+[gw3] [ 77%] PASSED encommon/times/test/test_time.py::test_Time_pydantic_python[value5] 
+encommon/times/test/test_time.py::test_Time_pydantic_invalid[not a time] 
+[gw3] [ 78%] PASSED encommon/times/test/test_time.py::test_Time_pydantic_invalid[not a time] 
+encommon/times/test/test_time.py::test_Time 
+[gw3] [ 78%] PASSED encommon/times/test/test_time.py::test_Time 
+encommon/times/test/test_time.py::test_Time_pydantic_python[946684800.0] 
+[gw3] [ 78%] PASSED encommon/times/test/test_time.py::test_Time_pydantic_python[946684800.0] 
+encommon/times/test/test_time.py::test_Time_pydantic_invalid[None] 
+[gw3] [ 78%] PASSED encommon/times/test/test_time.py::test_Time_pydantic_invalid[None] 
+encommon/times/test/test_time.py::test_Time_pydantic_json["2000-01-01T00:00:00Z"] 
+[gw3] [ 78%] PASSED encommon/times/test/test_time.py::test_Time_pydantic_json["2000-01-01T00:00:00Z"] 
+encommon/times/test/test_time.py::test_Time_pydantic_json["1/1/2000 12:00am"] 
+[gw3] [ 78%] PASSED encommon/times/test/test_time.py::test_Time_pydantic_json["1/1/2000 12:00am"] 
+encommon/times/test/test_time.py::test_Time_pydantic_schema 
+[gw2] [ 78%] PASSED encommon/webkit/test/test_numeric.py::test_numeric_bytes 
+[gw3] [ 78%] PASSED encommon/times/test/test_time.py::test_Time_pydantic_schema 
+encommon/times/test/test_time.py::test_Time_pydantic_python[value0] 
+[gw3] [ 79%] PASSED encommon/times/test/test_time.py::test_Time_pydantic_python[value0] 
+encommon/times/test/test_time.py::test_Time_pydantic_python[946684800] 
+[gw3] [ 79%] PASSED encommon/times/test/test_time.py::test_Time_pydantic_python[946684800] 
+encommon/times/test/test_time.py::test_Time_pydantic_invalid[+1x] 
+[gw3] [ 79%] PASSED encommon/times/test/test_time.py::test_Time_pydantic_invalid[+1x] 
+encommon/times/test/test_time.py::test_Time_tzname 
+[gw3] [ 79%] PASSED encommon/times/test/test_time.py::test_Time_tzname 
+encommon/times/test/test_time.py::test_Time_pydantic_python[2000-01-01T00:00:00.000000+0000] 
+[gw3] [ 79%] PASSED encommon/times/test/test_time.py::test_Time_pydantic_python[2000-01-01T00:00:00.000000+0000] 
+encommon/times/test/test_time.py::test_Time_pydantic_json[946684800] 
+[gw3] [ 79%] PASSED encommon/times/test/test_time.py::test_Time_pydantic_json[946684800] 
+encommon/times/test/test_time.py::test_Time_pydantic_invalid[100000000000000000000] 
+[gw3] [ 79%] PASSED encommon/times/test/test_time.py::test_Time_pydantic_invalid[100000000000000000000] 
+encommon/parse/test/test_domain.py::test_get_host_str[host name-host name] 
+[gw3] [ 80%] PASSED encommon/parse/test/test_domain.py::test_get_host_str[host name-host name] 
+encommon/parse/test/test_domain.py::test_isvalid_group[True-1_0] 
+[gw3] [ 80%] PASSED encommon/parse/test/test_domain.py::test_isvalid_group[True-1_0] 
+encommon/parse/test/test_domain.py::test_get_addom_str[acme-ACME\\\\hostname$] 
+encommon/webkit/test/test_numeric.py::test_numeric_count 
+[gw3] [ 80%] PASSED encommon/parse/test/test_domain.py::test_get_addom_str[acme-ACME\\\\hostname$] 
+encommon/parse/test/test_domain.py::test_get_invalid[get_adgroup_str-domain\\\\grpname$] 
+[gw3] [ 80%] PASSED encommon/parse/test/test_domain.py::test_get_invalid[get_adgroup_str-domain\\\\grpname$] 
+encommon/parse/test/test_domain.py::test_isvalid_addn[False-cn=bob] 
+[gw3] [ 80%] PASSED encommon/parse/test/test_domain.py::test_isvalid_addn[False-cn=bob] 
+encommon/parse/test/test_domain.py::test_isvalid_addom[True-CN=Bob,DC=acme,DC=com] 
+[gw3] [ 80%] PASSED encommon/parse/test/test_domain.py::test_isvalid_addom[True-CN=Bob,DC=acme,DC=com] 
+encommon/parse/test/test_domain.py::test_isvalid_email[False-None] 
+[gw3] [ 80%] PASSED encommon/parse/test/test_domain.py::test_isvalid_email[False-None] 
+encommon/parse/test/test_domain.py::test_get_user_str_long[get_user_str] 
+[gw3] [ 80%] PASSED encommon/parse/test/test_domain.py::test_get_user_str_long[get_user_str] 
+encommon/parse/test/test_domain.py::test_get_email_str[user@domain.tld-mailto:user@domain.tld] 
+[gw3] [ 81%] PASSED encommon/parse/test/test_domain.py::test_get_email_str[user@domain.tld-mailto:user@domain.tld] 
+encommon/parse/test/test_domain.py::test_get_invalid[get_dns_str-hostname$] 
+[gw3] [ 81%] PASSED encommon/parse/test/test_domain.py::test_get_invalid[get_dns_str-hostname$] 
+encommon/parse/test/test_domain.py::test_isvalid_group[True-1_1] 
+[gw3] [ 81%] PASSED encommon/parse/test/test_domain.py::test_isvalid_group[True-1_1] 
+encommon/parse/test/test_domain.py::test_isvalid_agent[False-True] 
+[gw3] [ 81%] PASSED encommon/parse/test/test_domain.py::test_isvalid_agent[False-True] 
+encommon/parse/test/test_domain.py::test_get_raises[get_dns_str-hostname$] 
+[gw3] [ 81%] PASSED encommon/parse/test/test_domain.py::test_get_raises[get_dns_str-hostname$] 
+encommon/parse/test/test_domain.py::test_get_raises[get_addom_str-user@domain.tld] 
+[gw3] [ 81%] PASSED encommon/parse/test/test_domain.py::test_get_raises[get_addom_str-user@domain.tld] 
+encommon/parse/test/test_domain.py::test_isvalid_agent[False-<script>agent</script>] 
+[gw3] [ 81%] PASSED encommon/parse/test/test_domain.py::test_isvalid_agent[False-<script>agent</script>] 
+encommon/parse/test/test_domain.py::test_get_user_str[bob-Acme (Azure)\\\\Bob] 
+[gw3] [ 81%] PASSED encommon/parse/test/test_domain.py::test_get_user_str[bob-Acme (Azure)\\\\Bob] 
+encommon/parse/test/test_domain.py::test_get_raises[get_host_str-None] 
+[gw3] [ 82%] PASSED encommon/parse/test/test_domain.py::test_get_raises[get_host_str-None] 
+encommon/parse/test/test_domain.py::test_isvalid_dns[False-domain\\\\hostname] 
+[gw3] [ 82%] PASSED encommon/parse/test/test_domain.py::test_isvalid_dns[False-domain\\\\hostname] 
+encommon/parse/test/test_domain.py::test_get_invalid[get_user_str-username$] 
+[gw3] [ 82%] PASSED encommon/parse/test/test_domain.py::test_get_invalid[get_user_str-username$] 
+encommon/parse/test/test_domain.py::test_get_agent_str[b@domain.tld-a\\b@domain.tld] 
+[gw3] [ 82%] PASSED encommon/parse/test/test_domain.py::test_get_agent_str[b@domain.tld-a\\b@domain.tld] 
+encommon/parse/test/test_domain.py::test_isvalid_host[True-afafafafafaf] 
+[gw3] [ 82%] PASSED encommon/parse/test/test_domain.py::test_isvalid_host[True-afafafafafaf] 
+encommon/parse/test/test_domain.py::test_isvalid_agent[True-domain\\\\agent] 
+[gw3] [ 82%] PASSED encommon/parse/test/test_domain.py::test_isvalid_agent[True-domain\\\\agent] 
+encommon/parse/test/test_domain.py::test_isvalid_host[True-1_1] 
+[gw3] [ 82%] PASSED encommon/parse/test/test_domain.py::test_isvalid_host[True-1_1] 
+encommon/webkit/test/test_default.py::test_default_remClass 
+[gw0] [ 82%] PASSED encommon/webkit/test/test_color.py::test_colordiv 
+[gw1] [ 83%] PASSED encommon/webkit/test/test_default.py::test_default_content 
+[gw2] [ 83%] PASSED encommon/webkit/test/test_numeric.py::test_numeric_count 
+encommon/webkit/test/test_default.py::test_default_prop 
+encommon/config/test/test_config.py::test_Config_jinja2 
+encommon/utils/test/test_match.py::test_rgxp_match 
+[gw2] [ 83%] PASSED encommon/utils/test/test_match.py::test_rgxp_match 
+encommon/utils/test/test_match.py::test_fuzz_match 
+[gw2] [ 83%] PASSED encommon/utils/test/test_match.py::test_fuzz_match 
+encommon/colors/color.py::encommon.colors.color.Color 
+[gw2] [ 83%] PASSED encommon/colors/color.py::encommon.colors.color.Color 
+encommon/config/config.py::encommon.config.config.Config 
+[gw2] [ 83%] PASSED encommon/config/config.py::encommon.config.config.Config 
+encommon/config/logger.py::encommon.config.logger.Logger 
+[gw2] [ 83%] PASSED encommon/config/logger.py::encommon.config.logger.Logger 
+encommon/config/logger.py::encommon.config.logger.Message 
+[gw2] [ 83%] PASSED encommon/config/logger.py::encommon.config.logger.Message 
+encommon/crypts/hashes.py::encommon.crypts.hashes.Hashes 
+[gw2] [ 84%] PASSED encommon/crypts/hashes.py::encommon.crypts.hashes.Hashes 
+encommon/crypts/crypts.py::encommon.crypts.crypts.Crypts 
+[gw2] [ 84%] PASSED encommon/crypts/crypts.py::encommon.crypts.crypts.Crypts 
+encommon/parse/jinja2.py::encommon.parse.jinja2.Jinja2 
+[gw0] [ 84%] PASSED encommon/config/test/test_config.py::test_Config_jinja2 
+encommon/config/test/test_config.py::test_Config_cover 
+[gw2] [ 84%] PASSED encommon/parse/jinja2.py::encommon.parse.jinja2.Jinja2 
+encommon/times/parse.py::encommon.times.parse.since_time 
+[gw2] [ 84%] PASSED encommon/times/parse.py::encommon.times.parse.since_time 
+encommon/colors/test/test_color.py::test_Color_xyz[ff00ff-expect9] 
+[gw0] [ 84%] PASSED encommon/config/test/test_config.py::test_Config_cover 
+[gw2] [ 84%] PASSED encommon/colors/test/test_color.py::test_Color_xyz[ff00ff-expect9] 
+encommon/colors/test/test_color.py::test_Color_hsl[000000-expect2] 
+encommon/config/test/test_config.py::test_Config 
+[gw2] [ 84%] PASSED encommon/colors/test/test_color.py::test_Color_hsl[000000-expect2] 
+encommon/colors/test/test_color.py::test_Color_rgb[ffffff-expect1] 
+[gw2] [ 85%] PASSED encommon/colors/test/test_color.py::test_Color_rgb[ffffff-expect1] 
+encommon/colors/test/test_color.py::test_Color_xy[000000-expect2] 
+[gw2] [ 85%] PASSED encommon/colors/test/test_color.py::test_Color_xy[000000-expect2] 
+encommon/colors/test/test_color.py::test_Color_rgb[000000-expect2] 
+[gw2] [ 85%] PASSED encommon/colors/test/test_color.py::test_Color_rgb[000000-expect2] 
+[gw0] [ 85%] PASSED encommon/config/test/test_config.py::test_Config 
+encommon/parse/test/test_pattern.py::test_get_uuid_str 
+encommon/colors/test/test_color.py::test_Color_xy[ffffff-expect1] 
+[gw0] [ 85%] PASSED encommon/parse/test/test_pattern.py::test_get_uuid_str 
+[gw2] [ 85%] PASSED encommon/colors/test/test_color.py::test_Color_xy[ffffff-expect1] 
+encommon/parse/test/test_pattern.py::test_isvalid_uuid 
+encommon/colors/test/test_color.py::test_Color_xy[800080-expect10] 
+[gw0] [ 85%] PASSED encommon/parse/test/test_pattern.py::test_isvalid_uuid 
+encommon/parse/test/test_pattern.py::test_isvalid_hex 
+[gw2] [ 85%] PASSED encommon/colors/test/test_color.py::test_Color_xy[800080-expect10] 
+encommon/colors/test/test_color.py::test_Color_rgb[800080-expect10] 
+[gw2] [ 86%] PASSED encommon/colors/test/test_color.py::test_Color_rgb[800080-expect10] 
+encommon/colors/test/test_color.py::test_Color_rgb[00ff00-expect4] 
+[gw0] [ 86%] PASSED encommon/parse/test/test_pattern.py::test_isvalid_hex 
+encommon/types/test/test_strings.py::test_hasstr 
+[gw2] [ 86%] PASSED encommon/colors/test/test_color.py::test_Color_rgb[00ff00-expect4] 
+[gw0] [ 86%] PASSED encommon/types/test/test_strings.py::test_hasstr 
+encommon/types/test/test_strings.py::test_rplstr 
+encommon/colors/test/test_color.py::test_Color_xy[00ff00-expect4] 
+[gw2] [ 86%] PASSED encommon/colors/test/test_color.py::test_Color_xy[00ff00-expect4] 
+[gw0] [ 86%] PASSED encommon/types/test/test_strings.py::test_rplstr 
+encommon/colors/test/test_color.py::test_Color_hsl[00ff00-expect4] 
 encommon/types/test/test_strings.py::test_inrepr 
-[gw2] [ 97%] PASSED encommon/types/test/test_strings.py::test_inrepr 
-[gw3] [ 97%] PASSED encommon/webkit/test/test_image.py::test_image 
-[gw1] [ 97%] PASSED encommon/webkit/test/test_helpers.py::test_helpers_isnode 
-encommon/webkit/test/test_helpers.py::test_helpers_isstr 
-[gw1] [ 98%] PASSED encommon/webkit/test/test_helpers.py::test_helpers_isstr 
-encommon/webkit/test/test_helpers.py::test_helpers_assert 
-[gw1] [ 98%] PASSED encommon/webkit/test/test_helpers.py::test_helpers_assert 
-encommon/webkit/test/test_helpers.py::test_helpers_isdict 
-[gw1] [ 98%] PASSED encommon/webkit/test/test_helpers.py::test_helpers_isdict 
-encommon/webkit/test/test_helpers.py::test_helpers_whenready 
-[gw1] [ 99%] PASSED encommon/webkit/test/test_helpers.py::test_helpers_whenready 
-encommon/webkit/test/test_helpers.py::test_helpers_istrue 
-[gw1] [ 99%] PASSED encommon/webkit/test/test_helpers.py::test_helpers_istrue 
-encommon/times/test/test_params.py::test_TimerParams 
-[gw1] [ 99%] PASSED encommon/times/test/test_params.py::test_TimerParams 
+[gw2] [ 86%] PASSED encommon/colors/test/test_color.py::test_Color_hsl[00ff00-expect4] 
+[gw0] [ 86%] PASSED encommon/types/test/test_strings.py::test_inrepr 
+encommon/colors/test/test_color.py::test_Color_xyz[0000ff-expect5] 
+encommon/config/test/test_paths.py::test_ConfigPaths_cover 
+[gw2] [ 87%] PASSED encommon/colors/test/test_color.py::test_Color_xyz[0000ff-expect5] 
+encommon/colors/test/test_color.py::test_Color_xyz[ff0000-expect3] 
+[gw2] [ 87%] PASSED encommon/colors/test/test_color.py::test_Color_xyz[ff0000-expect3] 
+encommon/colors/test/test_color.py::test_Color_xyz[ffff00-expect7] 
+[gw2] [ 87%] PASSED encommon/colors/test/test_color.py::test_Color_xyz[ffff00-expect7] 
+encommon/colors/test/test_color.py::test_Color_xyz[800080-expect10] 
+[gw2] [ 87%] PASSED encommon/colors/test/test_color.py::test_Color_xyz[800080-expect10] 
+encommon/colors/test/test_color.py::test_Color_hsl[ff00cc-expect0] 
+[gw2] [ 87%] PASSED encommon/colors/test/test_color.py::test_Color_hsl[ff00cc-expect0] 
+encommon/colors/test/test_color.py::test_Color_xy[ff00cc-expect0] 
+[gw2] [ 87%] PASSED encommon/colors/test/test_color.py::test_Color_xy[ff00cc-expect0] 
+encommon/colors/test/test_color.py::test_Color_xyz[808080-expect6] 
+[gw2] [ 87%] PASSED encommon/colors/test/test_color.py::test_Color_xyz[808080-expect6] 
+encommon/colors/test/test_color.py::test_Color_rgb[ff00cc-expect0] 
+[gw2] [ 87%] PASSED encommon/colors/test/test_color.py::test_Color_rgb[ff00cc-expect0] 
+encommon/colors/test/test_color.py::test_Color_cover 
+[gw2] [ 88%] PASSED encommon/colors/test/test_color.py::test_Color_cover 
+[gw0] [ 88%] PASSED encommon/config/test/test_paths.py::test_ConfigPaths_cover 
+encommon/colors/test/test_color.py::test_Color_xyz[00ff00-expect4] 
+encommon/config/test/test_paths.py::test_ConfigPath 
+[gw2] [ 88%] PASSED encommon/colors/test/test_color.py::test_Color_xyz[00ff00-expect4] 
+encommon/colors/test/test_color.py::test_Color_xyz[ffffff-expect1] 
+[gw2] [ 88%] PASSED encommon/colors/test/test_color.py::test_Color_xyz[ffffff-expect1] 
+encommon/colors/test/test_color.py::test_Color_hsl[ff00ff-expect9] 
+[gw2] [ 88%] PASSED encommon/colors/test/test_color.py::test_Color_hsl[ff00ff-expect9] 
+encommon/colors/test/test_color.py::test_Color_xyz[000000-expect2] 
+[gw2] [ 88%] PASSED encommon/colors/test/test_color.py::test_Color_xyz[000000-expect2] 
+encommon/colors/test/test_color.py::test_Color_rgb[ff00ff-expect9] 
+[gw2] [ 88%] PASSED encommon/colors/test/test_color.py::test_Color_rgb[ff00ff-expect9] 
+encommon/colors/test/test_color.py::test_Color 
+[gw0] [ 88%] PASSED encommon/config/test/test_paths.py::test_ConfigPath 
+[gw2] [ 89%] PASSED encommon/colors/test/test_color.py::test_Color 
+encommon/config/test/test_paths.py::test_ConfigPaths 
+encommon/colors/test/test_color.py::test_Color_xy[ff00ff-expect9] 
+[gw2] [ 89%] PASSED encommon/colors/test/test_color.py::test_Color_xy[ff00ff-expect9] 
+encommon/colors/test/test_color.py::test_Color_hsl[00ffff-expect8] 
+[gw2] [ 89%] PASSED encommon/colors/test/test_color.py::test_Color_hsl[00ffff-expect8] 
+encommon/colors/test/test_color.py::test_Color_rgb[00ffff-expect8] 
+[gw2] [ 89%] PASSED encommon/colors/test/test_color.py::test_Color_rgb[00ffff-expect8] 
+encommon/colors/test/test_color.py::test_Color_xy[00ffff-expect8] 
+[gw2] [ 89%] PASSED encommon/colors/test/test_color.py::test_Color_xy[00ffff-expect8] 
+encommon/times/test/test_window.py::test_window_croniter[* * * * *-1-True-expect3] 
+[gw2] [ 89%] PASSED encommon/times/test/test_window.py::test_window_croniter[* * * * *-1-True-expect3] 
+encommon/times/test/test_window.py::test_window_croniter[* * * * *-3659-False-expect5] 
+[gw0] [ 89%] PASSED encommon/config/test/test_paths.py::test_ConfigPaths 
+[gw2] [ 89%] PASSED encommon/times/test/test_window.py::test_window_croniter[* * * * *-3659-False-expect5] 
+encommon/times/test/test_window.py::test_window_interval[window4-3559-False-expect4] 
+encommon/times/test/test_window.py::test_window_interval[window5-3659-False-expect5] 
+[gw2] [ 90%] PASSED encommon/times/test/test_window.py::test_window_interval[window4-3559-False-expect4] 
+encommon/times/test/test_window.py::test_window_croniter[* * * * *-3661-False-expect7] 
+[gw0] [ 90%] PASSED encommon/times/test/test_window.py::test_window_interval[window5-3659-False-expect5] 
+[gw2] [ 90%] PASSED encommon/times/test/test_window.py::test_window_croniter[* * * * *-3661-False-expect7] 
+encommon/times/test/test_window.py::test_window_interval[window9-3660-False-expect9] 
+[gw0] [ 90%] PASSED encommon/times/test/test_window.py::test_window_interval[window9-3660-False-expect9] 
+encommon/times/test/test_window.py::test_window_croniter[0 * * * *-3661-False-expect10] 
+encommon/times/test/test_window.py::test_Window_cover 
+[gw0] [ 90%] PASSED encommon/times/test/test_window.py::test_window_croniter[0 * * * *-3661-False-expect10] 
+encommon/times/test/test_window.py::test_window_croniter[* * * * *-1-False-expect1] 
+[gw0] [ 90%] PASSED encommon/times/test/test_window.py::test_window_croniter[* * * * *-1-False-expect1] 
+encommon/times/test/test_window.py::test_Window 
+[gw0] [ 90%] PASSED encommon/times/test/test_window.py::test_Window 
+encommon/times/test/test_window.py::test_window_croniter[0 * * * *-3660-False-expect9] 
+[gw0] [ 90%] PASSED encommon/times/test/test_window.py::test_window_croniter[0 * * * *-3660-False-expect9] 
+encommon/times/test/test_window.py::test_window_interval[window2-0-True-expect2] 
+[gw0] [ 91%] PASSED encommon/times/test/test_window.py::test_window_interval[window2-0-True-expect2] 
+encommon/times/test/test_window.py::test_window_croniter[* * * * *-3660-False-expect6] 
+[gw0] [ 91%] PASSED encommon/times/test/test_window.py::test_window_croniter[* * * * *-3660-False-expect6] 
+encommon/times/test/test_window.py::test_window_croniter[0 * * * *-3559-False-expect8] 
+[gw0] [ 91%] PASSED encommon/times/test/test_window.py::test_window_croniter[0 * * * *-3559-False-expect8] 
+encommon/times/test/test_window.py::test_window_interval[window0-0-False-expect0] 
+[gw0] [ 91%] PASSED encommon/times/test/test_window.py::test_window_interval[window0-0-False-expect0] 
+encommon/times/test/test_window.py::test_window_interval[window6-3660-False-expect6] 
+[gw0] [ 91%] PASSED encommon/times/test/test_window.py::test_window_interval[window6-3660-False-expect6] 
+encommon/times/test/test_window.py::test_window_croniter[* * * * *-0-True-expect2] 
+[gw0] [ 91%] PASSED encommon/times/test/test_window.py::test_window_croniter[* * * * *-0-True-expect2] 
+encommon/times/test/test_window.py::test_window_interval[window7-3661-False-expect7] 
+[gw0] [ 91%] PASSED encommon/times/test/test_window.py::test_window_interval[window7-3661-False-expect7] 
+encommon/times/test/test_window.py::test_window_interval[window8-3559-False-expect8] 
+[gw0] [ 91%] PASSED encommon/times/test/test_window.py::test_window_interval[window8-3559-False-expect8] 
+encommon/webkit/test/test_moderate.py::test_moderate 
+[gw3] [ 92%] PASSED encommon/webkit/test/test_default.py::test_default_remClass 
+encommon/webkit/test/test_default.py::test_default_addClass 
+[gw1] [ 92%] PASSED encommon/webkit/test/test_default.py::test_default_prop 
+encommon/webkit/test/test_default.py::test_default_create 
+[gw0] [ 92%] PASSED encommon/webkit/test/test_moderate.py::test_moderate 
 encommon/times/test/test_params.py::test_WindowParams 
-[gw1] [100%] PASSED encommon/times/test/test_params.py::test_WindowParams 
+[gw0] [ 92%] PASSED encommon/times/test/test_params.py::test_WindowParams 
+encommon/times/test/test_params.py::test_TimerParams 
+[gw0] [ 92%] PASSED encommon/times/test/test_params.py::test_TimerParams 
+encommon/utils/test/test_sample.py::test_load_sample 
+[gw0] [ 92%] PASSED encommon/utils/test/test_sample.py::test_load_sample 
+encommon/utils/test/test_sample.py::test_read_sample 
+[gw0] [ 92%] PASSED encommon/utils/test/test_sample.py::test_read_sample 
+encommon/utils/test/test_sample.py::test_rvrt_sample 
+[gw0] [ 92%] PASSED encommon/utils/test/test_sample.py::test_rvrt_sample 
+encommon/utils/test/test_sample.py::test_prep_sample 
+[gw0] [ 93%] PASSED encommon/utils/test/test_sample.py::test_prep_sample 
+encommon/utils/test/test_sample.py::test_sample_strtime 
+[gw0] [ 93%] PASSED encommon/utils/test/test_sample.py::test_sample_strtime 
+encommon/times/test/test_windows.py::test_Windows 
+[gw0] [ 93%] PASSED encommon/times/test/test_windows.py::test_Windows 
+[gw1] [ 93%] PASSED encommon/webkit/test/test_default.py::test_default_create 
+encommon/times/test/test_windows.py::test_Windows_cover 
+[gw3] [ 93%] PASSED encommon/webkit/test/test_default.py::test_default_addClass 
+encommon/webkit/test/test_default.py::test_default_styles 
+encommon/webkit/test/test_default.py::test_default_replace 
+[gw1] [ 93%] PASSED encommon/webkit/test/test_default.py::test_default_styles 
+[gw3] [ 93%] PASSED encommon/webkit/test/test_default.py::test_default_replace 
+encommon/webkit/test/test_default.py::test_default_append 
+encommon/webkit/test/test_default.py::test_default_showhide 
+[gw3] [ 93%] PASSED encommon/webkit/test/test_default.py::test_default_append 
+[gw1] [ 94%] PASSED encommon/webkit/test/test_default.py::test_default_showhide 
+encommon/types/test/test_strings.py::test_instr 
+[gw3] [ 94%] PASSED encommon/types/test/test_strings.py::test_instr 
+encommon/types/test/test_strings.py::test_strplwr 
+[gw3] [ 94%] PASSED encommon/types/test/test_strings.py::test_strplwr 
+encommon/times/test/test_duration.py::test_Duration_iterate 
+[gw3] [ 94%] PASSED encommon/times/test/test_duration.py::test_Duration_iterate 
+encommon/times/test/test_duration.py::test_Duration 
+[gw3] [ 94%] PASSED encommon/times/test/test_duration.py::test_Duration 
+encommon/times/test/test_duration.py::test_Duration_cover 
+[gw3] [ 94%] PASSED encommon/times/test/test_duration.py::test_Duration_cover 
+encommon/webkit/test/test_content.py::test_Content_cover 
+[gw3] [ 94%] PASSED encommon/webkit/test/test_content.py::test_Content_cover 
+encommon/webkit/test/test_content.py::test_Content 
+[gw3] [ 94%] PASSED encommon/webkit/test/test_content.py::test_Content 
+encommon/utils/test/test_stdout.py::test_array_ansi_cover 
+[gw3] [ 95%] PASSED encommon/utils/test/test_stdout.py::test_array_ansi_cover 
+encommon/utils/test/test_stdout.py::test_print_ansi 
+[gw3] [ 95%] PASSED encommon/utils/test/test_stdout.py::test_print_ansi 
+encommon/utils/test/test_stdout.py::test_make_ansi 
+[gw3] [ 95%] PASSED encommon/utils/test/test_stdout.py::test_make_ansi 
+encommon/utils/test/test_stdout.py::test_array_ansi 
+[gw3] [ 95%] PASSED encommon/utils/test/test_stdout.py::test_array_ansi 
+encommon/utils/test/test_stdout.py::test_kvpair_ansi 
+encommon/webkit/test/test_default.py::test_default_attr 
+[gw3] [ 95%] PASSED encommon/utils/test/test_stdout.py::test_kvpair_ansi 
+encommon/utils/test/test_stdout.py::test_strip_ansi 
+[gw3] [ 95%] PASSED encommon/utils/test/test_stdout.py::test_strip_ansi 
+encommon/webkit/test/test_helpers.py::test_helpers_islist 
+[gw3] [ 95%] PASSED encommon/webkit/test/test_helpers.py::test_helpers_islist 
+[gw1] [ 95%] PASSED encommon/webkit/test/test_default.py::test_default_attr 
+encommon/webkit/test/test_helpers.py::test_helpers_istime 
+encommon/webkit/test/test_helpers.py::test_helpers_isbool 
+[gw3] [ 96%] PASSED encommon/webkit/test/test_helpers.py::test_helpers_istime 
+[gw0] [ 96%] PASSED encommon/times/test/test_windows.py::test_Windows_cover 
+encommon/times/test/test_windows.py::test_Windows_raises 
+[gw1] [ 96%] PASSED encommon/webkit/test/test_helpers.py::test_helpers_isbool 
+[gw0] [ 96%] PASSED encommon/times/test/test_windows.py::test_Windows_raises 
+encommon/webkit/test/test_helpers.py::test_helpers_isnum 
+encommon/webkit/test/test_helpers.py::test_helpers_loads 
+encommon/webkit/test/test_helpers.py::test_helpers_dumps 
+[gw0] [ 96%] PASSED encommon/webkit/test/test_helpers.py::test_helpers_isnum 
+[gw1] [ 96%] PASSED encommon/webkit/test/test_helpers.py::test_helpers_dumps 
+encommon/webkit/test/test_helpers.py::test_helpers_isnull 
+[gw3] [ 96%] PASSED encommon/webkit/test/test_helpers.py::test_helpers_loads 
+encommon/webkit/test/test_helpers.py::test_helpers_whenready 
+encommon/webkit/test/test_helpers.py::test_helpers_isdict 
+[gw2] [ 96%] PASSED encommon/times/test/test_window.py::test_Window_cover 
+encommon/times/test/test_window.py::test_window_interval[window1-1-False-expect1] 
+[gw2] [ 97%] PASSED encommon/times/test/test_window.py::test_window_interval[window1-1-False-expect1] 
+encommon/times/test/test_window.py::test_window_croniter[* * * * *-3559-False-expect4] 
+[gw2] [ 97%] PASSED encommon/times/test/test_window.py::test_window_croniter[* * * * *-3559-False-expect4] 
+encommon/times/test/test_window.py::test_window_interval[window3-1-True-expect3] 
+[gw2] [ 97%] PASSED encommon/times/test/test_window.py::test_window_interval[window3-1-True-expect3] 
+encommon/times/test/test_window.py::test_window_interval[window10-3661-False-expect10] 
+[gw2] [ 97%] PASSED encommon/times/test/test_window.py::test_window_interval[window10-3661-False-expect10] 
+encommon/times/test/test_window.py::test_window_croniter[* * * * *-0-False-expect0] 
+[gw2] [ 97%] PASSED encommon/times/test/test_window.py::test_window_croniter[* * * * *-0-False-expect0] 
+encommon/webkit/test/test_helpers.py::test_helpers_isnode 
+[gw1] [ 97%] PASSED encommon/webkit/test/test_helpers.py::test_helpers_whenready 
+[gw0] [ 97%] PASSED encommon/webkit/test/test_helpers.py::test_helpers_isnull 
+encommon/webkit/test/test_helpers.py::test_helpers_istrue 
+encommon/webkit/test/test_helpers.py::test_helpers_isempty 
+[gw3] [ 97%] PASSED encommon/webkit/test/test_helpers.py::test_helpers_isdict 
+encommon/webkit/test/test_helpers.py::test_helpers_isstr 
+[gw2] [ 98%] PASSED encommon/webkit/test/test_helpers.py::test_helpers_isnode 
+encommon/webkit/test/test_helpers.py::test_helpers_isfalse 
+[gw1] [ 98%] PASSED encommon/webkit/test/test_helpers.py::test_helpers_istrue 
+encommon/webkit/test/test_helpers.py::test_helpers_assert 
+[gw0] [ 98%] PASSED encommon/webkit/test/test_helpers.py::test_helpers_isempty 
+encommon/webkit/test/test_helpers.py::test_helpers_isquery 
+[gw3] [ 98%] PASSED encommon/webkit/test/test_helpers.py::test_helpers_isstr 
+encommon/config/test/test_logger.py::test_Message 
+[gw3] [ 98%] PASSED encommon/config/test/test_logger.py::test_Message 
+encommon/types/test/test_process.py::test_process_types 
+[gw3] [ 98%] PASSED encommon/types/test/test_process.py::test_process_types 
+encommon/types/test/test_process.py::test_process 
+[gw3] [ 98%] PASSED encommon/types/test/test_process.py::test_process 
+encommon/types/test/test_process.py::test_process_values 
+[gw3] [ 98%] PASSED encommon/types/test/test_process.py::test_process_values 
+encommon/types/test/test_process.py::test_process_keys 
+[gw3] [ 99%] PASSED encommon/types/test/test_process.py::test_process_keys 
+encommon/times/test/test_unitime.py::test_unitime 
+[gw3] [ 99%] PASSED encommon/times/test/test_unitime.py::test_unitime 
+[gw2] [ 99%] PASSED encommon/webkit/test/test_helpers.py::test_helpers_isfalse 
+encommon/config/test/test_logger.py::test_Logger_cover 
+[gw2] [ 99%] PASSED encommon/config/test/test_logger.py::test_Logger_cover 
+[gw1] [ 99%] PASSED encommon/webkit/test/test_helpers.py::test_helpers_assert 
+encommon/config/test/test_logger.py::test_Logger 
+[gw1] [ 99%] PASSED encommon/config/test/test_logger.py::test_Logger 
+[gw0] [ 99%] PASSED encommon/webkit/test/test_helpers.py::test_helpers_isquery 
+encommon/types/test/test_process.py::test_prune 
+[gw0] [100%] PASSED encommon/types/test/test_process.py::test_prune 
 
-=================================== FAILURES ===================================
-____________________ [doctest] encommon.times.utils.findtz _____________________
-[gw2] linux -- Python 3.12.16 /home/runner/work/encommon/encommon/main/.venv-package/bin/python3
-024 
-025     Return the located timezone object for the provided name.
-026 
-027     Example
-028     -------
-029     >>> findtz('US/Central')
-Expected:
-    tzfile('/usr/share/zoneinfo/US/Central')
-Got:
-    tzfile('/home/runner/work/encommon/encommon/main/.venv-package/lib/python3.12/site-packages/tzdata/zoneinfo/US/Central')
-
-/home/runner/work/encommon/encommon/main/encommon/times/utils.py:29: DocTestFailure
 ================================ tests coverage ================================
 _______________ coverage: platform linux, python 3.12.16-final-0 _______________
 
@@ -673,7 +1616,7 @@ encommon/colors/color.py                  186      0   100%
 encommon/colors/test/__init__.py            0      0   100%
 encommon/colors/test/test_color.py         50      0   100%
 encommon/config/__init__.py                14      0   100%
-encommon/config/config.py                 118      0   100%
+encommon/config/config.py                 119      0   100%
 encommon/config/files.py                   37      0   100%
 encommon/config/logger.py                 194      0   100%
 encommon/config/params.py                  23      0   100%
@@ -693,38 +1636,40 @@ encommon/crypts/params.py                  14      0   100%
 encommon/crypts/test/__init__.py            0      0   100%
 encommon/crypts/test/test_crypts.py        64      0   100%
 encommon/crypts/test/test_hashes.py        24      0   100%
-encommon/parse/__init__.py                  6      0   100%
-encommon/parse/jinja2.py                  124      0   100%
-encommon/parse/network.py                 123      0   100%
-encommon/parse/patterns.py                 11      0   100%
+encommon/parse/__init__.py                 49      0   100%
+encommon/parse/domain.py                  305      0   100%
+encommon/parse/jinja2.py                  165      0   100%
+encommon/parse/network.py                 304      0   100%
+encommon/parse/pattern.py                  42      0   100%
 encommon/parse/test/__init__.py             0      0   100%
+encommon/parse/test/test_domain.py        141      0   100%
 encommon/parse/test/test_jinja2.py         57      0   100%
-encommon/parse/test/test_network.py        84      0   100%
-encommon/parse/test/test_patterns.py        9      0   100%
+encommon/parse/test/test_network.py       191      0   100%
+encommon/parse/test/test_pattern.py        41      0   100%
 encommon/times/__init__.py                 17      0   100%
-encommon/times/common.py                   18      0   100%
+encommon/times/common.py                   19      0   100%
 encommon/times/duration.py                109      0   100%
 encommon/times/params.py                   59      0   100%
 encommon/times/parse.py                    59      0   100%
 encommon/times/test/__init__.py             0      0   100%
 encommon/times/test/test_duration.py       62      0   100%
 encommon/times/test/test_params.py         14      0   100%
-encommon/times/test/test_parse.py          73      0   100%
-encommon/times/test/test_time.py           51      0   100%
+encommon/times/test/test_parse.py          76      0   100%
+encommon/times/test/test_time.py           86      0   100%
 encommon/times/test/test_timer.py          34      0   100%
 encommon/times/test/test_timers.py         76      0   100%
 encommon/times/test/test_unitime.py         7      0   100%
 encommon/times/test/test_utils.py          45      0   100%
 encommon/times/test/test_window.py         80      0   100%
 encommon/times/test/test_windows.py        82      0   100%
-encommon/times/time.py                    110      0   100%
+encommon/times/time.py                    125      0   100%
 encommon/times/timer.py                    37      0   100%
-encommon/times/timers.py                  171      0   100%
+encommon/times/timers.py                  172      0   100%
 encommon/times/unitime.py                  19      0   100%
-encommon/times/utils.py                    33      0   100%
+encommon/times/utils.py                    31      0   100%
 encommon/times/window.py                  115      0   100%
-encommon/times/windows.py                 200      0   100%
-encommon/types/__init__.py                 29      0   100%
+encommon/times/windows.py                 199      0   100%
+encommon/types/__init__.py                 30      0   100%
 encommon/types/classes.py                   9      0   100%
 encommon/types/dicts.py                    39      0   100%
 encommon/types/empty.py                    24      0   100%
@@ -735,29 +1680,29 @@ encommon/types/process.py                  96      0   100%
 encommon/types/strings.py                  19      0   100%
 encommon/types/test/__init__.py            11      0   100%
 encommon/types/test/test_classes.py         8      0   100%
-encommon/types/test/test_dicts.py          70      0   100%
+encommon/types/test/test_dicts.py          75      0   100%
 encommon/types/test/test_empty.py          23      0   100%
 encommon/types/test/test_funcs.py          13      0   100%
 encommon/types/test/test_lists.py          21      0   100%
-encommon/types/test/test_notate.py        166      0   100%
+encommon/types/test/test_notate.py        167      0   100%
 encommon/types/test/test_process.py       102      0   100%
 encommon/types/test/test_strings.py        24      0   100%
-encommon/types/types.py                     6      0   100%
+encommon/types/types.py                     7      0   100%
 encommon/utils/__init__.py                 20      0   100%
 encommon/utils/common.py                    6      0   100%
 encommon/utils/diff.py                     32      0   100%
-encommon/utils/files.py                    12      0   100%
+encommon/utils/files.py                    21      0   100%
 encommon/utils/match.py                    36      0   100%
 encommon/utils/paths.py                    44      0   100%
 encommon/utils/raises.py                    1      0   100%
-encommon/utils/sample.py                   64      0   100%
-encommon/utils/stdout.py                  138      0   100%
+encommon/utils/sample.py                   67      0   100%
+encommon/utils/stdout.py                  140      0   100%
 encommon/utils/test/__init__.py             0      0   100%
 encommon/utils/test/test_diff.py            8      0   100%
-encommon/utils/test/test_files.py          15      0   100%
+encommon/utils/test/test_files.py          22      0   100%
 encommon/utils/test/test_match.py          19      0   100%
 encommon/utils/test/test_paths.py          21      0   100%
-encommon/utils/test/test_sample.py         46      0   100%
+encommon/utils/test/test_sample.py         55      0   100%
 encommon/utils/test/test_stdout.py         53      0   100%
 encommon/webkit/__init__.py                 2      0   100%
 encommon/webkit/content.py                 25      0   100%
@@ -777,18 +1722,10 @@ encommon/webkit/test/test_numeric.py       22      0   100%
 encommon/webkit/test/test_statate.py        7      0   100%
 encommon/webkit/test/test_tagues.py         7      0   100%
 -----------------------------------------------------------
-TOTAL                                    4693      0   100%
-=========================== short test summary info ============================
-FAILED encommon/times/utils.py::encommon.times.utils.findtz - 024 
-025     Return the located timezone object for the provided name.
-026 
-027     Example
-028     -------
-029     >>> findtz('US/Central')
-Expected:
-    tzfile('/usr/share/zoneinfo/US/Central')
-Got:
-    tzfile('/home/runner/work/encommon/encommon/main/.venv-package/lib/python3.12/site-packages/tzdata/zoneinfo/US/Central')
-
-/home/runner/work/encommon/encommon/main/encommon/times/utils.py:29: DocTestFailure
-======================== 1 failed, 315 passed in 29.12s ========================
+TOTAL                                    5665      0   100%
+============================= 795 passed in 26.79s =============================
+    DONE
+  ● Write coveragepy output to htmlcov..
+    DONE
+  ● Write coveragepy output to coverage.json..
+    DONE
