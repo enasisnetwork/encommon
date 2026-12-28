@@ -63,7 +63,7 @@ def test_default_create(
     :param prepare: Driver and content loaded with scripts.
     """
 
-    content, driver = prepare
+    _, driver = prepare
 
     outcome = _executejs(
         driver,
@@ -83,7 +83,7 @@ def test_default_styles(
     :param prepare: Driver and content loaded with scripts.
     """
 
-    content, driver = prepare
+    _, driver = prepare
 
     _executejs(
         driver,
@@ -110,7 +110,7 @@ def test_default_addClass(
     :param prepare: Driver and content loaded with scripts.
     """
 
-    content, driver = prepare
+    _, driver = prepare
 
     _executejs(
         driver,
@@ -135,7 +135,7 @@ def test_default_remClass(
     :param prepare: Driver and content loaded with scripts.
     """
 
-    content, driver = prepare
+    _, driver = prepare
 
     _executejs(
         driver,
@@ -160,7 +160,7 @@ def test_default_showhide(
     :param prepare: Driver and content loaded with scripts.
     """
 
-    content, driver = prepare
+    _, driver = prepare
 
     outcome = _executejs(
         driver,
@@ -205,7 +205,7 @@ def test_default_content(
     :param prepare: Driver and content loaded with scripts.
     """
 
-    content, driver = prepare
+    _, driver = prepare
 
 
     _executejs(
@@ -242,7 +242,7 @@ def test_default_append(
     :param prepare: Driver and content loaded with scripts.
     """
 
-    content, driver = prepare
+    _, driver = prepare
 
     _executejs(
         driver,
@@ -270,7 +270,7 @@ def test_default_replace(
     :param prepare: Driver and content loaded with scripts.
     """
 
-    content, driver = prepare
+    _, driver = prepare
 
     _executejs(
         driver,
@@ -298,7 +298,7 @@ def test_default_attr(
     :param prepare: Driver and content loaded with scripts.
     """
 
-    content, driver = prepare
+    _, driver = prepare
 
     _executejs(
         driver,
@@ -324,7 +324,7 @@ def test_default_prop(
     :param prepare: Driver and content loaded with scripts.
     """
 
-    content, driver = prepare
+    _, driver = prepare
 
     _executejs(
         driver,

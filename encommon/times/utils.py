@@ -8,8 +8,8 @@ is permitted, for more information consult the project license file.
 
 
 from contextlib import suppress
+from datetime import UTC
 from datetime import datetime
-from datetime import timezone
 from datetime import tzinfo
 from typing import Any
 from typing import Optional
@@ -26,15 +26,19 @@ def findtz(
 
     Example
     -------
-    >>> findtz('US/Central')
-    tzfile('/usr/share/zoneinfo/US/Central')
+    >>> from datetime import datetime
+    >>> zone = findtz('US/Central')
+    >>> datetime(2025, 1, 1, tzinfo=zone).tzname()
+    'CST'
+    >>> datetime(2025, 7, 1, tzinfo=zone).tzname()
+    'CDT'
 
     :param tzname: Name of the timezone associated to source.
     :returns: Located timezone object for the provided name.
     """
 
     if tzname is None:
-        return timezone.utc
+        return UTC
 
     tzinfo = gettz(tzname)
 
@@ -65,17 +69,15 @@ def utcdatetime(
     :returns: Instance of datetime within the UTC timezone.
     """
 
-    tzinfo = timezone.utc
-
     if not args and not kwargs:
-        return datetime.now(tz=tzinfo)
+        return datetime.now(tz=UTC)
 
     if 'tzinfo' not in kwargs:
-        kwargs['tzinfo'] = tzinfo
+        kwargs['tzinfo'] = UTC
 
     return (
         datetime(*args, **kwargs)
-        .astimezone(timezone.utc))
+        .astimezone(UTC))
 
 
 
@@ -96,8 +98,6 @@ def strptime(
     :returns: Python datetime object containing related time.
     """
 
-    tzinfo = timezone.utc
-
     if isinstance(formats, str):
         formats = [formats]
 
@@ -109,7 +109,7 @@ def strptime(
         return (
             datetime
             .strptime(source, format)
-            .astimezone(tzinfo))
+            .astimezone(UTC))
 
 
     for format in formats:

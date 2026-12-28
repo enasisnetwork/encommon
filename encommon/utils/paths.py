@@ -113,9 +113,11 @@ def stats_path(
 
     .. testsetup::
        >>> from .files import save_text
+       >>> from .files import read_text
        >>> path = Path(getfixture('tmpdir'))
        >>> file = path.joinpath('hello.txt')
        >>> save_text(file, 'Hello world!')
+       >>> read_text(file)
        'Hello world!'
 
     Example

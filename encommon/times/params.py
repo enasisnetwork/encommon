@@ -44,7 +44,7 @@ class TimerParams(BaseModel, extra='forbid'):
 
     def __init__(
         self,
-        timer: int | float,
+        timer: float,
         start: PARSABLE = 'now',
     ) -> None:
         """
@@ -93,7 +93,7 @@ class TimersParams(BaseModel, extra='forbid'):
 
         timers = timers or {}
 
-        super().__init__(**{
+        super().__init__(**{  # ruff: ignore[PIE804]
             'timers': timers})
 
 
@@ -141,7 +141,7 @@ class WindowParams(BaseModel, extra='forbid'):
         start: Optional[PARSABLE] = None,
         stop: Optional[PARSABLE] = None,
         anchor: Optional[PARSABLE] = None,
-        delay: int | float = 0.0,
+        delay: float = 0.0,
     ) -> None:
         """
         Initialize instance for class using provided parameters.
@@ -205,5 +205,5 @@ class WindowsParams(BaseModel, extra='forbid'):
 
         windows = windows or {}
 
-        super().__init__(**{
+        super().__init__(**{  # ruff: ignore[PIE804]
             'windows': windows})

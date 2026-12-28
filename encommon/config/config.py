@@ -7,8 +7,8 @@ is permitted, for more information consult the project license file.
 
 
 
+from collections.abc import Callable
 from copy import deepcopy
-from typing import Callable
 from typing import Optional
 from typing import TYPE_CHECKING
 
@@ -269,6 +269,9 @@ class Config:
 
         params = self.valid(
             **self.basic)
+
+        assert isinstance(
+            params, Params)
 
         self.__params = params
 

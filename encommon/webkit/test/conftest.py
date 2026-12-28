@@ -7,7 +7,7 @@ is permitted, for more information consult the project license file.
 
 
 
-from typing import Iterator
+from collections.abc import Iterator
 
 from pytest import fixture
 

@@ -32,6 +32,7 @@ from .strings import rplstr
 from .strings import strplwr
 from .types import DictStrAny
 from .types import LDictStrAny
+from .types import ListAny
 from .types import NCFalse
 from .types import NCNone
 from .types import NCTrue
@@ -57,6 +58,7 @@ __all__ = [
     'instr',
     'lattrs',
     'LDictStrAny',
+    'ListAny',
     'merge_dicts',
     'process',
     'prune',

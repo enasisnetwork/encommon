@@ -99,7 +99,7 @@ class Duration:
 
     def __init__(
         self,
-        seconds: int | float,
+        seconds: float,
         smart: bool = True,
         groups: int = len(DURAMAPS),
     ) -> None:
@@ -178,7 +178,7 @@ class Duration:
 
     def __add__(
         self,
-        other: Union['Duration', int, float],
+        other: Union['Duration', float],
     ) -> float:
         """
         Built-in method for mathematically processing the value.
@@ -195,7 +195,7 @@ class Duration:
 
     def __sub__(
         self,
-        other: Union['Duration', int, float],
+        other: Union['Duration', float],
     ) -> float:
         """
         Built-in method for mathematically processing the value.
@@ -243,7 +243,7 @@ class Duration:
 
     def __gt__(
         self,
-        other: Union['Duration', int, float],
+        other: Union['Duration', float],
     ) -> bool:
         """
         Built-in method for comparing this instance with another.
@@ -260,7 +260,7 @@ class Duration:
 
     def __ge__(
         self,
-        other: Union['Duration', int, float],
+        other: Union['Duration', float],
     ) -> bool:
         """
         Built-in method for comparing this instance with another.
@@ -277,7 +277,7 @@ class Duration:
 
     def __lt__(
         self,
-        other: Union['Duration', int, float],
+        other: Union['Duration', float],
     ) -> bool:
         """
         Built-in method for comparing this instance with another.
@@ -294,7 +294,7 @@ class Duration:
 
     def __le__(
         self,
-        other: Union['Duration', int, float],
+        other: Union['Duration', float],
     ) -> bool:
         """
         Built-in method for comparing this instance with another.

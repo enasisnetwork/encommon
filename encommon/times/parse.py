@@ -12,7 +12,6 @@ from copy import deepcopy
 from datetime import datetime
 from re import match as re_match
 from typing import Optional
-from typing import TYPE_CHECKING
 
 from dateutil import parser
 
@@ -25,9 +24,6 @@ from .common import STRINGNOW
 from .utils import findtz
 from .utils import strptime
 from .utils import utcdatetime
-
-if TYPE_CHECKING:
-    from .time import Time  # noqa: F401
 
 
 
@@ -79,6 +75,9 @@ def parse_time(
     :returns: Python datetime object containing related time.
     """
 
+    if isinstance(source, bool):
+        raise TypeError('source')  # NOCVR
+
 
     if (source is not None
             and hasattr(source, 'source')):
@@ -110,11 +109,13 @@ def parse_time(
 
     if source in ['max', float('inf')]:
         source = deepcopy(
-            datetime.max)
+            datetime.max
+            .replace(tzinfo=tzinfo))
 
     if source in ['min', float('-inf')]:
         source = deepcopy(
-            datetime.min)
+            datetime.min
+            .replace(tzinfo=tzinfo))
 
     if (isinstance(source, str)
             and re_match(SNAPABLE, source)):

@@ -15,12 +15,13 @@ from typing import TYPE_CHECKING
 
 from pydantic import Field
 
-from sqlalchemy import Column
 from sqlalchemy import String
 from sqlalchemy import create_engine
 from sqlalchemy.engine import Engine
 from sqlalchemy.orm import DeclarativeBase
+from sqlalchemy.orm import Mapped
 from sqlalchemy.orm import Session
+from sqlalchemy.orm import mapped_column
 from sqlalchemy.orm import sessionmaker
 
 from .common import PARSABLE
@@ -48,23 +49,21 @@ class TimersTable(DeclarativeBase):
        Fields are not completely documented for this model.
     """
 
-    group = Column(
-        String,
-        primary_key=True,
-        nullable=False)
+    group: Mapped[str] = (
+        mapped_column(
+            String,
+            primary_key=True))
 
-    unique = Column(
-        String,
-        primary_key=True,
-        nullable=False)
+    unique: Mapped[str] = (
+        mapped_column(
+            String,
+            primary_key=True))
 
-    last = Column(
-        String,
-        nullable=False)
+    last: Mapped[str] = (
+        mapped_column(String))
 
-    update = Column(
-        String,
-        nullable=False)
+    update: Mapped[str] = (
+        mapped_column(String))
 
 
 

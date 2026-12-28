@@ -7,8 +7,9 @@ is permitted, for more information consult the project license file.
 
 
 
+from datetime import UTC
+from datetime import datetime
 from datetime import timedelta
-from datetime import timezone
 
 from pytest import mark
 
@@ -88,6 +89,14 @@ def test_parse_time() -> None:
     assert _parsed == parsed
 
 
+    _notz = datetime.min  # noqa: DTZ901
+    _parsed = parse_time(_notz)
+
+    assert _parsed == (
+        datetime.min
+        .replace(tzinfo=UTC))
+
+
 
 @mark.parametrize(
     'notate,expect',
@@ -140,7 +149,6 @@ def test_string_time() -> None:
     Perform various tests associated with relevant routines.
     """
 
-    utc = timezone.utc
     expect = (
         utcdatetime(1980, 1, 1)
         .astimezone(None))
@@ -157,7 +165,7 @@ def test_string_time() -> None:
 
         parsed = (
             string_time(string)
-            .astimezone(utc))
+            .astimezone(UTC))
 
         assert parsed == expect
 

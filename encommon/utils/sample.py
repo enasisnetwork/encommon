@@ -7,13 +7,13 @@ is permitted, for more information consult the project license file.
 
 
 
+from collections.abc import Callable
 from dataclasses import asdict
 from dataclasses import is_dataclass
 from json import dumps
 from os import environ
 from pathlib import Path
 from typing import Any
-from typing import Callable
 from typing import Optional
 from typing import TYPE_CHECKING
 
@@ -21,6 +21,7 @@ from pydantic import BaseModel
 
 from .files import read_text
 from .files import save_text
+from ..times.common import STRTIME
 from ..types.strings import rplstr
 from ..types.types import DictStrAny
 
@@ -42,6 +43,7 @@ def prep_sample(  # noqa: CFQ004
     default: Callable[[Any], str] = str,
     replace: Optional['REPLACE'] = None,
     indent: Optional[int] = 2,
+    strtime: bool = False,
 ) -> str:
     r"""
     Return the content after processing as the sample value.
@@ -60,6 +62,7 @@ def prep_sample(  # noqa: CFQ004
     :param content: Content that will be processed as JSON.
     :param default: Callable used when stringifying values.
     :param replace: Optional values to replace in the file.
+    :param strtime: Replace timestamp values in the sample.
     :returns: Content after processing as the sample value.
     """
 
@@ -101,6 +104,15 @@ def prep_sample(  # noqa: CFQ004
         content = rplstr(
             content, new, old)
 
+
+    if strtime is True:
+
+        content = (
+            STRTIME.sub(
+                '__TIMESTAMP__',
+                content))
+
+
     return str(content)
 
 
@@ -112,6 +124,7 @@ def load_sample(
     *,
     default: Callable[[Any], str] = str,
     replace: Optional['REPLACE'] = None,
+    strtime: bool = False,
 ) -> str:
     r"""
     Load the sample file and compare using provided content.
@@ -138,6 +151,7 @@ def load_sample(
     :param content: Content that will be processed as JSON.
     :param default: Callable used when stringifying values.
     :param replace: Optional values to replace in the file.
+    :param strtime: Replace timestamp values in the sample.
     :returns: Content after processing using JSON functions.
     """
 
@@ -150,7 +164,8 @@ def load_sample(
     content = prep_sample(
         content=content,
         default=default,
-        replace=replace)
+        replace=replace,
+        strtime=strtime)
 
 
     def _save_sample() -> None:

@@ -42,7 +42,7 @@ class EmptyType:
         self.__empty = None
 
 
-    def __new__(
+    def __new__(  # ruff: ignore[PYI034]
         cls,
     ) -> 'EmptyType':
         """

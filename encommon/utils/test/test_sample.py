@@ -179,3 +179,32 @@ def test_rvrt_sample(
     expect = dumps(_EXPECT)
 
     assert expect == sample
+
+
+
+def test_sample_strtime(
+    tmp_path: Path,
+) -> None:
+    """
+    Perform various tests associated with relevant routines.
+
+    :param tmp_path: pytest object for temporal filesystem.
+    """
+
+    source = {'time': '2026-10-25T12:34:56.123456+0000'}
+    expected = {'time': '__TIMESTAMP__'}
+
+    assert loads(prep_sample(source)) == source
+    assert loads(prep_sample(source, strtime=True)) == expected
+
+    path = tmp_path / 'timestamp.json'
+
+    assert loads(load_sample(
+        path, content=source,
+        update=True, strtime=True)) == expected
+
+    source['time'] = '2026-10-26T23:45:01.654321-0700'
+
+    assert loads(load_sample(
+        path, content=source,
+        strtime=True)) == expected

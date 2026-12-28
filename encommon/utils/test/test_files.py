@@ -26,12 +26,23 @@ def test_readsave_text(
 
     content = 'pytest'
 
+
     save_text(
         f'{tmp_path}/test.txt',
         content)
 
     loaded = read_text(
         f'{tmp_path}/test.txt')
+
+    assert loaded == content
+
+
+    save_text(
+        f'{tmp_path}/test.gz',
+        content)
+
+    loaded = read_text(
+        f'{tmp_path}/test.gz')
 
     assert loaded == content
 
@@ -48,6 +59,7 @@ def test_append_text(
 
     content = 'pytest'
 
+
     append_text(
         f'{tmp_path}/test.txt',
         content)
@@ -58,6 +70,21 @@ def test_append_text(
 
     loaded = read_text(
         f'{tmp_path}/test.txt')
+
+    assert loaded == (
+        f'{content}{content}')
+
+
+    append_text(
+        f'{tmp_path}/test.gz',
+        content)
+
+    append_text(
+        f'{tmp_path}/test.gz',
+        content)
+
+    loaded = read_text(
+        f'{tmp_path}/test.gz')
 
     assert loaded == (
         f'{content}{content}')

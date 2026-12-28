@@ -63,7 +63,7 @@ def test_numeric(
     :param prepare: Driver and content loaded with scripts.
     """
 
-    content, driver = prepare
+    _, driver = prepare
 
 
     outcome = _executejs(
@@ -110,7 +110,7 @@ def test_numeric_count(
     :param prepare: Driver and content loaded with scripts.
     """
 
-    content, driver = prepare
+    _, driver = prepare
 
 
     outcome = _executejs(
@@ -142,7 +142,7 @@ def test_numeric_bytes(
     :param prepare: Driver and content loaded with scripts.
     """
 
-    content, driver = prepare
+    _, driver = prepare
 
 
     outcome = _executejs(
