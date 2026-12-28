@@ -10,6 +10,7 @@ is permitted, for more information consult the project license file.
 from copy import deepcopy
 from pathlib import Path
 
+from pytest import ExceptionInfo
 from pytest import RaisesExc
 from pytest import fixture
 from pytest import raises
@@ -248,6 +249,10 @@ def test_setate_raises() -> None:
     """
     Perform various tests associated with relevant routines.
     """
+
+    reason: ExceptionInfo[
+        IndexError
+        | ValueError]
 
     _raises: RaisesExc[
         ValueError | IndexError]

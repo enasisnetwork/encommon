@@ -30,6 +30,11 @@ STRINGNOW = {
     'None', None,
     'null', 'now'}
 
+STRTIME = compile(
+    r'\d{4}-\d{2}-\d{2}T'
+    r'\d{2}:\d{2}:\d{2}'
+    r'\.\d{6}[+-]\d{4}')
+
 
 
 NUMERIC = Union[int, float]

@@ -13,6 +13,10 @@ from datetime import time as dtime
 from datetime import timedelta
 from typing import Optional
 
+from pydantic import GetCoreSchemaHandler
+
+from pydantic_core import core_schema
+
 from .common import PARSABLE
 from .common import STAMP_HUMAN
 from .common import STAMP_SIMPLE
@@ -547,3 +551,72 @@ class Time:
 
         return Time(
             source, tzname=tzname)
+
+
+    @classmethod
+    def __get_pydantic_core_schema__(
+        cls,
+        source: PARSABLE,
+        handler: GetCoreSchemaHandler,
+    ) -> core_schema.CoreSchema:
+        """
+        Return the schema that Pydantic uses to handle the type.
+
+        :param source: Type for which Pydantic requests schema.
+        :param handler: Callable return schema for other types.
+        :returns: Schema that Pydantic uses to handle the type.
+        """
+
+        parsable = (
+            core_schema
+            .union_schema([
+                handler(datetime),
+                handler(str),
+                handler(int),
+                handler(float)]))
+
+
+        def _validate(
+            value: PARSABLE,
+        ) -> 'Time':
+
+            try:
+                return cls(value)
+
+            except Exception as reason:
+
+                exception = (
+                    ValueError('source'))
+
+                raise exception from reason
+
+
+        validate = (
+            core_schema
+            .no_info_after_validator_function(
+                _validate, parsable))
+
+
+        python = (
+            core_schema
+            .union_schema([
+                core_schema
+                .is_instance_schema(cls),
+                validate]))
+
+        serialize = (
+            core_schema
+            .plain_serializer_function_ser_schema(
+                lambda x: x.subsec,
+                when_used='json',
+                return_schema=(
+                    core_schema
+                    .str_schema())))
+
+
+        return (
+            core_schema
+            .json_or_python_schema(
+                json_schema=validate,
+                python_schema=python,
+                serialization=serialize))

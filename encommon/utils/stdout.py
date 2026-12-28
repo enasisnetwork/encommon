@@ -187,7 +187,7 @@ def array_ansi(  # noqa: CFQ001, CFQ004
     source: ANSIARRAY,
     *,
     indent: int = 0,
-    colors: ArrayColors = ArrayColors(),
+    colors: Optional[ArrayColors] = None,
 ) -> str:
     """
     Print the ANSI colorized iterable to the standard output.
@@ -206,6 +206,9 @@ def array_ansi(  # noqa: CFQ001, CFQ004
     :param colors: Determine colors used with different types.
     :returns: ANSI colorized string using inline directives.
     """  # noqa: D301 LIT102
+
+    if colors is None:
+        colors = ArrayColors()
 
     output: list[str] = []
 

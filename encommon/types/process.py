@@ -7,12 +7,12 @@ is permitted, for more information consult the project license file.
 
 
 
+from collections.abc import Callable
 from copy import deepcopy
 from fnmatch import fnmatch
 from inspect import isclass
 from re import match as re_match
 from typing import Any
-from typing import Callable
 from typing import Literal
 from typing import Optional
 from typing import TypeVar

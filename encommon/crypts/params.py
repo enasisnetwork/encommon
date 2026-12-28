@@ -40,7 +40,7 @@ class CryptParams(BaseModel, extra='forbid'):
         Initialize instance for class using provided parameters.
         """
 
-        super().__init__(**{
+        super().__init__(**{  # ruff: ignore[PIE804]
             'phrase': phrase})
 
 
@@ -67,5 +67,5 @@ class CryptsParams(BaseModel, extra='forbid'):
 
         phrases = phrases or {}
 
-        super().__init__(**{
+        super().__init__(**{  # ruff: ignore[PIE804]
             'phrases': phrases})

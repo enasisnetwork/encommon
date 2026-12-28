@@ -21,10 +21,12 @@ Should you venture into the sections below you will be able to use the
 `sphinx` recipe to build documention in the `sphinx/html` directory.
 
 ## Projects using library
+- [Enasis Network Project Basics](https://github.com/enasisnetwork/enbasics)
 - [Enasis Network Remote Connect](https://github.com/enasisnetwork/enconnect)
 - [Enasis Network Homie Automate](https://github.com/enasisnetwork/enhomie)
 - [Enasis Network Chatting Robie](https://github.com/enasisnetwork/enrobie)
 - [Enasis Network Orchestrations](https://github.com/enasisnetwork/orchestro)
+- [Enasis Network Family Console](https://github.com/enasisnetwork/enlotus)
 
 ## Installing the package
 Installing stable from the PyPi repository
@@ -35,6 +37,18 @@ Installing latest from GitHub repository
 ```
 pip install git+https://github.com/enasisnetwork/encommon
 ```
+
+## Using the webkit contents
+[View some of the elements](https://enasisnetwork.github.io/encommon/webkit)
+provided by the [webkit](./encommon/webkit) subpackage.
+
+See the [FastAPI](https://fastapi.tiangolo.com/) endpoints defined in the
+[static](https://github.com/enasisnetwork/enhomie/tree/main/enhomie/restful/static)
+module from [enhomie](https://github.com/enasisnetwork/enhomie) project
+for an exmaple of how it can be used in the wild.
+
+Another example with the [websites](https://github.com/enasisnetwork/websites)
+is coming, where we will deploy files from the Python functions.
 
 ## Quick start for local development
 Start by cloning the repository to your local machine.

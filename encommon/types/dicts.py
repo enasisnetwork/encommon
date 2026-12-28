@@ -76,7 +76,9 @@ def merge_dicts(
             merge_dicts(
                 dict1=dict1[key],
                 dict2=value,
-                force=force)
+                force=force,
+                merge_list=merge_list,
+                merge_dict=merge_dict)
 
         elif force is True:
             dict1[key] = value

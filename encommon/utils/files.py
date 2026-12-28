@@ -7,6 +7,7 @@ is permitted, for more information consult the project license file.
 
 
 
+from gzip import open as gzip_open
 from pathlib import Path
 
 
@@ -26,7 +27,6 @@ def read_text(
     >>> path.exists()
     False
     >>> save_text(path, 'foo')
-    'foo'
     >>> read_text(path)
     'foo'
 
@@ -36,6 +36,14 @@ def read_text(
 
     path = Path(path).resolve()
 
+    if path.suffix == '.gz':
+        with gzip_open(
+            filename=path,
+            mode='rt',
+            encoding='utf-8',
+        ) as file:
+            return file.read()
+
     return path.read_text(
         encoding='utf-8')
 
@@ -44,7 +52,7 @@ def read_text(
 def save_text(
     path: str | Path,
     content: str,
-) -> str:
+) -> None:
     """
     Save the provided text content to the provided file path.
 
@@ -57,7 +65,6 @@ def save_text(
     >>> path.exists()
     False
     >>> save_text(path, 'foo')
-    'foo'
     >>> read_text(path)
     'foo'
 
@@ -68,11 +75,18 @@ def save_text(
 
     path = Path(path).resolve()
 
-    path.write_text(
-        data=content,
-        encoding='utf-8')
+    if path.suffix == '.gz':
+        with gzip_open(
+            filename=path,
+            mode='wt',
+            encoding='utf-8',
+        ) as file:
+            file.write(content)
 
-    return read_text(path)
+    else:
+        path.write_text(
+            data=content,
+            encoding='utf-8')
 
 
 
@@ -102,9 +116,17 @@ def append_text(
 
     path = Path(path).resolve()
 
-    with path.open(
-        mode='a',
-        encoding='utf-8',
-    ) as file:
+    if path.suffix == '.gz':
+        with gzip_open(
+            filename=path,
+            mode='at',
+            encoding='utf-8',
+        ) as file:
+            file.write(f'{content}')
 
-        file.write(f'{content}')
+    else:
+        with path.open(
+            mode='a',
+            encoding='utf-8',
+        ) as file:
+            file.write(f'{content}')

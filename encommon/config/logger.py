@@ -84,7 +84,7 @@ class Message:
 
     __level: LOGLEVELS
     __time: Time
-    __fields: dict[str, str] = {}
+    __fields: dict[str, str]
 
 
     def __init__(
@@ -579,7 +579,7 @@ class Logger:
         if (level == 'debug'
                 and stdo_level != 'debug'
                 and file_level != 'debug'):
-            return None
+            return
 
         message = Message(level, **kwargs)
 

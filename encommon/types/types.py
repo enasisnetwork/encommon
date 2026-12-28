@@ -13,6 +13,7 @@ from typing import Any
 
 DictStrAny = dict[str, Any]
 LDictStrAny = list[DictStrAny]
+ListAny = list[Any]
 
 
 

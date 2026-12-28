@@ -69,7 +69,7 @@ General Utilities
 WebKit Content
 --------------
 
-.. automodule:: encommon.utils
+.. automodule:: encommon.webkit
    :members:
    :undoc-members:
    :show-inheritance:

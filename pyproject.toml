@@ -42,6 +42,28 @@ include = ["encommon", "encommon.*"]
 
 
 
+[tool.ruff.lint]
+
+ignore = [
+  "I001",    # flake8 handles imports
+  "RUF100",  # we use noqa for flake8
+  "UP045",   # still allow Optional
+  "UP007",   # still allow Union
+  "RUF022",  # drives order in docs
+  "BLE001"]  # allow blind exception
+
+
+
 [tool.ruff.lint.per-file-ignores]
 
-"sphinx/conf.py" = ["E402"]
+"encommon/types/dicts.py" = ["SIM114"]
+"encommon/types/process.py" = [
+  "SIM103",
+  "SIM114"]
+"encommon/utils/sample.py" = ["SIM114"]
+"encommon/utils/stdout.py" = ["SIM114"]
+"encommon/*/test/test_*.py" = [
+  "PLR0124",
+  "B010",
+  "B017",
+  "B018"]

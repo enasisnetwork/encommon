@@ -271,3 +271,22 @@ def test_delta_dicts() -> None:  # noqa: CFQ001
         dict2=update)
 
     assert result['list'] == []
+
+
+
+def test_merge_dicts_nested() -> None:
+    """
+    Perform various tests associated with relevant routines.
+    """
+
+    dict1 = {'a': {'b': [1]}}
+    dict2 = {'a': {'b': [2]}}
+
+    merged = merge_dicts(
+        dict1=dict1,
+        dict2=dict2,
+        force=True,
+        merge_list=False,
+        paranoid=True)
+
+    assert merged == {'a': {'b': [2]}}

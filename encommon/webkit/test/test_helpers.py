@@ -62,7 +62,7 @@ def test_helpers_assert(
     :param prepare: Driver and content loaded with scripts.
     """
 
-    content, driver = prepare
+    _, driver = prepare
 
     outcome = _executejs(
         driver,
@@ -81,7 +81,7 @@ def test_helpers_whenready(
     :param prepare: Driver and content loaded with scripts.
     """
 
-    content, driver = prepare
+    _, driver = prepare
 
     _executejs(
         driver,
@@ -99,7 +99,7 @@ def test_helpers_isnull(
     :param prepare: Driver and content loaded with scripts.
     """
 
-    content, driver = prepare
+    _, driver = prepare
 
     outcome = _executejs(
         driver,
@@ -119,7 +119,7 @@ def test_helpers_isempty(
     :param prepare: Driver and content loaded with scripts.
     """
 
-    content, driver = prepare
+    _, driver = prepare
 
     outcome = _executejs(
         driver,
@@ -140,7 +140,7 @@ def test_helpers_isbool(
     :param prepare: Driver and content loaded with scripts.
     """
 
-    content, driver = prepare
+    _, driver = prepare
 
     outcome = _executejs(
         driver,
@@ -159,7 +159,7 @@ def test_helpers_isstr(
     :param prepare: Driver and content loaded with scripts.
     """
 
-    content, driver = prepare
+    _, driver = prepare
 
     outcome = _executejs(
         driver,
@@ -184,7 +184,7 @@ def test_helpers_isnum(
     :param prepare: Driver and content loaded with scripts.
     """
 
-    content, driver = prepare
+    _, driver = prepare
 
     outcome = _executejs(
         driver,
@@ -215,7 +215,7 @@ def test_helpers_isquery(
     :param prepare: Driver and content loaded with scripts.
     """
 
-    content, driver = prepare
+    _, driver = prepare
 
     outcome = _executejs(
         driver,
@@ -236,7 +236,7 @@ def test_helpers_isnode(
     :param prepare: Driver and content loaded with scripts.
     """
 
-    content, driver = prepare
+    _, driver = prepare
 
     outcome = _executejs(
         driver,
@@ -257,7 +257,7 @@ def test_helpers_istime(
     :param prepare: Driver and content loaded with scripts.
     """
 
-    content, driver = prepare
+    _, driver = prepare
 
     outcome = _executejs(
         driver,
@@ -276,7 +276,7 @@ def test_helpers_islist(
     :param prepare: Driver and content loaded with scripts.
     """
 
-    content, driver = prepare
+    _, driver = prepare
 
     outcome = _executejs(
         driver,
@@ -295,7 +295,7 @@ def test_helpers_isdict(
     :param prepare: Driver and content loaded with scripts.
     """
 
-    content, driver = prepare
+    _, driver = prepare
 
     outcome = _executejs(
         driver,
@@ -314,7 +314,7 @@ def test_helpers_istrue(
     :param prepare: Driver and content loaded with scripts.
     """
 
-    content, driver = prepare
+    _, driver = prepare
 
     outcome = _executejs(
         driver,
@@ -333,7 +333,7 @@ def test_helpers_isfalse(
     :param prepare: Driver and content loaded with scripts.
     """
 
-    content, driver = prepare
+    _, driver = prepare
 
     outcome = _executejs(
         driver,
@@ -352,7 +352,7 @@ def test_helpers_loads(
     :param prepare: Driver and content loaded with scripts.
     """
 
-    content, driver = prepare
+    _, driver = prepare
 
     outcome = _executejs(
         driver,
@@ -371,7 +371,7 @@ def test_helpers_dumps(
     :param prepare: Driver and content loaded with scripts.
     """
 
-    content, driver = prepare
+    _, driver = prepare
 
     dumped = '{"foo":"bar"}'
 
