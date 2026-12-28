@@ -417,9 +417,11 @@
 
 <span class="sd">    .. testsetup::</span>
 <span class="sd">       &gt;&gt;&gt; from .files import save_text</span>
+<span class="sd">       &gt;&gt;&gt; from .files import read_text</span>
 <span class="sd">       &gt;&gt;&gt; path = Path(getfixture('tmpdir'))</span>
 <span class="sd">       &gt;&gt;&gt; file = path.joinpath('hello.txt')</span>
 <span class="sd">       &gt;&gt;&gt; save_text(file, 'Hello world!')</span>
+<span class="sd">       &gt;&gt;&gt; read_text(file)</span>
 <span class="sd">       'Hello world!'</span>
 
 <span class="sd">    Example</span>

@@ -500,7 +500,7 @@
     <span class="n">source</span><span class="p">:</span> <span class="n">ANSIARRAY</span><span class="p">,</span>
     <span class="o">*</span><span class="p">,</span>
     <span class="n">indent</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span>
-    <span class="n">colors</span><span class="p">:</span> <span class="n">ArrayColors</span> <span class="o">=</span> <span class="n">ArrayColors</span><span class="p">(),</span>
+    <span class="n">colors</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">ArrayColors</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Print the ANSI colorized iterable to the standard output.</span>
@@ -519,6 +519,9 @@
 <span class="sd">    :param colors: Determine colors used with different types.</span>
 <span class="sd">    :returns: ANSI colorized string using inline directives.</span>
 <span class="sd">    """</span>  <span class="c1"># noqa: D301 LIT102</span>
+
+    <span class="k">if</span> <span class="n">colors</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">colors</span> <span class="o">=</span> <span class="n">ArrayColors</span><span class="p">()</span>
 
     <span class="n">output</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
 

@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>encommon.parse.patterns &#8212; encommon  documentation</title>
+    <title>encommon.parse.pattern &#8212; encommon  documentation</title>
   
   
   
@@ -41,7 +41,7 @@
     <script src="../../../_static/documentation_options.js?v=5929fcd5"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
-    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/encommon/parse/patterns';</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/encommon/parse/pattern';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="icon" href="../../../_static/icon.png"/>
     <link rel="index" title="Index" href="../../../genindex.html" />
@@ -276,7 +276,7 @@
     
     <li class="breadcrumb-item"><a href="../../index.html" class="nav-link">Module code</a></li>
     
-    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">encommon.parse.patterns</span></li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">encommon.parse.pattern</span></li>
   </ul>
 </nav>
 </div>
@@ -293,7 +293,7 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <h1>Source code for encommon.parse.patterns</h1><div class="highlight"><pre>
+  <h1>Source code for encommon.parse.pattern</h1><div class="highlight"><pre>
 <span></span><span class="sd">"""</span>
 <span class="sd">Functions and routines associated with Enasis Network Common Library.</span>
 
@@ -305,10 +305,16 @@
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">re</span><span class="w"> </span><span class="kn">import</span> <span class="nb">compile</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">re</span><span class="w"> </span><span class="kn">import</span> <span class="n">match</span> <span class="k">as</span> <span class="n">re_match</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">uuid</span><span class="w"> </span><span class="kn">import</span> <span class="n">UUID</span>
 
+<span class="kn">from</span><span class="w"> </span><span class="nn">..types.empty</span><span class="w"> </span><span class="kn">import</span> <span class="n">Empty</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..types.empty</span><span class="w"> </span><span class="kn">import</span> <span class="n">EmptyType</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..types.strings</span><span class="w"> </span><span class="kn">import</span> <span class="n">strplwr</span>
 
+
+
+<span class="n">VALID_HEX</span> <span class="o">=</span> <span class="nb">compile</span><span class="p">(</span>
+    <span class="sa">r</span><span class="s1">'^[a-fA-F\d]+$'</span><span class="p">)</span>
 
 <span class="n">VALID_UUID</span> <span class="o">=</span> <span class="nb">compile</span><span class="p">(</span>
     <span class="s1">'^[0-9a-fA-F]</span><span class="si">{8}</span><span class="s1">-'</span>
@@ -317,27 +323,143 @@
 
 
 
-<div class="viewcode-block" id="isvalid_uuid">
-<a class="viewcode-back" href="../../../index.html#encommon.parse.patterns.isvalid_uuid">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">isvalid_uuid</span><span class="p">(</span>
-    <span class="n">value</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>  <span class="c1"># noqa: ANN401</span>
+<div class="viewcode-block" id="isvalid_hex">
+<a class="viewcode-back" href="../../../index.html#encommon.parse.pattern.isvalid_hex">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">isvalid_hex</span><span class="p">(</span>
+    <span class="n">value</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Return the boolean indicating whether the value is valid.</span>
+
+<span class="sd">    .. note::</span>
+<span class="sd">       Function is forgiving, for use in Jinja2 statements.</span>
+<span class="sd">       It indicates when the related get function will work.</span>
 
 <span class="sd">    :param value: Value that will be validated by function.</span>
 <span class="sd">    :returns: Boolean indicating whether the value is valid.</span>
 <span class="sd">    """</span>
 
-    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">UUID</span><span class="p">):</span>
-        <span class="k">return</span> <span class="kc">True</span>
+    <span class="n">returned</span> <span class="o">=</span> <span class="n">get_hex_str</span><span class="p">(</span>
+        <span class="n">value</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span>
 
-    <span class="n">value</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">returned</span> <span class="ow">is</span> <span class="ow">not</span> <span class="n">Empty</span></div>
+
+
+
+
+<div class="viewcode-block" id="isvalid_uuid">
+<a class="viewcode-back" href="../../../index.html#encommon.parse.pattern.isvalid_uuid">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">isvalid_uuid</span><span class="p">(</span>
+    <span class="n">value</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">UUID</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Return the boolean indicating whether the value is valid.</span>
+
+<span class="sd">    .. note::</span>
+<span class="sd">       Function is forgiving, for use in Jinja2 statements.</span>
+<span class="sd">       It indicates when the related get function will work.</span>
+
+<span class="sd">    :param value: Value that will be validated by function.</span>
+<span class="sd">    :returns: Boolean indicating whether the value is valid.</span>
+<span class="sd">    """</span>
+
+    <span class="n">returned</span> <span class="o">=</span> <span class="n">get_uuid_str</span><span class="p">(</span>
+        <span class="n">value</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">returned</span> <span class="ow">is</span> <span class="ow">not</span> <span class="n">Empty</span></div>
+
+
+
+
+<div class="viewcode-block" id="get_hex_str">
+<a class="viewcode-back" href="../../../index.html#encommon.parse.pattern.get_hex_str">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_hex_str</span><span class="p">(</span>
+    <span class="n">value</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">raises</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">EmptyType</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Return the processed normalized value from the provided.</span>
+
+<span class="sd">    .. note::</span>
+<span class="sd">       Function is forgiving, for use in Jinja2 statements.</span>
+<span class="sd">       Returns empty when invalid and not raising exception.</span>
+
+<span class="sd">    :param value: Value that will be processed by function.</span>
+<span class="sd">    :param raises: Raise exception when value is not valid.</span>
+<span class="sd">    :returns: Processed normalized value from the provided.</span>
+<span class="sd">    """</span>
+
+    <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">raises</span><span class="p">,</span> <span class="nb">bool</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
+
+        <span class="k">if</span> <span class="n">raises</span> <span class="ow">is</span> <span class="kc">True</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">'value'</span><span class="p">)</span>
+
+        <span class="k">return</span> <span class="n">Empty</span>
+
+
+    <span class="n">value</span> <span class="o">=</span> <span class="n">strplwr</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+
+    <span class="n">match</span> <span class="o">=</span> <span class="n">re_match</span><span class="p">(</span>
+        <span class="n">VALID_HEX</span><span class="p">,</span> <span class="n">value</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">match</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+
+        <span class="k">if</span> <span class="n">raises</span> <span class="ow">is</span> <span class="kc">True</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">'value'</span><span class="p">)</span>
+
+        <span class="k">return</span> <span class="n">Empty</span>
+
+    <span class="k">return</span> <span class="n">value</span></div>
+
+
+
+
+<div class="viewcode-block" id="get_uuid_str">
+<a class="viewcode-back" href="../../../index.html#encommon.parse.pattern.get_uuid_str">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_uuid_str</span><span class="p">(</span>
+    <span class="n">value</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">UUID</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">raises</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">EmptyType</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Return the processed normalized value from the provided.</span>
+
+<span class="sd">    .. note::</span>
+<span class="sd">       Function is forgiving, for use in Jinja2 statements.</span>
+<span class="sd">       Returns empty when invalid and not raising exception.</span>
+
+<span class="sd">    :param value: Value that will be processed by function.</span>
+<span class="sd">    :param raises: Raise exception when value is not valid.</span>
+<span class="sd">    :returns: Processed normalized value from the provided.</span>
+<span class="sd">    """</span>
+
+    <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">raises</span><span class="p">,</span> <span class="nb">bool</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">UUID</span><span class="p">):</span>
+        <span class="n">value</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
+
+        <span class="k">if</span> <span class="n">raises</span> <span class="ow">is</span> <span class="kc">True</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">'value'</span><span class="p">)</span>
+
+        <span class="k">return</span> <span class="n">Empty</span>
+
+
+    <span class="n">value</span> <span class="o">=</span> <span class="n">strplwr</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
 
     <span class="n">match</span> <span class="o">=</span> <span class="n">re_match</span><span class="p">(</span>
         <span class="n">VALID_UUID</span><span class="p">,</span> <span class="n">value</span><span class="p">)</span>
 
-    <span class="k">return</span> <span class="n">match</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span></div>
+    <span class="k">if</span> <span class="n">match</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+
+        <span class="k">if</span> <span class="n">raises</span> <span class="ow">is</span> <span class="kc">True</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">'value'</span><span class="p">)</span>
+
+        <span class="k">return</span> <span class="n">Empty</span>
+
+    <span class="k">return</span> <span class="n">value</span></div>
 
 </pre></div>
 

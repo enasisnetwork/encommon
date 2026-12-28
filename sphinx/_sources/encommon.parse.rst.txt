@@ -4,6 +4,14 @@ encommon.parse package
 Submodules
 ----------
 
+encommon.parse.domain module
+----------------------------
+
+.. automodule:: encommon.parse.domain
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
 encommon.parse.jinja2 module
 ----------------------------
 
@@ -20,10 +28,10 @@ encommon.parse.network module
    :show-inheritance:
    :undoc-members:
 
-encommon.parse.patterns module
-------------------------------
+encommon.parse.pattern module
+-----------------------------
 
-.. automodule:: encommon.parse.patterns
+.. automodule:: encommon.parse.pattern
    :members:
    :show-inheritance:
    :undoc-members:

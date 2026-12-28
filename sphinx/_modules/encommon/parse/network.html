@@ -304,11 +304,34 @@
 
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">contextlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">suppress</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ipaddress</span><span class="w"> </span><span class="kn">import</span> <span class="n">IPv4Address</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ipaddress</span><span class="w"> </span><span class="kn">import</span> <span class="n">IPv6Address</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ipaddress</span><span class="w"> </span><span class="kn">import</span> <span class="n">ip_address</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">re</span><span class="w"> </span><span class="kn">import</span> <span class="nb">compile</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">re</span><span class="w"> </span><span class="kn">import</span> <span class="n">match</span> <span class="k">as</span> <span class="n">re_match</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">re</span><span class="w"> </span><span class="kn">import</span> <span class="n">sub</span> <span class="k">as</span> <span class="n">re_sub</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Optional</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">netaddr</span><span class="w"> </span><span class="kn">import</span> <span class="n">IPAddress</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">netaddr</span><span class="w"> </span><span class="kn">import</span> <span class="n">IPNetwork</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">..types.empty</span><span class="w"> </span><span class="kn">import</span> <span class="n">Empty</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..types.empty</span><span class="w"> </span><span class="kn">import</span> <span class="n">EmptyType</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..types.strings</span><span class="w"> </span><span class="kn">import</span> <span class="n">strplwr</span>
+
+
+
+<span class="n">VALID_MAC</span> <span class="o">=</span> <span class="nb">compile</span><span class="p">(</span>
+    <span class="sa">r</span><span class="s1">'^((([a-fA-F\d]</span><span class="si">{2}</span><span class="s1">)'</span>
+    <span class="sa">r</span><span class="s1">'(:|\-|\.)?)</span><span class="si">{5}</span><span class="s1">'</span>
+    <span class="sa">r</span><span class="s1">'[a-fA-F\d]</span><span class="si">{2}</span><span class="s1">)$'</span><span class="p">)</span>
+
+<span class="n">VALID_CONNECT</span> <span class="o">=</span> <span class="nb">compile</span><span class="p">(</span>
+    <span class="sa">r</span><span class="s1">'^[a-zA-Z\d\-_\.]+'</span>
+    <span class="sa">r</span><span class="s1">'(?::\d{1,5})?$'</span><span class="p">)</span>
+
+<span class="n">VALID_SOCKET</span> <span class="o">=</span> <span class="nb">compile</span><span class="p">(</span>
+    <span class="sa">r</span><span class="s1">'^unix:\/\/[a-zA-Z\d\-_\.\/]+$'</span><span class="p">)</span>
 
 
 
@@ -322,6 +345,7 @@
 <span class="sd">    """</span>
 
     <span class="n">__source</span><span class="p">:</span> <span class="n">IPNetwork</span>
+    <span class="n">__object</span><span class="p">:</span> <span class="n">IPv4Address</span> <span class="o">|</span> <span class="n">IPv6Address</span>
 
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
@@ -332,9 +356,16 @@
 <span class="sd">        Initialize instance for class using provided parameters.</span>
 <span class="sd">        """</span>
 
-        <span class="n">network</span> <span class="o">=</span> <span class="n">IPNetwork</span><span class="p">(</span><span class="n">source</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">source</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
+            <span class="n">source</span> <span class="o">=</span> <span class="n">strplwr</span><span class="p">(</span><span class="n">source</span><span class="p">)</span>
 
-        <span class="bp">self</span><span class="o">.</span><span class="n">__source</span> <span class="o">=</span> <span class="n">network</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">__source</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="n">IPNetwork</span><span class="p">(</span><span class="n">source</span><span class="p">))</span>
+
+        <span class="n">address</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">address</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">__object</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="n">ip_address</span><span class="p">(</span><span class="n">address</span><span class="p">))</span>
 
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__repr__</span><span class="p">(</span>
@@ -375,7 +406,7 @@
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__eq__</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
-        <span class="n">other</span><span class="p">:</span> <span class="nb">object</span><span class="p">,</span>
+        <span class="n">other</span><span class="p">:</span> <span class="nb">object</span><span class="p">,</span>  <span class="c1"># pylint: disable=E0601</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Built-in method for comparing this instance with another.</span>
@@ -385,6 +416,9 @@
 <span class="sd">        """</span>
 
         <span class="n">source</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">__source</span>
+
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">other</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
+            <span class="n">other</span> <span class="o">=</span> <span class="n">strplwr</span><span class="p">(</span><span class="n">other</span><span class="p">)</span>
 
         <span class="k">with</span> <span class="n">suppress</span><span class="p">(</span><span class="ne">Exception</span><span class="p">):</span>
 
@@ -420,6 +454,19 @@
 <span class="sd">        """</span>
 
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">__source</span>
+
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">object</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">IPv4Address</span> <span class="o">|</span> <span class="n">IPv6Address</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Return the value for the attribute from class instance.</span>
+
+<span class="sd">        :returns: Value for the attribute from class instance.</span>
+<span class="sd">        """</span>
+
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">__object</span>
 
 
     <span class="nd">@property</span>
@@ -641,7 +688,6 @@
         <span class="k">return</span> <span class="nb">str</span><span class="p">(</span><span class="n">source</span><span class="o">.</span><span class="n">netmask</span><span class="p">)</span>
 
 
-
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">ispublic</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
@@ -651,8 +697,9 @@
 <span class="sd">        """</span>
 
         <span class="k">return</span> <span class="p">(</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">source</span><span class="o">.</span><span class="n">ip</span>
-            <span class="o">.</span><span class="n">is_global</span><span class="p">())</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">object</span><span class="o">.</span><span class="n">is_global</span>
+            <span class="ow">and</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">isreserved</span>
+            <span class="ow">and</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">isunspecified</span><span class="p">)</span>
 
 
     <span class="nd">@property</span>
@@ -661,9 +708,18 @@
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Return the boolean indicating whether instance is state.</span>
+
+<span class="sd">        .. note::</span>
+<span class="sd">           Deliberately narrow, so that public, private, and the</span>
+<span class="sd">           link local states form a partition with a remainder.</span>
 <span class="sd">        """</span>
 
-        <span class="k">return</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">ispublic</span>
+        <span class="k">return</span> <span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">object</span><span class="o">.</span><span class="n">is_private</span>
+            <span class="ow">and</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">islocalhost</span>
+            <span class="ow">and</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">islinklocal</span>
+            <span class="ow">and</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">isreserved</span>
+            <span class="ow">and</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">isunspecified</span><span class="p">)</span>
 
 
     <span class="nd">@property</span>
@@ -674,9 +730,7 @@
 <span class="sd">        Return the boolean indicating whether instance is state.</span>
 <span class="sd">        """</span>
 
-        <span class="k">return</span> <span class="p">(</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">source</span>
-            <span class="o">.</span><span class="n">is_link_local</span><span class="p">())</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">object</span><span class="o">.</span><span class="n">is_link_local</span>
 
 
     <span class="nd">@property</span>
@@ -687,9 +741,40 @@
 <span class="sd">        Return the boolean indicating whether instance is state.</span>
 <span class="sd">        """</span>
 
-        <span class="k">return</span> <span class="p">(</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">source</span>
-            <span class="o">.</span><span class="n">is_loopback</span><span class="p">())</span></div>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">object</span><span class="o">.</span><span class="n">is_loopback</span>
+
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">ismulticast</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Return the boolean indicating whether instance is state.</span>
+<span class="sd">        """</span>
+
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">object</span><span class="o">.</span><span class="n">is_multicast</span>
+
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">isreserved</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Return the boolean indicating whether instance is state.</span>
+<span class="sd">        """</span>
+
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">object</span><span class="o">.</span><span class="n">is_reserved</span>
+
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">isunspecified</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Return the boolean indicating whether instance is state.</span>
+<span class="sd">        """</span>
+
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">object</span><span class="o">.</span><span class="n">is_unspecified</span></div>
 
 
 
@@ -716,17 +801,21 @@
     <span class="k">if</span> <span class="ow">not</span> <span class="n">isvalid_ip</span><span class="p">(</span><span class="n">address</span><span class="p">):</span>
         <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">'address'</span><span class="p">)</span>
 
-    <span class="n">naddr</span> <span class="o">=</span> <span class="n">Network</span><span class="p">(</span><span class="n">address</span><span class="p">)</span>
+    <span class="n">_parsed</span> <span class="o">=</span> <span class="n">get_ip_str</span><span class="p">(</span><span class="n">address</span><span class="p">)</span>
+
+    <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">_parsed</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span>
+
+    <span class="n">naddr</span> <span class="o">=</span> <span class="n">Network</span><span class="p">(</span><span class="n">_parsed</span><span class="p">)</span>
 
     <span class="k">if</span> <span class="p">(</span><span class="n">naddr</span><span class="o">.</span><span class="n">version</span> <span class="o">==</span> <span class="mi">4</span>
             <span class="ow">and</span> <span class="n">naddr</span><span class="o">.</span><span class="n">cidr</span> <span class="o">==</span> <span class="mi">32</span><span class="p">):</span>
-        <span class="n">address</span> <span class="o">=</span> <span class="n">naddr</span><span class="o">.</span><span class="n">address</span>
+        <span class="n">_parsed</span> <span class="o">=</span> <span class="n">naddr</span><span class="o">.</span><span class="n">address</span>
 
     <span class="k">if</span> <span class="p">(</span><span class="n">naddr</span><span class="o">.</span><span class="n">version</span> <span class="o">==</span> <span class="mi">6</span>
             <span class="ow">and</span> <span class="n">naddr</span><span class="o">.</span><span class="n">cidr</span> <span class="o">==</span> <span class="mi">128</span><span class="p">):</span>
-        <span class="n">address</span> <span class="o">=</span> <span class="n">naddr</span><span class="o">.</span><span class="n">address</span>
+        <span class="n">_parsed</span> <span class="o">=</span> <span class="n">naddr</span><span class="o">.</span><span class="n">address</span>
 
-    <span class="n">parsed</span> <span class="o">=</span> <span class="n">IPAddress</span><span class="p">(</span><span class="n">address</span><span class="p">)</span>
+    <span class="n">parsed</span> <span class="o">=</span> <span class="n">IPAddress</span><span class="p">(</span><span class="n">_parsed</span><span class="p">)</span>
 
     <span class="k">return</span> <span class="nb">any</span><span class="p">(</span>
         <span class="n">parsed</span> <span class="ow">in</span> <span class="n">IPNetwork</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
@@ -738,23 +827,645 @@
 <div class="viewcode-block" id="isvalid_ip">
 <a class="viewcode-back" href="../../../index.html#encommon.parse.network.isvalid_ip">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">isvalid_ip</span><span class="p">(</span>
-    <span class="n">value</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>  <span class="c1"># noqa: ANN401</span>
+    <span class="n">value</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="nb">float</span> <span class="o">|</span> <span class="n">Network</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Return the boolean indicating whether the value is valid.</span>
+
+<span class="sd">    .. note::</span>
+<span class="sd">       Function is forgiving, for use in Jinja2 statements.</span>
+<span class="sd">       Assertions are used to help enforce sane value types,</span>
+<span class="sd">       performed in the helper function that this one calls.</span>
+<span class="sd">       It indicates when the related get function will work.</span>
 
 <span class="sd">    :param value: Value that will be validated by function.</span>
 <span class="sd">    :returns: Boolean indicating whether the value is valid.</span>
 <span class="sd">    """</span>
 
-    <span class="n">value</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+    <span class="n">returned</span> <span class="o">=</span> <span class="n">get_ip_str</span><span class="p">(</span>
+        <span class="n">value</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span>
 
-    <span class="k">try</span><span class="p">:</span>
-        <span class="n">Network</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
-        <span class="k">return</span> <span class="kc">True</span>
+    <span class="k">return</span> <span class="n">returned</span> <span class="ow">is</span> <span class="ow">not</span> <span class="n">Empty</span></div>
 
-    <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
-        <span class="k">return</span> <span class="kc">False</span></div>
+
+
+
+<div class="viewcode-block" id="isvalid_ipv4">
+<a class="viewcode-back" href="../../../index.html#encommon.parse.network.isvalid_ipv4">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">isvalid_ipv4</span><span class="p">(</span>
+    <span class="n">value</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="nb">float</span> <span class="o">|</span> <span class="n">Network</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Return the boolean indicating whether the value is valid.</span>
+
+<span class="sd">    .. note::</span>
+<span class="sd">       Function is forgiving, for use in Jinja2 statements.</span>
+<span class="sd">       Assertions are used to help enforce sane value types,</span>
+<span class="sd">       performed in the helper function that this one calls.</span>
+<span class="sd">       It indicates when the related get function will work.</span>
+
+<span class="sd">    :param value: Value that will be validated by function.</span>
+<span class="sd">    :returns: Boolean indicating whether the value is valid.</span>
+<span class="sd">    """</span>
+
+    <span class="n">returned</span> <span class="o">=</span> <span class="n">get_ipv4_str</span><span class="p">(</span>
+        <span class="n">value</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">returned</span> <span class="ow">is</span> <span class="ow">not</span> <span class="n">Empty</span></div>
+
+
+
+
+<div class="viewcode-block" id="isvalid_ipv6">
+<a class="viewcode-back" href="../../../index.html#encommon.parse.network.isvalid_ipv6">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">isvalid_ipv6</span><span class="p">(</span>
+    <span class="n">value</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="nb">float</span> <span class="o">|</span> <span class="n">Network</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Return the boolean indicating whether the value is valid.</span>
+
+<span class="sd">    .. note::</span>
+<span class="sd">       Function is forgiving, for use in Jinja2 statements.</span>
+<span class="sd">       Assertions are used to help enforce sane value types,</span>
+<span class="sd">       performed in the helper function that this one calls.</span>
+<span class="sd">       It indicates when the related get function will work.</span>
+
+<span class="sd">    :param value: Value that will be validated by function.</span>
+<span class="sd">    :returns: Boolean indicating whether the value is valid.</span>
+<span class="sd">    """</span>
+
+    <span class="n">returned</span> <span class="o">=</span> <span class="n">get_ipv6_str</span><span class="p">(</span>
+        <span class="n">value</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">returned</span> <span class="ow">is</span> <span class="ow">not</span> <span class="n">Empty</span></div>
+
+
+
+
+<div class="viewcode-block" id="isvalid_cidr">
+<a class="viewcode-back" href="../../../index.html#encommon.parse.network.isvalid_cidr">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">isvalid_cidr</span><span class="p">(</span>
+    <span class="n">value</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="nb">float</span> <span class="o">|</span> <span class="n">Network</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Return the boolean indicating whether the value is valid.</span>
+
+<span class="sd">    .. note::</span>
+<span class="sd">       Function is forgiving, for use in Jinja2 statements.</span>
+<span class="sd">       It indicates when the related get function will work.</span>
+
+<span class="sd">    :param value: Value that will be validated by function.</span>
+<span class="sd">    :returns: Boolean indicating whether the value is valid.</span>
+<span class="sd">    """</span>
+
+    <span class="n">returned</span> <span class="o">=</span> <span class="n">get_cidr_str</span><span class="p">(</span>
+        <span class="n">value</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">returned</span> <span class="ow">is</span> <span class="ow">not</span> <span class="n">Empty</span></div>
+
+
+
+
+<div class="viewcode-block" id="isunspecified_ip">
+<a class="viewcode-back" href="../../../index.html#encommon.parse.network.isunspecified_ip">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">isunspecified_ip</span><span class="p">(</span>
+    <span class="n">value</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="nb">float</span> <span class="o">|</span> <span class="n">Network</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Return the boolean indicating whether the value is valid.</span>
+
+<span class="sd">    .. note::</span>
+<span class="sd">       Function is forgiving, for use in Jinja2 statements.</span>
+<span class="sd">       Assertions are used to help enforce sane value types,</span>
+<span class="sd">       performed in the helper function that this one calls.</span>
+<span class="sd">       It indicates when the related get function will work.</span>
+
+<span class="sd">    :param value: Value that will be validated by function.</span>
+<span class="sd">    :returns: Boolean indicating whether the value is valid.</span>
+<span class="sd">    """</span>
+
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="nb">bool</span><span class="p">):</span>
+        <span class="k">return</span> <span class="kc">False</span>
+
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">Network</span><span class="p">):</span>
+        <span class="n">value</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+
+    <span class="n">value</span> <span class="o">=</span> <span class="n">strplwr</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+
+    <span class="n">naddr</span> <span class="o">=</span> <span class="kc">None</span>
+
+    <span class="k">with</span> <span class="n">suppress</span><span class="p">(</span><span class="ne">Exception</span><span class="p">):</span>
+        <span class="n">naddr</span> <span class="o">=</span> <span class="n">Network</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="p">(</span>
+        <span class="n">naddr</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+        <span class="ow">and</span> <span class="n">naddr</span><span class="o">.</span><span class="n">isunspecified</span><span class="p">)</span></div>
+
+
+
+
+<div class="viewcode-block" id="isvalid_mac">
+<a class="viewcode-back" href="../../../index.html#encommon.parse.network.isvalid_mac">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">isvalid_mac</span><span class="p">(</span>
+    <span class="n">value</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Return the boolean indicating whether the value is valid.</span>
+
+<span class="sd">    .. note::</span>
+<span class="sd">       Function is forgiving, for use in Jinja2 statements.</span>
+<span class="sd">       Assertions are used to help enforce sane value types,</span>
+<span class="sd">       performed in the helper function that this one calls.</span>
+<span class="sd">       It indicates when the related get function will work.</span>
+
+<span class="sd">    :param value: Value that will be validated by function.</span>
+<span class="sd">    :returns: Boolean indicating whether the value is valid.</span>
+<span class="sd">    """</span>
+
+    <span class="n">returned</span> <span class="o">=</span> <span class="n">get_mac_str</span><span class="p">(</span>
+        <span class="n">value</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">returned</span> <span class="ow">is</span> <span class="ow">not</span> <span class="n">Empty</span></div>
+
+
+
+
+<div class="viewcode-block" id="isvalid_port">
+<a class="viewcode-back" href="../../../index.html#encommon.parse.network.isvalid_port">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">isvalid_port</span><span class="p">(</span>
+    <span class="n">value</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Return the boolean indicating whether the value is valid.</span>
+
+<span class="sd">    .. note::</span>
+<span class="sd">       Function is forgiving, for use in Jinja2 statements.</span>
+<span class="sd">       Assertions are used to help enforce sane value types,</span>
+<span class="sd">       performed in the helper function that this one calls.</span>
+<span class="sd">       It indicates when the related get function will work.</span>
+
+<span class="sd">    :param value: Value that will be validated by function.</span>
+<span class="sd">    :returns: Boolean indicating whether the value is valid.</span>
+<span class="sd">    """</span>
+
+    <span class="n">returned</span> <span class="o">=</span> <span class="n">get_port_int</span><span class="p">(</span>
+        <span class="n">value</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">returned</span> <span class="ow">is</span> <span class="ow">not</span> <span class="n">Empty</span></div>
+
+
+
+
+<div class="viewcode-block" id="isvalid_connect">
+<a class="viewcode-back" href="../../../index.html#encommon.parse.network.isvalid_connect">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">isvalid_connect</span><span class="p">(</span>
+    <span class="n">value</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Return the boolean indicating whether the value is valid.</span>
+
+<span class="sd">    .. note::</span>
+<span class="sd">       Function is forgiving, for use in Jinja2 statements.</span>
+<span class="sd">       It indicates when the related get function will work.</span>
+
+<span class="sd">    :param value: Value that will be validated by function.</span>
+<span class="sd">    :returns: Boolean indicating whether the value is valid.</span>
+<span class="sd">    """</span>
+
+    <span class="n">returned</span> <span class="o">=</span> <span class="n">get_connect_str</span><span class="p">(</span>
+        <span class="n">value</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">returned</span> <span class="ow">is</span> <span class="ow">not</span> <span class="n">Empty</span></div>
+
+
+
+
+<div class="viewcode-block" id="isvalid_socket">
+<a class="viewcode-back" href="../../../index.html#encommon.parse.network.isvalid_socket">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">isvalid_socket</span><span class="p">(</span>
+    <span class="n">value</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Return the boolean indicating whether the value is valid.</span>
+
+<span class="sd">    .. note::</span>
+<span class="sd">       Function is forgiving, for use in Jinja2 statements.</span>
+<span class="sd">       It indicates when the related get function will work.</span>
+
+<span class="sd">    :param value: Value that will be validated by function.</span>
+<span class="sd">    :returns: Boolean indicating whether the value is valid.</span>
+<span class="sd">    """</span>
+
+    <span class="n">returned</span> <span class="o">=</span> <span class="n">get_socket_str</span><span class="p">(</span>
+        <span class="n">value</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">returned</span> <span class="ow">is</span> <span class="ow">not</span> <span class="n">Empty</span></div>
+
+
+
+
+<div class="viewcode-block" id="get_ip_str">
+<a class="viewcode-back" href="../../../index.html#encommon.parse.network.get_ip_str">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_ip_str</span><span class="p">(</span>
+    <span class="n">value</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="nb">float</span> <span class="o">|</span> <span class="n">Network</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">raises</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">EmptyType</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Return the processed normalized value from the provided.</span>
+
+<span class="sd">    .. note::</span>
+<span class="sd">       Function is forgiving, for use in Jinja2 statements.</span>
+<span class="sd">       Assertions are used to help enforce sane value types.</span>
+<span class="sd">       Returns empty when invalid and not raising exception.</span>
+
+<span class="sd">    :param value: Value that will be processed by function.</span>
+<span class="sd">    :param raises: Raise exception when value is not valid.</span>
+<span class="sd">    :returns: Processed normalized value from the provided.</span>
+<span class="sd">    """</span>
+
+    <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">raises</span><span class="p">,</span> <span class="nb">bool</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">Network</span><span class="p">):</span>
+        <span class="n">value</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+
+    <span class="n">returned</span> <span class="o">=</span> <span class="n">get_ipv4_str</span><span class="p">(</span>
+        <span class="n">value</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">returned</span> <span class="ow">is</span> <span class="ow">not</span> <span class="n">Empty</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">returned</span>
+
+    <span class="n">returned</span> <span class="o">=</span> <span class="n">get_ipv6_str</span><span class="p">(</span>
+        <span class="n">value</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">returned</span> <span class="ow">is</span> <span class="ow">not</span> <span class="n">Empty</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">returned</span>
+
+    <span class="k">if</span> <span class="n">raises</span> <span class="ow">is</span> <span class="kc">True</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">'value'</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">Empty</span></div>
+
+
+
+
+<div class="viewcode-block" id="get_ipv4_str">
+<a class="viewcode-back" href="../../../index.html#encommon.parse.network.get_ipv4_str">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_ipv4_str</span><span class="p">(</span>
+    <span class="n">value</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="nb">float</span> <span class="o">|</span> <span class="n">Network</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">raises</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">EmptyType</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Return the processed normalized value from the provided.</span>
+
+<span class="sd">    .. note::</span>
+<span class="sd">       Function is forgiving, for use in Jinja2 statements.</span>
+<span class="sd">       Assertions are used to help enforce sane value types.</span>
+<span class="sd">       Returns empty when invalid and not raising exception.</span>
+
+<span class="sd">    :param value: Value that will be processed by function.</span>
+<span class="sd">    :param raises: Raise exception when value is not valid.</span>
+<span class="sd">    :returns: Processed normalized value from the provided.</span>
+<span class="sd">    """</span>
+
+    <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">raises</span><span class="p">,</span> <span class="nb">bool</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="p">(</span><span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="nb">int</span> <span class="o">|</span> <span class="nb">float</span><span class="p">)</span>
+            <span class="ow">and</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="nb">bool</span><span class="p">)):</span>
+        <span class="n">value</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">Network</span><span class="p">):</span>
+        <span class="n">value</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
+
+        <span class="k">if</span> <span class="n">raises</span> <span class="ow">is</span> <span class="kc">True</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">'value'</span><span class="p">)</span>
+
+        <span class="k">return</span> <span class="n">Empty</span>
+
+    <span class="n">value</span> <span class="o">=</span> <span class="n">strplwr</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+
+    <span class="n">value</span> <span class="o">=</span> <span class="n">value</span><span class="o">.</span><span class="n">removeprefix</span><span class="p">(</span><span class="s1">':ffff:'</span><span class="p">)</span>
+
+    <span class="n">naddr</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Network</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
+
+    <span class="k">with</span> <span class="n">suppress</span><span class="p">(</span><span class="ne">Exception</span><span class="p">):</span>
+        <span class="n">naddr</span> <span class="o">=</span> <span class="n">Network</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="p">(</span><span class="n">naddr</span> <span class="ow">is</span> <span class="kc">None</span>
+            <span class="ow">or</span> <span class="n">naddr</span><span class="o">.</span><span class="n">version</span> <span class="o">!=</span> <span class="mi">4</span>
+            <span class="ow">or</span> <span class="n">naddr</span><span class="o">.</span><span class="n">isunspecified</span><span class="p">):</span>
+
+        <span class="k">if</span> <span class="n">raises</span> <span class="ow">is</span> <span class="kc">True</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">'value'</span><span class="p">)</span>
+
+        <span class="k">return</span> <span class="n">Empty</span>
+
+    <span class="k">return</span> <span class="n">value</span></div>
+
+
+
+
+<div class="viewcode-block" id="get_ipv6_str">
+<a class="viewcode-back" href="../../../index.html#encommon.parse.network.get_ipv6_str">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_ipv6_str</span><span class="p">(</span>
+    <span class="n">value</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="nb">float</span> <span class="o">|</span> <span class="n">Network</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">raises</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">EmptyType</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Return the processed normalized value from the provided.</span>
+
+<span class="sd">    .. note::</span>
+<span class="sd">       Function is forgiving, for use in Jinja2 statements.</span>
+<span class="sd">       Assertions are used to help enforce sane value types.</span>
+<span class="sd">       Returns empty when invalid and not raising exception.</span>
+
+<span class="sd">    :param value: Value that will be processed by function.</span>
+<span class="sd">    :param raises: Raise exception when value is not valid.</span>
+<span class="sd">    :returns: Processed normalized value from the provided.</span>
+<span class="sd">    """</span>
+
+    <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">raises</span><span class="p">,</span> <span class="nb">bool</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="p">(</span><span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="nb">int</span> <span class="o">|</span> <span class="nb">float</span><span class="p">)</span>
+            <span class="ow">and</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="nb">bool</span><span class="p">)):</span>
+        <span class="n">value</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">Network</span><span class="p">):</span>
+        <span class="n">value</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
+
+        <span class="k">if</span> <span class="n">raises</span> <span class="ow">is</span> <span class="kc">True</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">'value'</span><span class="p">)</span>
+
+        <span class="k">return</span> <span class="n">Empty</span>
+
+    <span class="n">value</span> <span class="o">=</span> <span class="n">strplwr</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+
+    <span class="n">naddr</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Network</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
+
+    <span class="k">with</span> <span class="n">suppress</span><span class="p">(</span><span class="ne">Exception</span><span class="p">):</span>
+        <span class="n">naddr</span> <span class="o">=</span> <span class="n">Network</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="p">(</span><span class="n">naddr</span> <span class="ow">is</span> <span class="kc">None</span>
+            <span class="ow">or</span> <span class="n">naddr</span><span class="o">.</span><span class="n">version</span> <span class="o">!=</span> <span class="mi">6</span>
+            <span class="ow">or</span> <span class="n">naddr</span><span class="o">.</span><span class="n">isunspecified</span><span class="p">):</span>
+
+        <span class="k">if</span> <span class="n">raises</span> <span class="ow">is</span> <span class="kc">True</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">'value'</span><span class="p">)</span>
+
+        <span class="k">return</span> <span class="n">Empty</span>
+
+    <span class="k">return</span> <span class="n">value</span></div>
+
+
+
+
+<div class="viewcode-block" id="get_cidr_str">
+<a class="viewcode-back" href="../../../index.html#encommon.parse.network.get_cidr_str">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_cidr_str</span><span class="p">(</span>
+    <span class="n">value</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="nb">float</span> <span class="o">|</span> <span class="n">Network</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">raises</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">EmptyType</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Return the processed normalized value from the provided.</span>
+
+<span class="sd">    .. note::</span>
+<span class="sd">       Function is forgiving, for use in Jinja2 statements.</span>
+<span class="sd">       Returns empty when invalid and not raising exception.</span>
+
+<span class="sd">    :param value: Value that will be processed by function.</span>
+<span class="sd">    :param raises: Raise exception when value is not valid.</span>
+<span class="sd">    :returns: Processed normalized value from the provided.</span>
+<span class="sd">    """</span>
+
+    <span class="n">returned</span> <span class="o">=</span> <span class="n">get_ip_str</span><span class="p">(</span>
+        <span class="n">value</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="p">(</span><span class="nb">isinstance</span><span class="p">(</span><span class="n">returned</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span>
+            <span class="ow">and</span> <span class="s1">'/'</span> <span class="ow">in</span> <span class="n">returned</span><span class="p">):</span>
+
+        <span class="n">network</span> <span class="o">=</span> <span class="n">Network</span><span class="p">(</span><span class="n">returned</span><span class="p">)</span>
+
+        <span class="n">cidrs</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="n">network</span><span class="o">.</span><span class="n">address_cidr</span><span class="p">,</span>
+            <span class="n">network</span><span class="o">.</span><span class="n">network_cidr</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="n">cidrs</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">!=</span> <span class="n">cidrs</span><span class="p">[</span><span class="mi">1</span><span class="p">]:</span>
+            <span class="n">returned</span> <span class="o">=</span> <span class="n">Empty</span>
+
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">returned</span> <span class="o">=</span> <span class="n">Empty</span>
+
+    <span class="k">if</span> <span class="n">returned</span> <span class="ow">is</span> <span class="n">Empty</span><span class="p">:</span>
+
+        <span class="k">if</span> <span class="n">raises</span> <span class="ow">is</span> <span class="kc">True</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">'value'</span><span class="p">)</span>
+
+        <span class="k">return</span> <span class="n">Empty</span>
+
+    <span class="k">return</span> <span class="n">returned</span></div>
+
+
+
+
+<div class="viewcode-block" id="get_mac_str">
+<a class="viewcode-back" href="../../../index.html#encommon.parse.network.get_mac_str">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_mac_str</span><span class="p">(</span>
+    <span class="n">value</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">raises</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">EmptyType</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Return the processed normalized value from the provided.</span>
+
+<span class="sd">    .. note::</span>
+<span class="sd">       Function is forgiving, for use in Jinja2 statements.</span>
+<span class="sd">       Assertions are used to help enforce sane value types.</span>
+<span class="sd">       Returns empty when invalid and not raising exception.</span>
+
+<span class="sd">    :param value: Value that will be processed by function.</span>
+<span class="sd">    :param raises: Raise exception when value is not valid.</span>
+<span class="sd">    :returns: Processed normalized value from the provided.</span>
+<span class="sd">    """</span>
+
+    <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">raises</span><span class="p">,</span> <span class="nb">bool</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="p">(</span><span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="nb">int</span> <span class="o">|</span> <span class="nb">float</span><span class="p">)</span>
+            <span class="ow">and</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="nb">bool</span><span class="p">)):</span>
+        <span class="n">value</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
+
+        <span class="k">if</span> <span class="n">raises</span> <span class="ow">is</span> <span class="kc">True</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">'value'</span><span class="p">)</span>
+
+        <span class="k">return</span> <span class="n">Empty</span>
+
+    <span class="n">value</span> <span class="o">=</span> <span class="n">strplwr</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+
+    <span class="n">value</span> <span class="o">=</span> <span class="n">re_sub</span><span class="p">(</span>
+        <span class="sa">r</span><span class="s1">':|\-|\.'</span><span class="p">,</span>
+        <span class="s1">''</span><span class="p">,</span> <span class="n">value</span><span class="p">)</span>
+
+    <span class="n">ranged</span> <span class="o">=</span> <span class="nb">range</span><span class="p">(</span>
+        <span class="mi">0</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">value</span><span class="p">),</span> <span class="mi">2</span><span class="p">)</span>
+
+    <span class="n">value</span> <span class="o">=</span> <span class="s1">'-'</span><span class="o">.</span><span class="n">join</span><span class="p">([</span>
+        <span class="n">value</span><span class="p">[</span><span class="n">x</span><span class="p">:</span><span class="n">x</span> <span class="o">+</span> <span class="mi">2</span><span class="p">]</span>
+        <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">ranged</span><span class="p">])</span>
+
+    <span class="n">match</span> <span class="o">=</span> <span class="n">re_match</span><span class="p">(</span>
+        <span class="n">VALID_MAC</span><span class="p">,</span> <span class="n">value</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">match</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+
+        <span class="k">if</span> <span class="n">raises</span> <span class="ow">is</span> <span class="kc">True</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">'value'</span><span class="p">)</span>
+
+        <span class="k">return</span> <span class="n">Empty</span>
+
+    <span class="k">return</span> <span class="n">value</span></div>
+
+
+
+
+<div class="viewcode-block" id="get_port_int">
+<a class="viewcode-back" href="../../../index.html#encommon.parse.network.get_port_int">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_port_int</span><span class="p">(</span>
+    <span class="n">value</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">raises</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span> <span class="o">|</span> <span class="n">EmptyType</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Return the processed normalized value from the provided.</span>
+
+<span class="sd">    .. note::</span>
+<span class="sd">       Function is forgiving, for use in Jinja2 statements.</span>
+<span class="sd">       Assertions are used to help enforce sane value types.</span>
+<span class="sd">       Returns empty when invalid and not raising exception.</span>
+
+<span class="sd">    :param value: Value that will be processed by function.</span>
+<span class="sd">    :param raises: Raise exception when value is not valid.</span>
+<span class="sd">    :returns: Processed normalized value from the provided.</span>
+<span class="sd">    """</span>
+
+    <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">raises</span><span class="p">,</span> <span class="nb">bool</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
+
+        <span class="k">with</span> <span class="n">suppress</span><span class="p">(</span><span class="ne">Exception</span><span class="p">):</span>
+            <span class="n">value</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="p">(</span><span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="nb">int</span><span class="p">)</span>
+            <span class="ow">or</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="nb">bool</span><span class="p">)):</span>
+
+        <span class="k">if</span> <span class="n">raises</span> <span class="ow">is</span> <span class="kc">True</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">'value'</span><span class="p">)</span>
+
+        <span class="k">return</span> <span class="n">Empty</span>
+
+    <span class="k">if</span> <span class="ow">not</span> <span class="mi">0</span> <span class="o">&lt;=</span> <span class="n">value</span> <span class="o">&lt;=</span> <span class="mi">65535</span><span class="p">:</span>
+
+        <span class="k">if</span> <span class="n">raises</span> <span class="ow">is</span> <span class="kc">True</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">'value'</span><span class="p">)</span>
+
+        <span class="k">return</span> <span class="n">Empty</span>
+
+    <span class="k">return</span> <span class="n">value</span></div>
+
+
+
+
+<div class="viewcode-block" id="get_connect_str">
+<a class="viewcode-back" href="../../../index.html#encommon.parse.network.get_connect_str">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_connect_str</span><span class="p">(</span>
+    <span class="n">value</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">raises</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">EmptyType</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Return the processed normalized value from the provided.</span>
+
+<span class="sd">    .. note::</span>
+<span class="sd">       Function is forgiving, for use in Jinja2 statements.</span>
+<span class="sd">       Returns empty when invalid and not raising exception.</span>
+
+<span class="sd">    :param value: Value that will be processed by function.</span>
+<span class="sd">    :param raises: Raise exception when value is not valid.</span>
+<span class="sd">    :returns: Processed normalized value from the provided.</span>
+<span class="sd">    """</span>
+
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
+
+        <span class="k">if</span> <span class="n">raises</span> <span class="ow">is</span> <span class="kc">True</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">'value'</span><span class="p">)</span>
+
+        <span class="k">return</span> <span class="n">Empty</span>
+
+    <span class="n">value</span> <span class="o">=</span> <span class="n">strplwr</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+
+    <span class="n">match</span> <span class="o">=</span> <span class="n">re_match</span><span class="p">(</span>
+        <span class="n">VALID_CONNECT</span><span class="p">,</span> <span class="n">value</span><span class="p">)</span>
+
+    <span class="n">port</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">value</span>
+        <span class="o">.</span><span class="n">partition</span><span class="p">(</span><span class="s1">':'</span><span class="p">)</span>
+        <span class="p">[</span><span class="mi">2</span><span class="p">])</span>
+
+    <span class="n">number</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">get_port_int</span><span class="p">(</span><span class="n">port</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">port</span> <span class="k">else</span> <span class="mi">0</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="p">(</span><span class="n">match</span> <span class="ow">is</span> <span class="kc">None</span>
+            <span class="ow">or</span> <span class="n">number</span> <span class="ow">is</span> <span class="n">Empty</span><span class="p">):</span>
+
+        <span class="k">if</span> <span class="n">raises</span> <span class="ow">is</span> <span class="kc">True</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">'value'</span><span class="p">)</span>
+
+        <span class="k">return</span> <span class="n">Empty</span>
+
+    <span class="k">return</span> <span class="n">value</span></div>
+
+
+
+
+<div class="viewcode-block" id="get_socket_str">
+<a class="viewcode-back" href="../../../index.html#encommon.parse.network.get_socket_str">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_socket_str</span><span class="p">(</span>
+    <span class="n">value</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">raises</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">EmptyType</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Return the processed normalized value from the provided.</span>
+
+<span class="sd">    .. note::</span>
+<span class="sd">       Function is forgiving, for use in Jinja2 statements.</span>
+<span class="sd">       Returns empty when invalid and not raising exception.</span>
+
+<span class="sd">    :param value: Value that will be processed by function.</span>
+<span class="sd">    :param raises: Raise exception when value is not valid.</span>
+<span class="sd">    :returns: Processed normalized value from the provided.</span>
+<span class="sd">    """</span>
+
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
+
+        <span class="k">if</span> <span class="n">raises</span> <span class="ow">is</span> <span class="kc">True</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">'value'</span><span class="p">)</span>
+
+        <span class="k">return</span> <span class="n">Empty</span>
+
+    <span class="n">value</span> <span class="o">=</span> <span class="n">value</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+
+    <span class="n">match</span> <span class="o">=</span> <span class="n">re_match</span><span class="p">(</span>
+        <span class="n">VALID_SOCKET</span><span class="p">,</span> <span class="n">value</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">match</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+
+        <span class="k">if</span> <span class="n">raises</span> <span class="ow">is</span> <span class="kc">True</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">'value'</span><span class="p">)</span>
+
+        <span class="k">return</span> <span class="n">Empty</span>
+
+    <span class="k">return</span> <span class="n">value</span></div>
 
 </pre></div>
 

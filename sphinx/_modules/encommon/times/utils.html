@@ -304,8 +304,8 @@
 
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">contextlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">suppress</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">UTC</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">datetime</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">timezone</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">tzinfo</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Optional</span>
@@ -324,15 +324,19 @@
 
 <span class="sd">    Example</span>
 <span class="sd">    -------</span>
-<span class="sd">    &gt;&gt;&gt; findtz('US/Central')</span>
-<span class="sd">    tzfile('/usr/share/zoneinfo/US/Central')</span>
+<span class="sd">    &gt;&gt;&gt; from datetime import datetime</span>
+<span class="sd">    &gt;&gt;&gt; zone = findtz('US/Central')</span>
+<span class="sd">    &gt;&gt;&gt; datetime(2025, 1, 1, tzinfo=zone).tzname()</span>
+<span class="sd">    'CST'</span>
+<span class="sd">    &gt;&gt;&gt; datetime(2025, 7, 1, tzinfo=zone).tzname()</span>
+<span class="sd">    'CDT'</span>
 
 <span class="sd">    :param tzname: Name of the timezone associated to source.</span>
 <span class="sd">    :returns: Located timezone object for the provided name.</span>
 <span class="sd">    """</span>
 
     <span class="k">if</span> <span class="n">tzname</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="k">return</span> <span class="n">timezone</span><span class="o">.</span><span class="n">utc</span>
+        <span class="k">return</span> <span class="n">UTC</span>
 
     <span class="n">tzinfo</span> <span class="o">=</span> <span class="n">gettz</span><span class="p">(</span><span class="n">tzname</span><span class="p">)</span>
 
@@ -366,17 +370,15 @@
 <span class="sd">    :returns: Instance of datetime within the UTC timezone.</span>
 <span class="sd">    """</span>
 
-    <span class="n">tzinfo</span> <span class="o">=</span> <span class="n">timezone</span><span class="o">.</span><span class="n">utc</span>
-
     <span class="k">if</span> <span class="ow">not</span> <span class="n">args</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">kwargs</span><span class="p">:</span>
-        <span class="k">return</span> <span class="n">datetime</span><span class="o">.</span><span class="n">now</span><span class="p">(</span><span class="n">tz</span><span class="o">=</span><span class="n">tzinfo</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">datetime</span><span class="o">.</span><span class="n">now</span><span class="p">(</span><span class="n">tz</span><span class="o">=</span><span class="n">UTC</span><span class="p">)</span>
 
     <span class="k">if</span> <span class="s1">'tzinfo'</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">kwargs</span><span class="p">:</span>
-        <span class="n">kwargs</span><span class="p">[</span><span class="s1">'tzinfo'</span><span class="p">]</span> <span class="o">=</span> <span class="n">tzinfo</span>
+        <span class="n">kwargs</span><span class="p">[</span><span class="s1">'tzinfo'</span><span class="p">]</span> <span class="o">=</span> <span class="n">UTC</span>
 
     <span class="k">return</span> <span class="p">(</span>
         <span class="n">datetime</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
-        <span class="o">.</span><span class="n">astimezone</span><span class="p">(</span><span class="n">timezone</span><span class="o">.</span><span class="n">utc</span><span class="p">))</span></div>
+        <span class="o">.</span><span class="n">astimezone</span><span class="p">(</span><span class="n">UTC</span><span class="p">))</span></div>
 
 
 
@@ -400,8 +402,6 @@
 <span class="sd">    :returns: Python datetime object containing related time.</span>
 <span class="sd">    """</span>
 
-    <span class="n">tzinfo</span> <span class="o">=</span> <span class="n">timezone</span><span class="o">.</span><span class="n">utc</span>
-
     <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">formats</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
         <span class="n">formats</span> <span class="o">=</span> <span class="p">[</span><span class="n">formats</span><span class="p">]</span>
 
@@ -413,7 +413,7 @@
         <span class="k">return</span> <span class="p">(</span>
             <span class="n">datetime</span>
             <span class="o">.</span><span class="n">strptime</span><span class="p">(</span><span class="n">source</span><span class="p">,</span> <span class="nb">format</span><span class="p">)</span>
-            <span class="o">.</span><span class="n">astimezone</span><span class="p">(</span><span class="n">tzinfo</span><span class="p">))</span>
+            <span class="o">.</span><span class="n">astimezone</span><span class="p">(</span><span class="n">UTC</span><span class="p">))</span>
 
 
     <span class="k">for</span> <span class="nb">format</span> <span class="ow">in</span> <span class="n">formats</span><span class="p">:</span>

@@ -79,21 +79,20 @@ is permitted, for more information consult the project license file.
 /* Initial default for all elements */
 /************************************/
 
-* {
+*, *::before, *::after {
   border-collapse: collapse;
   border-spacing: 0;
   border-width: 0;
   box-sizing: border-box;
   color: rgba(var(--foreground), 1);
-  font-family: arial;
+  font-family: sans-serif;
   font-size: 1vw;
   font-style: normal;
   font-weight: normal;
-  letter-spacing: .05rem;
+  letter-spacing: 0;
   line-height: 1vw;
   list-style-type: none;
   margin: 0;
-  outline: none !important;
   padding: 0;
   page-break-after: avoid;
   page-break-before: avoid;
@@ -104,14 +103,22 @@ is permitted, for more information consult the project license file.
   vertical-align: middle;
   white-space: nowrap; }
 
+:focus:not(:focus-visible) {
+  outline: none; }
+
 
 
 /**********************************/
 /* Elements which are very common */
 /**********************************/
 
+html {
+  scroll-behavior: smooth;
+  scrollbar-gutter: stable; }
+
 body {
-  background-color: rgba(var(--background), 1); }
+  background-color: rgba(var(--background), 1);
+  -webkit-font-smoothing: antialiased; }
 
 
 
@@ -120,13 +127,16 @@ body {
 /**********************************/
 
 a, b, i, li, p, span {
+  color: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  letter-spacing: inherit;
+  line-height: inherit;
+  text-align: inherit;
   white-space: normal; }
 
-a, b, i, span {
-  color: inherit;
-  line-height: inherit;
-  font-size: inherit;
-  white-space: inherit; }
+b { font-weight: bold; }
+i { font-style: italic; }
 
 
 
@@ -141,15 +151,6 @@ a {
 
 a:hover {
   color: rgba(var(--pretty), 1); }
-
-
-
-/**********************************/
-/* Elements which are very common */
-/**********************************/
-
-b { font-weight: bold; }
-i { font-style: italic; }
 
 
 

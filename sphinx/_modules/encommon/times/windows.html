@@ -311,12 +311,13 @@
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">pydantic</span><span class="w"> </span><span class="kn">import</span> <span class="n">Field</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">sqlalchemy</span><span class="w"> </span><span class="kn">import</span> <span class="n">Column</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">sqlalchemy</span><span class="w"> </span><span class="kn">import</span> <span class="n">String</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">sqlalchemy</span><span class="w"> </span><span class="kn">import</span> <span class="n">create_engine</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">sqlalchemy.engine</span><span class="w"> </span><span class="kn">import</span> <span class="n">Engine</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">sqlalchemy.orm</span><span class="w"> </span><span class="kn">import</span> <span class="n">DeclarativeBase</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sqlalchemy.orm</span><span class="w"> </span><span class="kn">import</span> <span class="n">Mapped</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">sqlalchemy.orm</span><span class="w"> </span><span class="kn">import</span> <span class="n">Session</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sqlalchemy.orm</span><span class="w"> </span><span class="kn">import</span> <span class="n">mapped_column</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">sqlalchemy.orm</span><span class="w"> </span><span class="kn">import</span> <span class="n">sessionmaker</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">.common</span><span class="w"> </span><span class="kn">import</span> <span class="n">PARSABLE</span>
@@ -346,27 +347,24 @@
 <span class="sd">       Fields are not completely documented for this model.</span>
 <span class="sd">    """</span>
 
-    <span class="n">group</span> <span class="o">=</span> <span class="n">Column</span><span class="p">(</span>
-        <span class="n">String</span><span class="p">,</span>
-        <span class="n">primary_key</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-        <span class="n">nullable</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="n">group</span><span class="p">:</span> <span class="n">Mapped</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">mapped_column</span><span class="p">(</span>
+            <span class="n">String</span><span class="p">,</span>
+            <span class="n">primary_key</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
 
-    <span class="n">unique</span> <span class="o">=</span> <span class="n">Column</span><span class="p">(</span>
-        <span class="n">String</span><span class="p">,</span>
-        <span class="n">primary_key</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-        <span class="n">nullable</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="n">unique</span><span class="p">:</span> <span class="n">Mapped</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">mapped_column</span><span class="p">(</span>
+            <span class="n">String</span><span class="p">,</span>
+            <span class="n">primary_key</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
 
-    <span class="n">last</span> <span class="o">=</span> <span class="n">Column</span><span class="p">(</span>
-        <span class="n">String</span><span class="p">,</span>
-        <span class="n">nullable</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="n">last</span><span class="p">:</span> <span class="n">Mapped</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">mapped_column</span><span class="p">(</span><span class="n">String</span><span class="p">))</span>
 
-    <span class="nb">next</span> <span class="o">=</span> <span class="n">Column</span><span class="p">(</span>
-        <span class="n">String</span><span class="p">,</span>
-        <span class="n">nullable</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="nb">next</span><span class="p">:</span> <span class="n">Mapped</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">mapped_column</span><span class="p">(</span><span class="n">String</span><span class="p">))</span>
 
-    <span class="n">update</span> <span class="o">=</span> <span class="n">Column</span><span class="p">(</span>
-        <span class="n">String</span><span class="p">,</span>
-        <span class="n">nullable</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span></div>
+    <span class="n">update</span><span class="p">:</span> <span class="n">Mapped</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">mapped_column</span><span class="p">(</span><span class="n">String</span><span class="p">))</span></div>
 
 
 
@@ -904,11 +902,11 @@
         <span class="n">anchor</span> <span class="o">=</span> <span class="n">anchor</span> <span class="ow">or</span> <span class="n">start</span>
 
 
-        <span class="k">if</span> <span class="n">child_start</span> <span class="o">&lt;</span> <span class="n">_start</span><span class="p">:</span>
-            <span class="n">child_start</span> <span class="o">=</span> <span class="n">_start</span>
+        <span class="n">child_start</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span>
+            <span class="n">child_start</span><span class="p">,</span> <span class="n">_start</span><span class="p">)</span>
 
-        <span class="k">if</span> <span class="n">child_stop</span> <span class="o">&gt;</span> <span class="n">_stop</span><span class="p">:</span>
-            <span class="n">child_stop</span> <span class="o">=</span> <span class="n">_stop</span>
+        <span class="n">child_stop</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span>
+            <span class="n">child_stop</span><span class="p">,</span> <span class="n">_stop</span><span class="p">)</span>
 
 
         <span class="n">child</span> <span class="o">=</span> <span class="n">Window</span><span class="p">(</span>

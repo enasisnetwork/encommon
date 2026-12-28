@@ -303,13 +303,13 @@
 
 
 
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Callable</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">asdict</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">is_dataclass</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">json</span><span class="w"> </span><span class="kn">import</span> <span class="n">dumps</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">os</span><span class="w"> </span><span class="kn">import</span> <span class="n">environ</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Callable</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Optional</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span>
 
@@ -317,6 +317,7 @@
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">.files</span><span class="w"> </span><span class="kn">import</span> <span class="n">read_text</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.files</span><span class="w"> </span><span class="kn">import</span> <span class="n">save_text</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..times.common</span><span class="w"> </span><span class="kn">import</span> <span class="n">STRTIME</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..types.strings</span><span class="w"> </span><span class="kn">import</span> <span class="n">rplstr</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..types.types</span><span class="w"> </span><span class="kn">import</span> <span class="n">DictStrAny</span>
 
@@ -340,6 +341,7 @@
     <span class="n">default</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[</span><span class="n">Any</span><span class="p">],</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">str</span><span class="p">,</span>
     <span class="n">replace</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="s1">'REPLACE'</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">indent</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="mi">2</span><span class="p">,</span>
+    <span class="n">strtime</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
 <span class="w">    </span><span class="sa">r</span><span class="sd">"""</span>
 <span class="sd">    Return the content after processing as the sample value.</span>
@@ -358,6 +360,7 @@
 <span class="sd">    :param content: Content that will be processed as JSON.</span>
 <span class="sd">    :param default: Callable used when stringifying values.</span>
 <span class="sd">    :param replace: Optional values to replace in the file.</span>
+<span class="sd">    :param strtime: Replace timestamp values in the sample.</span>
 <span class="sd">    :returns: Content after processing as the sample value.</span>
 <span class="sd">    """</span>
 
@@ -399,6 +402,15 @@
         <span class="n">content</span> <span class="o">=</span> <span class="n">rplstr</span><span class="p">(</span>
             <span class="n">content</span><span class="p">,</span> <span class="n">new</span><span class="p">,</span> <span class="n">old</span><span class="p">)</span>
 
+
+    <span class="k">if</span> <span class="n">strtime</span> <span class="ow">is</span> <span class="kc">True</span><span class="p">:</span>
+
+        <span class="n">content</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="n">STRTIME</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span>
+                <span class="s1">'__TIMESTAMP__'</span><span class="p">,</span>
+                <span class="n">content</span><span class="p">))</span>
+
+
     <span class="k">return</span> <span class="nb">str</span><span class="p">(</span><span class="n">content</span><span class="p">)</span></div>
 
 
@@ -413,6 +425,7 @@
     <span class="o">*</span><span class="p">,</span>
     <span class="n">default</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[</span><span class="n">Any</span><span class="p">],</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">str</span><span class="p">,</span>
     <span class="n">replace</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="s1">'REPLACE'</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">strtime</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
 <span class="w">    </span><span class="sa">r</span><span class="sd">"""</span>
 <span class="sd">    Load the sample file and compare using provided content.</span>
@@ -439,6 +452,7 @@
 <span class="sd">    :param content: Content that will be processed as JSON.</span>
 <span class="sd">    :param default: Callable used when stringifying values.</span>
 <span class="sd">    :param replace: Optional values to replace in the file.</span>
+<span class="sd">    :param strtime: Replace timestamp values in the sample.</span>
 <span class="sd">    :returns: Content after processing using JSON functions.</span>
 <span class="sd">    """</span>
 
@@ -451,7 +465,8 @@
     <span class="n">content</span> <span class="o">=</span> <span class="n">prep_sample</span><span class="p">(</span>
         <span class="n">content</span><span class="o">=</span><span class="n">content</span><span class="p">,</span>
         <span class="n">default</span><span class="o">=</span><span class="n">default</span><span class="p">,</span>
-        <span class="n">replace</span><span class="o">=</span><span class="n">replace</span><span class="p">)</span>
+        <span class="n">replace</span><span class="o">=</span><span class="n">replace</span><span class="p">,</span>
+        <span class="n">strtime</span><span class="o">=</span><span class="n">strtime</span><span class="p">)</span>
 
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_save_sample</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>

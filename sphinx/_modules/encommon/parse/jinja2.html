@@ -304,6 +304,7 @@
 
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">ast</span><span class="w"> </span><span class="kn">import</span> <span class="n">literal_eval</span> <span class="k">as</span> <span class="n">leval</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Callable</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">contextlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">suppress</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">copy</span><span class="w"> </span><span class="kn">import</span> <span class="n">copy</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">copy</span><span class="w"> </span><span class="kn">import</span> <span class="n">deepcopy</span>
@@ -311,18 +312,58 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">re</span><span class="w"> </span><span class="kn">import</span> <span class="n">findall</span> <span class="k">as</span> <span class="n">re_findall</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">re</span><span class="w"> </span><span class="kn">import</span> <span class="n">match</span> <span class="k">as</span> <span class="n">re_match</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Callable</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Optional</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">jinja2</span><span class="w"> </span><span class="kn">import</span> <span class="n">Environment</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">jinja2</span><span class="w"> </span><span class="kn">import</span> <span class="n">StrictUndefined</span>
 
+<span class="kn">from</span><span class="w"> </span><span class="nn">.domain</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_addn_str</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.domain</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_addom_str</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.domain</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_adgroup_str</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.domain</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_adhost_str</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.domain</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_aduser_str</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.domain</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_dns_str</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.domain</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_email_str</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.domain</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_fqdn_str</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.domain</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_group_str</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.domain</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_host_str</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.domain</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_user_str</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.domain</span><span class="w"> </span><span class="kn">import</span> <span class="n">isvalid_addn</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.domain</span><span class="w"> </span><span class="kn">import</span> <span class="n">isvalid_addom</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.domain</span><span class="w"> </span><span class="kn">import</span> <span class="n">isvalid_adgroup</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.domain</span><span class="w"> </span><span class="kn">import</span> <span class="n">isvalid_adhost</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.domain</span><span class="w"> </span><span class="kn">import</span> <span class="n">isvalid_aduser</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.domain</span><span class="w"> </span><span class="kn">import</span> <span class="n">isvalid_dns</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.domain</span><span class="w"> </span><span class="kn">import</span> <span class="n">isvalid_email</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.domain</span><span class="w"> </span><span class="kn">import</span> <span class="n">isvalid_fqdn</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.domain</span><span class="w"> </span><span class="kn">import</span> <span class="n">isvalid_group</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.domain</span><span class="w"> </span><span class="kn">import</span> <span class="n">isvalid_host</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.domain</span><span class="w"> </span><span class="kn">import</span> <span class="n">isvalid_user</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.network</span><span class="w"> </span><span class="kn">import</span> <span class="n">Network</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.network</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_cidr_str</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.network</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_connect_str</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.network</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_ip_str</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.network</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_ipv4_str</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.network</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_ipv6_str</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.network</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_mac_str</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.network</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_port_int</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.network</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_socket_str</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.network</span><span class="w"> </span><span class="kn">import</span> <span class="n">insubnet_ip</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.network</span><span class="w"> </span><span class="kn">import</span> <span class="n">isunspecified_ip</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.network</span><span class="w"> </span><span class="kn">import</span> <span class="n">isvalid_cidr</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.network</span><span class="w"> </span><span class="kn">import</span> <span class="n">isvalid_connect</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.network</span><span class="w"> </span><span class="kn">import</span> <span class="n">isvalid_ip</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.network</span><span class="w"> </span><span class="kn">import</span> <span class="n">isvalid_ipv4</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.network</span><span class="w"> </span><span class="kn">import</span> <span class="n">isvalid_ipv6</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.network</span><span class="w"> </span><span class="kn">import</span> <span class="n">isvalid_mac</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.network</span><span class="w"> </span><span class="kn">import</span> <span class="n">isvalid_port</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.network</span><span class="w"> </span><span class="kn">import</span> <span class="n">isvalid_socket</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.pattern</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_hex_str</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.pattern</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_uuid_str</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.pattern</span><span class="w"> </span><span class="kn">import</span> <span class="n">isvalid_hex</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.pattern</span><span class="w"> </span><span class="kn">import</span> <span class="n">isvalid_uuid</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..</span><span class="w"> </span><span class="kn">import</span> <span class="n">PROJECT</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..</span><span class="w"> </span><span class="kn">import</span> <span class="n">WORKSPACE</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">..colors.color</span><span class="w"> </span><span class="kn">import</span> <span class="n">Color</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..crypts.hashes</span><span class="w"> </span><span class="kn">import</span> <span class="n">Hashes</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..times.duration</span><span class="w"> </span><span class="kn">import</span> <span class="n">Duration</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..times.time</span><span class="w"> </span><span class="kn">import</span> <span class="n">Time</span>
@@ -358,7 +399,7 @@
 
 <span class="n">DEFAULT_STATICS</span><span class="p">:</span> <span class="n">DictStrAny</span> <span class="o">=</span> <span class="p">{</span>
 
-    <span class="c1"># encommon locations</span>
+    <span class="c1"># sacommon locations</span>
     <span class="s1">'WORKSPACE'</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">WORKSPACE</span><span class="p">),</span>
     <span class="s1">'PROJECT'</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">PROJECT</span><span class="p">)}</span>
 
@@ -372,25 +413,64 @@
     <span class="s1">'copy'</span><span class="p">:</span> <span class="n">copy</span><span class="p">,</span>
     <span class="s1">'deepcopy'</span><span class="p">:</span> <span class="n">deepcopy</span><span class="p">,</span>
 
-    <span class="c1"># encommon.times</span>
+    <span class="c1"># sacommon.times</span>
     <span class="s1">'Duration'</span><span class="p">:</span> <span class="n">Duration</span><span class="p">,</span>
     <span class="s1">'Time'</span><span class="p">:</span> <span class="n">Time</span><span class="p">,</span>
 
-    <span class="c1"># encommon.colors</span>
-    <span class="s1">'Color'</span><span class="p">:</span> <span class="n">Color</span><span class="p">,</span>
-
-    <span class="c1"># encommon.crypts</span>
+    <span class="c1"># sacommon.crypts</span>
     <span class="s1">'Hashes'</span><span class="p">:</span> <span class="n">Hashes</span><span class="p">,</span>
 
-    <span class="c1"># encommon.parse</span>
+    <span class="c1"># sacommon.parse</span>
     <span class="s1">'Network'</span><span class="p">:</span> <span class="n">Network</span><span class="p">,</span>
+    <span class="s1">'isvalid_dns'</span><span class="p">:</span> <span class="n">isvalid_dns</span><span class="p">,</span>
+    <span class="s1">'isvalid_fqdn'</span><span class="p">:</span> <span class="n">isvalid_fqdn</span><span class="p">,</span>
+    <span class="s1">'isvalid_host'</span><span class="p">:</span> <span class="n">isvalid_host</span><span class="p">,</span>
+    <span class="s1">'isvalid_user'</span><span class="p">:</span> <span class="n">isvalid_user</span><span class="p">,</span>
+    <span class="s1">'isvalid_email'</span><span class="p">:</span> <span class="n">isvalid_email</span><span class="p">,</span>
+    <span class="s1">'isvalid_group'</span><span class="p">:</span> <span class="n">isvalid_group</span><span class="p">,</span>
+    <span class="s1">'isvalid_addn'</span><span class="p">:</span> <span class="n">isvalid_addn</span><span class="p">,</span>
+    <span class="s1">'isvalid_addom'</span><span class="p">:</span> <span class="n">isvalid_addom</span><span class="p">,</span>
+    <span class="s1">'isvalid_adhost'</span><span class="p">:</span> <span class="n">isvalid_adhost</span><span class="p">,</span>
+    <span class="s1">'isvalid_aduser'</span><span class="p">:</span> <span class="n">isvalid_aduser</span><span class="p">,</span>
+    <span class="s1">'isvalid_adgroup'</span><span class="p">:</span> <span class="n">isvalid_adgroup</span><span class="p">,</span>
+    <span class="s1">'get_dns_str'</span><span class="p">:</span> <span class="n">get_dns_str</span><span class="p">,</span>
+    <span class="s1">'get_fqdn_str'</span><span class="p">:</span> <span class="n">get_fqdn_str</span><span class="p">,</span>
+    <span class="s1">'get_host_str'</span><span class="p">:</span> <span class="n">get_host_str</span><span class="p">,</span>
+    <span class="s1">'get_user_str'</span><span class="p">:</span> <span class="n">get_user_str</span><span class="p">,</span>
+    <span class="s1">'get_email_str'</span><span class="p">:</span> <span class="n">get_email_str</span><span class="p">,</span>
+    <span class="s1">'get_group_str'</span><span class="p">:</span> <span class="n">get_group_str</span><span class="p">,</span>
+    <span class="s1">'get_addn_str'</span><span class="p">:</span> <span class="n">get_addn_str</span><span class="p">,</span>
+    <span class="s1">'get_addom_str'</span><span class="p">:</span> <span class="n">get_addom_str</span><span class="p">,</span>
+    <span class="s1">'get_adgroup_str'</span><span class="p">:</span> <span class="n">get_adgroup_str</span><span class="p">,</span>
+    <span class="s1">'get_adhost_str'</span><span class="p">:</span> <span class="n">get_adhost_str</span><span class="p">,</span>
+    <span class="s1">'get_aduser_str'</span><span class="p">:</span> <span class="n">get_aduser_str</span><span class="p">,</span>
     <span class="s1">'insubnet_ip'</span><span class="p">:</span> <span class="n">insubnet_ip</span><span class="p">,</span>
     <span class="s1">'isvalid_ip'</span><span class="p">:</span> <span class="n">isvalid_ip</span><span class="p">,</span>
+    <span class="s1">'isvalid_ipv4'</span><span class="p">:</span> <span class="n">isvalid_ipv4</span><span class="p">,</span>
+    <span class="s1">'isvalid_ipv6'</span><span class="p">:</span> <span class="n">isvalid_ipv6</span><span class="p">,</span>
+    <span class="s1">'isvalid_cidr'</span><span class="p">:</span> <span class="n">isvalid_cidr</span><span class="p">,</span>
+    <span class="s1">'isunspecified_ip'</span><span class="p">:</span> <span class="n">isunspecified_ip</span><span class="p">,</span>
+    <span class="s1">'isvalid_mac'</span><span class="p">:</span> <span class="n">isvalid_mac</span><span class="p">,</span>
+    <span class="s1">'isvalid_port'</span><span class="p">:</span> <span class="n">isvalid_port</span><span class="p">,</span>
+    <span class="s1">'isvalid_connect'</span><span class="p">:</span> <span class="n">isvalid_connect</span><span class="p">,</span>
+    <span class="s1">'isvalid_socket'</span><span class="p">:</span> <span class="n">isvalid_socket</span><span class="p">,</span>
+    <span class="s1">'get_ip_str'</span><span class="p">:</span> <span class="n">get_ip_str</span><span class="p">,</span>
+    <span class="s1">'get_ipv4_str'</span><span class="p">:</span> <span class="n">get_ipv4_str</span><span class="p">,</span>
+    <span class="s1">'get_ipv6_str'</span><span class="p">:</span> <span class="n">get_ipv6_str</span><span class="p">,</span>
+    <span class="s1">'get_cidr_str'</span><span class="p">:</span> <span class="n">get_cidr_str</span><span class="p">,</span>
+    <span class="s1">'get_mac_str'</span><span class="p">:</span> <span class="n">get_mac_str</span><span class="p">,</span>
+    <span class="s1">'get_port_int'</span><span class="p">:</span> <span class="n">get_port_int</span><span class="p">,</span>
+    <span class="s1">'get_connect_str'</span><span class="p">:</span> <span class="n">get_connect_str</span><span class="p">,</span>
+    <span class="s1">'get_socket_str'</span><span class="p">:</span> <span class="n">get_socket_str</span><span class="p">,</span>
+    <span class="s1">'isvalid_hex'</span><span class="p">:</span> <span class="n">isvalid_hex</span><span class="p">,</span>
+    <span class="s1">'isvalid_uuid'</span><span class="p">:</span> <span class="n">isvalid_uuid</span><span class="p">,</span>
+    <span class="s1">'get_hex_str'</span><span class="p">:</span> <span class="n">get_hex_str</span><span class="p">,</span>
+    <span class="s1">'get_uuid_str'</span><span class="p">:</span> <span class="n">get_uuid_str</span><span class="p">,</span>
 
-    <span class="c1"># encommon.times</span>
+    <span class="c1"># sacommon.times</span>
     <span class="s1">'unitime'</span><span class="p">:</span> <span class="n">unitime</span><span class="p">,</span>
 
-    <span class="c1"># encommon.types</span>
+    <span class="c1"># sacommon.types</span>
     <span class="s1">'strplwr'</span><span class="p">:</span> <span class="n">strplwr</span><span class="p">,</span>
     <span class="s1">'hasstr'</span><span class="p">:</span> <span class="n">hasstr</span><span class="p">,</span>
     <span class="s1">'instr'</span><span class="p">:</span> <span class="n">instr</span><span class="p">,</span>
@@ -401,7 +481,7 @@
     <span class="s1">'merge_dicts'</span><span class="p">:</span> <span class="n">merge_dicts</span><span class="p">,</span>
     <span class="s1">'sort_dict'</span><span class="p">:</span> <span class="n">sort_dict</span><span class="p">,</span>
 
-    <span class="c1"># encommon.utils</span>
+    <span class="c1"># sacommon.utils</span>
     <span class="s1">'fuzz_match'</span><span class="p">:</span> <span class="n">fuzz_match</span><span class="p">,</span>
     <span class="s1">'rgxp_match'</span><span class="p">:</span> <span class="n">rgxp_match</span><span class="p">}</span>
 
@@ -673,7 +753,7 @@
             <span class="k">if</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">statics</span><span class="p">:</span>
                 <span class="k">del</span> <span class="n">statics</span><span class="p">[</span><span class="n">key</span><span class="p">]</span>
 
-            <span class="k">return</span> <span class="kc">None</span>
+            <span class="k">return</span>
 
         <span class="n">statics</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="n">value</span></div>
 
@@ -702,7 +782,7 @@
             <span class="k">if</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">filters</span><span class="p">:</span>
                 <span class="k">del</span> <span class="n">filters</span><span class="p">[</span><span class="n">key</span><span class="p">]</span>
 
-            <span class="k">return</span> <span class="kc">None</span>
+            <span class="k">return</span>
 
         <span class="n">filters</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="n">value</span></div>
 </div>
